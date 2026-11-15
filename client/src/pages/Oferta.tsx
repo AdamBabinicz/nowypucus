@@ -167,8 +167,6 @@ const Oferta = () => {
                   <tr className="border-t border-border dark:border-border">
                     <td className="py-2">{t("modalContent.floorCleaning")}</td>
                     <td className="text-right py-2">
-                      {t("modalContent.from")}
-                      {"\u00A0"}
                       {t("modalContent.price_floor_14_pln_m2")}
                     </td>
                   </tr>
@@ -272,16 +270,12 @@ const Oferta = () => {
                   <tr className="border-t border-border dark:border-border">
                     <td className="py-2">{t("modalContent.chair")}</td>
                     <td className="text-right py-2">
-                      {t("modalContent.from")}
-                      {"\u00A0"}
                       {t("modalContent.price_chair_30_pln")}
                     </td>
                   </tr>
                   <tr className="border-t border-border dark:border-border">
                     <td className="py-2">{t("modalContent.pouf")}</td>
                     <td className="text-right py-2">
-                      {t("modalContent.from")}
-                      {"\u00A0"}
                       {t("modalContent.poufPrice")}
                     </td>
                   </tr>
@@ -437,14 +431,6 @@ const Oferta = () => {
                       {t("modalContent.price_paver_10_pln_m2")}
                     </td>
                   </tr>
-                  <tr className="border-t border-border dark:border-border">
-                    <td className="py-2">{t("modalContent.jointFilling")}</td>
-                    <td className="text-right py-2">
-                      {t("modalContent.from")}
-                      {"\u00A0"}
-                      {t("modalContent.price_jointfilling_5_pln_m2")}
-                    </td>
-                  </tr>
                 </tbody>
               </table>
             </div>
@@ -506,20 +492,6 @@ const Oferta = () => {
                       {t("modalContent.from")}
                       {"\u00A0"}
                       {t("modalContent.price_12_pln_m2")}
-                    </td>
-                  </tr>
-                  <tr className="border-t border-border dark:border-border">
-                    <td className="py-2">{t("modalContent.bathrooms")}</td>
-                    <td className="text-right py-2">
-                      {t("modalContent.from")}
-                      {"\u00A0"}
-                      {t("modalContent.price_bathrooms_150_pln")}
-                    </td>
-                  </tr>
-                  <tr className="border-t border-border dark:border-border">
-                    <td className="py-2">{t("modalContent.groutCleaning")}</td>
-                    <td className="text-right py-2">
-                      {t("modalContent.info_groutcleaning_2_pln_m2")}
                     </td>
                   </tr>
                 </tbody>

@@ -17,8 +17,9 @@ const PriceCalculator = ({ isOpen, onClose }: PriceCalculatorProps) => {
   const [length, setLength] = useState<string>("");
   const [price, setPrice] = useState<number | null>(null);
 
-  const CARPET_PRICE_PER_SQM = 25;
-  const LINING_PRICE_PER_SQM = 14;
+  const CARPET_PRICE_PER_SQM = 28;
+  const LINING_PRICE_UP_TO_50_SQM = 28;
+  const LINING_PRICE_OVER_50_SQM = 15;
   const TRANSPORT_COST = 25;
   const MINIMUM_ORDER_VALUE = 100;
 
@@ -51,7 +52,9 @@ const PriceCalculator = ({ isOpen, onClose }: PriceCalculatorProps) => {
     if (serviceType === "carpet") {
       calculatedPrice = areaM2 * CARPET_PRICE_PER_SQM;
     } else {
-      calculatedPrice = areaM2 * LINING_PRICE_PER_SQM;
+      const liningRate =
+        areaM2 > 50 ? LINING_PRICE_OVER_50_SQM : LINING_PRICE_UP_TO_50_SQM;
+      calculatedPrice = areaM2 * liningRate;
     }
     setPrice(calculatedPrice);
   };

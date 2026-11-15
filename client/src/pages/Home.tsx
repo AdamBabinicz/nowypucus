@@ -292,7 +292,6 @@ const Home = () => {
                   <tr className="border-t border-border dark:border-border">
                     <td className="py-2">{t("modalContent.chair")}</td>
                     <td className="text-right py-2">
-                      {t("modalContent.from")}{" "}
                       {t("modalContent.price_chair_30_pln")}
                     </td>
                   </tr>
