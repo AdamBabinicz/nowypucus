@@ -1,16 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
+  <url>
+    <loc>https://pranie-dywanow.j.pl/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/" />
+  </url>
 
-<url>
-  <loc>https://pranie-dywanow.j.pl/</loc>
-  <lastmod>2025-05-22T07:58:10+00:00</lastmod>
-</url>
+  <url>
+    <loc>https://pranie-dywanow.j.pl/oferta</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/oferta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/oferta" />
+  </url>
 
+  <url>
+    <loc>https://pranie-dywanow.j.pl/realizacje</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/realizacje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/realizacje" />
+  </url>
 
+  <url>
+    <loc>https://pranie-dywanow.j.pl/sprzet</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/sprzet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/equipment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/sprzet" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/o-firmie</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/o-firmie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/about-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/o-firmie" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/kontakt</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/kontakt" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/regulamin</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/regulamin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/terms-of-service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/regulamin" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/polityka-prywatnosci</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/polityka-prywatnosci" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/polityka-prywatnosci" />
+  </url>
+
+  <!-- Wersja angielska -->
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en/services</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/oferta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/oferta" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en/portfolio</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/realizacje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/realizacje" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en/equipment</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/sprzet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/equipment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/sprzet" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en/about-us</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/o-firmie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/about-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/o-firmie" />
+  </url>
+
+  <url>
+    <loc>https://pranie-dywanow.j.pl/en/contact</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pranie-dywanow.j.pl/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pranie-dywanow.j.pl/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pranie-dywanow.j.pl/kontakt" />
+  </url>
 </urlset>

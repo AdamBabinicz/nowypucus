@@ -12,7 +12,6 @@ import {
   PageKey,
 } from "@/config/slugs";
 
-// Definicje typów dla breadcrumbs
 interface BreadcrumbItem {
   "@type": "ListItem";
   position: number;
@@ -27,11 +26,10 @@ interface BreadcrumbListSchema {
 }
 
 export const SchemaOrg = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [locationPath] = useLocation();
 
   const baseUrl = "https://pranie-dywanow.j.pl";
-
   const pathOnly = locationPath.split("#")[0];
   const pathSegments = pathOnly.substring(1).split("/");
 
@@ -81,11 +79,14 @@ export const SchemaOrg = () => {
     "https://m.me/super.pucus",
     "https://twitter.com/Mariusz04417578",
     "https://pl.pinterest.com/praniedywanow03",
-    "https://www.youtube.com/@SuperPucus",
+    "https://www.youtube.com/@SuperPucusRadom",
     "https://maps.app.goo.gl/htxu5uJDo4ZiFsKo6",
+    "https://www.linkedin.com/in/mariusz-kucharski-4a6508301/",
   ];
 
-  // Wzbogacony i w 100% poprawny schema LocalBusiness dla Google
+  const isEn = (i18n.language || langUsedInUrl).startsWith("en");
+  const offerPageUrl = `${baseUrl}${getLocalizedPath(PAGE_KEYS.OFFER, langUsedInUrl)}`;
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "DryCleaningOrLaundry"],
@@ -101,7 +102,6 @@ export const SchemaOrg = () => {
     url: baseUrl,
     telephone: "+48531890827",
     email: "mariuszek1989poczta@wp.pl",
-    // FIX: Użycie istniejących plików – eliminuje błąd 404 w walidatorze Google Schema
     image: `${baseUrl}/images/dywany/88.avif`,
     logo: `${baseUrl}/android-chrome-192x192.png`,
     priceRange: "$$",
@@ -120,14 +120,15 @@ export const SchemaOrg = () => {
       longitude: 21.1471,
     },
     areaServed: [
-      {
-        "@type": "City",
-        name: "Radom",
-      },
-      {
-        "@type": "AdministrativeArea",
-        name: "województwo mazowieckie",
-      },
+      { "@type": "City", name: "Radom" },
+      { "@type": "City", name: "Kozienice" },
+      { "@type": "City", name: "Pionki" },
+      { "@type": "City", name: "Skaryszew" },
+      { "@type": "City", name: "Szydłowiec" },
+      { "@type": "City", name: "Iłża" },
+      { "@type": "AdministrativeArea", name: "Jedlińsk" },
+      { "@type": "AdministrativeArea", name: "Kowala" },
+      { "@type": "AdministrativeArea", name: "województwo mazowieckie" },
     ],
     openingHoursSpecification: [
       {
@@ -143,6 +144,78 @@ export const SchemaOrg = () => {
         closes: "15:00",
       },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: isEn ? "Cleaning Services" : "Oferta usług czyszczących",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_CARPETS, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "28",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.carpetCleaning"),
+            description: t("services.carpetCleaningDesc"),
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_FLOORING, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "15",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.floorCleaning"),
+            description: t("services.floorCleaningDesc"),
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_UPHOLSTERY, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "15",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.furnitureCleaning"),
+            description: t("services.furnitureCleaningDesc"),
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_DRYING, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "50",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.drying"),
+            description: t("services.dryingDesc"),
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_PAVER_CLEANING, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "7",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.paverCleaning"),
+            description: t("services.paverCleaningDesc"),
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_TILE_CLEANING, langUsedInUrl)}`,
+          priceCurrency: "PLN",
+          price: "12",
+          itemOffered: {
+            "@type": "Service",
+            name: t("services.tileCleaning"),
+            description: t("services.tileCleaningDesc"),
+          },
+        },
+      ],
+    },
     sameAs: socialLinksHrefs,
   };
 

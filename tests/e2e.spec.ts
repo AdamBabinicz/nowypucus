@@ -1,0 +1,229 @@
+import { test, expect, type Page } from "@playwright/test";
+
+const ALL_ROUTES = [
+  "/",
+  "/oferta",
+  "/realizacje",
+  "/sprzet",
+  "/o-firmie",
+  "/kontakt",
+  "/regulamin",
+  "/polityka-prywatnosci",
+  "/en",
+  "/en/services",
+  "/en/portfolio",
+  "/en/equipment",
+  "/en/about-us",
+  "/en/contact",
+];
+
+const THIRD_PARTY_HOSTS = [
+  "googletagmanager.com",
+  "google-analytics.com",
+  "googleadservices.com",
+  "doubleclick.net",
+  "connect.facebook.net",
+  "facebook.com",
+  "clarity.ms",
+];
+
+function attachErrorCollectors(page: Page, baseURL: string) {
+  const pageErrors: string[] = [];
+  const consoleErrors: string[] = [];
+  const failedOwnRequests: string[] = [];
+  const origin = new URL(baseURL).origin;
+
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      const text = msg.text();
+      if (!THIRD_PARTY_HOSTS.some((h) => text.includes(h))) {
+        consoleErrors.push(text);
+      }
+    }
+  });
+  page.on("response", (res) => {
+    const url = res.url();
+    if (url.startsWith(origin) && res.status() >= 400) {
+      failedOwnRequests.push(`${res.status()} ${url}`);
+    }
+  });
+
+  return { pageErrors, consoleErrors, failedOwnRequests };
+}
+
+test.describe("SUPER PUCUŚ — E2E & SEO", () => {
+  test("Wszystkie trasy z sitemap.xml renderują się bez błędów i z SEO meta", async ({
+    page,
+    baseURL,
+  }) => {
+    const collectors = attachErrorCollectors(page, baseURL!);
+
+    for (const route of ALL_ROUTES) {
+      const res = await page.goto(route, { waitUntil: "domcontentloaded" });
+      expect(res?.status(), `HTTP status dla ${route}`).toBe(200);
+
+      await expect(page.locator("#root")).not.toBeEmpty();
+      await expect(page.locator("h1").first()).toBeVisible();
+
+      const title = await page.title();
+      expect(title.trim().length, `Pusty <title> na ${route}`).toBeGreaterThan(10);
+
+      const canonical = await page
+        .locator('link[rel="canonical"]')
+        .first()
+        .getAttribute("href");
+      expect(canonical, `Brak canonical na ${route}`).toBeTruthy();
+
+      const hasHorizontalOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(hasHorizontalOverflow, `Poziomy scroll na ${route}`).toBe(false);
+    }
+
+    expect(collectors.pageErrors, "Błędy JS (pageerror)").toEqual([]);
+    expect(collectors.consoleErrors, "Błędy console.error").toEqual([]);
+    expect(collectors.failedOwnRequests, "Błędy HTTP >= 400").toEqual([]);
+  });
+
+  test("Strona główna: LCP obraz, OG/Twitter .jpg, Schema.org JSON-LD i lazy sekcje", async ({
+    page,
+    request,
+    baseURL,
+    isMobile,
+  }) => {
+    const collectors = attachErrorCollectors(page, baseURL!);
+    await page.goto("/", { waitUntil: "load" });
+
+    if (!isMobile) {
+      const heroImg = page.locator('img[src="/images/dywany/88.avif"]').first();
+      await expect(heroImg).toBeVisible();
+      await expect(async () => {
+        const loaded = await heroImg.evaluate(
+          (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+        );
+        expect(loaded).toBe(true);
+      }).toPass({ timeout: 10_000 });
+    } else {
+      await expect(page.locator("h1").first()).toBeVisible();
+    }
+
+    const ogImage = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    const twitterImage = await page
+      .locator('meta[name="twitter:image"]')
+      .getAttribute("content");
+    expect(ogImage).toBe("https://pranie-dywanow.j.pl/images/dywany/88.jpg");
+    expect(twitterImage).toBe("https://pranie-dywanow.j.pl/images/dywany/88.jpg");
+
+    const ogImgRes = await request.get("/images/dywany/88.jpg");
+    expect(ogImgRes.status()).toBe(200);
+
+    const ldJsonBlocks = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(ldJsonBlocks.length).toBeGreaterThan(0);
+    for (const rawJson of ldJsonBlocks) {
+      expect(() => JSON.parse(rawJson)).not.toThrow();
+    }
+    const combinedSchema = ldJsonBlocks.join(" ");
+    expect(combinedSchema).toContain("mariuszek1989poczta@wp.pl");
+    expect(combinedSchema).not.toContain("biuro@pranie-dywanow.j.pl");
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator("footer")).toBeVisible();
+
+    expect(collectors.pageErrors).toEqual([]);
+    expect(collectors.failedOwnRequests).toEqual([]);
+  });
+
+  test("Kalkulator wyceny: minimum 100 zł oraz wyliczenie > 100 zł", async ({
+    page,
+  }) => {
+    await page.addLocatorHandler(
+      page.locator("#cookiescript_injected"),
+      async () => {
+        const closeBtn = page.locator("#cookiescript_close");
+        if (await closeBtn.isVisible()) {
+          await closeBtn.click();
+        }
+      },
+    );
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    await page.getByRole("button", { name: /szybka wycena/i }).click();
+
+    const widthInput = page.locator("#calc-width");
+    const lengthInput = page.locator("#calc-length");
+    const calcBtn = page.getByRole("button", { name: /oblicz cenę/i });
+
+    await expect(widthInput).toBeVisible();
+
+    await widthInput.fill("100");
+    await lengthInput.fill("200");
+    await calcBtn.click();
+    await expect(page.getByText(/^100[,.]00\s*zł$/)).toBeVisible();
+
+    await widthInput.fill("300");
+    await lengthInput.fill("400");
+    await calcBtn.click();
+    await expect(page.getByText(/^336[,.]00\s*zł$/)).toBeVisible();
+
+    await page.locator('button[aria-label="Zamknij"]').click();
+    await expect(widthInput).toBeHidden();
+  });
+
+  test("Przełącznik języka PL <-> EN oraz tryb Dark/Light", async ({ page }) => {
+    await page.goto("/oferta", { waitUntil: "domcontentloaded" });
+
+    await page.locator("header button:visible", { hasText: /^EN$/ }).first().click();
+    await expect(page).toHaveURL(/\/en\/services$/);
+
+    await page.locator("header button:visible", { hasText: /^PL$/ }).first().click();
+    await expect(page).toHaveURL(/\/oferta$/);
+
+    const html = page.locator("html");
+    const wasDark = await html.evaluate((el) => el.classList.contains("dark"));
+    await page
+      .locator(
+        'header button[aria-label*="tryb"]:visible, header button[aria-label*="mode"]:visible',
+      )
+      .first()
+      .click();
+    const isDarkAfter = await html.evaluate((el) => el.classList.contains("dark"));
+    expect(isDarkAfter).toBe(!wasDark);
+  });
+
+  test("Spójność plików SEO / AI / WebMCP (sitemap, llms, ard, ai-catalog)", async ({
+    request,
+  }) => {
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapText = await sitemapRes.text();
+    expect(sitemapText).toContain("<urlset");
+    expect(sitemapText).toContain("https://pranie-dywanow.j.pl/oferta");
+    expect(sitemapText).toContain("https://pranie-dywanow.j.pl/en/services");
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    const llmsText = await llmsRes.text();
+    expect(llmsText).toContain("mariuszek1989poczta@wp.pl");
+    expect(llmsText).not.toContain("biuro@pranie-dywanow.j.pl");
+    expect(llmsText.toLowerCase()).not.toContain("tapicerki samochodowej");
+
+    for (const jsonPath of [
+      "/.well-known/ard.json",
+      "/ard.json",
+      "/.well-known/ai-catalog.json",
+      "/ai-catalog.json",
+    ]) {
+      const res = await request.get(jsonPath);
+      expect(res.status(), `Status dla ${jsonPath}`).toBe(200);
+      const data = await res.json();
+      expect(data.specVersion).toBe("1.0");
+      expect(Array.isArray(data.entries)).toBe(true);
+      expect(data.entries.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+});

@@ -26,7 +26,7 @@ const LanguageSelector = ({ onLanguageChange }: LanguageSelectorProps) => {
             ? "bg-gray-100 text-gray-700 border border-gray-300 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600 font-bold"
             : "text-gray-500 hover:bg-gray-100 dark:text-slate-400 dark:hover:bg-slate-700"
         }`}
-        aria-label={t("nav:switch_pl", "Przełącz na język polski")}
+        aria-label={`PL - ${t("nav:switch_pl", "Przełącz na język polski")}`}
       >
         PL
         {language === "pl" && (
@@ -41,7 +41,7 @@ const LanguageSelector = ({ onLanguageChange }: LanguageSelectorProps) => {
             ? "bg-gray-100 text-gray-700 border border-gray-300 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600 font-bold"
             : "text-gray-500 hover:bg-gray-100 dark:text-slate-400 dark:hover:bg-slate-700"
         }`}
-        aria-label={t("nav:switch_en", "Switch to English")}
+        aria-label={`EN - ${t("nav:switch_en", "Switch to English")}`}
       >
         EN
         {language === "en" && (

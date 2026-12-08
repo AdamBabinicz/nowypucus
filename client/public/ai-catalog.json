@@ -7,15 +7,49 @@
   "entries": [
     {
       "identifier": "urn:air:pranie-dywanow.j.pl:uslugi:czyszczenie",
-      "displayName": "SUPER PUCUŚ - Pranie dywanów i tapicerki",
+      "displayName": "SUPER PUCUŚ - Pranie dywanów, tapicerki i mycie kostki brukowej Radom",
       "type": "application/json",
       "url": "https://pranie-dywanow.j.pl/oferta",
-      "description": "Profesjonalne pranie dywanów, wykładzin, tapicerki meblowej oraz mycie kostki brukowej w Radomiu.",
-      "capabilities": ["pranie-dywanow", "pranie-tapicerki", "mycie-kostki"],
+      "description": "Pranie dywanów (od 28 zł/m²), wykładzin (od 15 zł/m²), tapicerki meblowej (od 15 zł), dosuszanie (50 zł/szt.) oraz mycie kostki brukowej (od 7 zł/m²) i płytek (od 12 zł/m²) w Radomiu i okolicach do 30 km.",
+      "capabilities": [
+        "pranie-dywanow",
+        "pranie-wykladzin",
+        "pranie-tapicerki-meblowej",
+        "dosuszanie-tapicerki-i-wykladzin",
+        "mycie-kostki-brukowej",
+        "mycie-plytek-i-posadzek"
+      ],
       "representativeQueries": [
         "pranie dywanów Radom",
+        "pralnia dywanów z odbiorem Radom",
         "czyszczenie tapicerki meblowej Radom",
-        "mycie kostki brukowej Radom"
+        "pranie narożnika kanapy Radom",
+        "mycie kostki brukowej Radom",
+        "czyszczenie wykładzin biurowych Radom"
+      ]
+    },
+    {
+      "identifier": "urn:air:pranie-dywanow.j.pl:strony:realizacje",
+      "displayName": "SUPER PUCUŚ - Realizacje przed i po",
+      "type": "text/html",
+      "url": "https://pranie-dywanow.j.pl/realizacje",
+      "description": "Zdjęcia przed i po czyszczeniu dywanów, wykładzin, mebli tapicerowanych i kostki brukowej w Radomiu, Kozienicach i Pionkach.",
+      "capabilities": ["galeria-realizacji", "opinie-klientow"],
+      "representativeQueries": [
+        "efekty prania dywanów Radom",
+        "mycie kostki brukowej przed i po Radom"
+      ]
+    },
+    {
+      "identifier": "urn:air:pranie-dywanow.j.pl:strony:kontakt",
+      "displayName": "SUPER PUCUŚ - Kontakt i wycena (+48 531 890 827)",
+      "type": "text/html",
+      "url": "https://pranie-dywanow.j.pl/kontakt",
+      "description": "Zamówienie usługi i bezpłatna wycena telefoniczna lub mailowa w Radomiu i okolicach do 30 km. Pon-Pt 8:00-17:00, Sob 9:00-15:00.",
+      "capabilities": ["kontakt-telefoniczny", "bezplatna-wycena", "faq"],
+      "representativeQueries": [
+        "SUPER PUCUŚ Radom telefon",
+        "zamówić pranie dywanu Radom"
       ]
     }
   ]

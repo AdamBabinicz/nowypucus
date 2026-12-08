@@ -794,10 +794,10 @@ const Home = () => {
                       {t("contact.email")}
                     </h3>
                     <a
-                      href="mailto:biuro@pranie-dywanow.j.pl"
+                      href="mailto:mariuszek1989poczta@wp.pl"
                       className="text-primary dark:text-sky-400 font-medium text-lg hover:underline"
                     >
-                      biuro@pranie-dywanow.j.pl
+                      mariuszek1989poczta@wp.pl
                     </a>
                   </div>
                 </div>

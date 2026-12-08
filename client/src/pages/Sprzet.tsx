@@ -359,7 +359,7 @@ const Sprzet = () => {
             <p className="text-foreground/80 dark:text-foreground/80 text-center mb-8">
               {t("equipmentPage.productsDesc")}
             </p>
-            <div className="overflow-x-auto bg-card dark:bg-card rounded-xl shadow-md">
+            <div className="overflow-x-auto bg-card dark:bg-card rounded-xl shadow-md" tabIndex={0}>
               <table className="min-w-full divide-y divide-border dark:divide-border">
                 <thead className="bg-muted/50 dark:bg-muted/50">
                   <tr>

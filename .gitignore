@@ -6,3 +6,6 @@ vite.config.ts.*
 *.tar.gz
 *.txt
 /pliki
+playwright-report
+test-results
+_archiwum_obrazow
