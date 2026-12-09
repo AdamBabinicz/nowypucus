@@ -15,6 +15,7 @@ interface ServiceCardProps {
   features: Feature[];
   image: string;
   priceTag?: string;
+  priority?: boolean;
   modalContent: {
     title: string;
     content: React.ReactNode;
@@ -28,6 +29,7 @@ const ServiceCard = ({
   features,
   image,
   priceTag,
+  priority = false,
   modalContent,
 }: ServiceCardProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,7 +73,8 @@ const ServiceCard = ({
           width="800"
           height="600"
           decoding="async"
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          {...(priority ? ({ fetchpriority: "high" } as React.ImgHTMLAttributes<HTMLImageElement>) : {})}
           className="w-full h-80 object-cover"
         />
         <div className="p-6 flex-grow">

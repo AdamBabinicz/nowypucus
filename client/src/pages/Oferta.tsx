@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import ServiceCard from "@/components/ServiceCard";
 import CallToAction from "@/components/CallToAction";
 import ContentContainer from "@/components/ContentContainer";
@@ -22,28 +21,6 @@ const Oferta = () => {
   const plUrl = `${domain}${getLocalizedPath(PAGE_KEYS.OFFER, "pl")}`;
   const enUrl = `${domain}${getLocalizedPath(PAGE_KEYS.OFFER, "en")}`;
   const canonicalUrl = isPl ? plUrl : enUrl;
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-      },
-    },
-  };
 
   const services = [
     {
@@ -533,28 +510,13 @@ const Oferta = () => {
           bg-gradient-to-r from-primary-700 to-primary-800"
       >
         <ContentContainer className="text-center">
-          <motion.h1
-            className="font-limelight text-3xl md:text-4xl font-bold dark:text-white mb-4"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold dark:text-white mb-4">
             {t("servicesPage.title")}
-          </motion.h1>
-          <motion.div
-            className="w-20 h-1 bg-primary mx-auto mb-6"
-            initial={{ width: 0 }}
-            animate={{ width: "5rem" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          ></motion.div>
-          <motion.p
-            className="dark:text-white text-lg max-w-2xl mx-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          </h1>
+          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p className="dark:text-white text-lg max-w-2xl mx-auto">
             {t("servicesPage.subtitle")}
-          </motion.p>
+          </p>
         </ContentContainer>
       </section>
 
@@ -566,30 +528,27 @@ const Oferta = () => {
               {t("services.titleHighlight")}
             </span>
           </h2>
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-          >
-            {services.map((service) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => {
               const localizedSlug = getLocalizedSlug(
                 service.id as PageKey,
                 currentLang,
               );
               return (
-                <motion.div
+                <div
                   key={service.id}
-                  variants={itemVariants}
                   id={localizedSlug}
                   className="scroll-mt-24 md:scroll-mt-32"
                 >
-                  <ServiceCard {...service} id={localizedSlug} />
-                </motion.div>
+                  <ServiceCard
+                    {...service}
+                    id={localizedSlug}
+                    priority={index === 0}
+                  />
+                </div>
               );
             })}
-          </motion.div>
+          </div>
         </ContentContainer>
       </section>
 

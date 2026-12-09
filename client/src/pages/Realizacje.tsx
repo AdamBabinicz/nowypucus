@@ -363,28 +363,13 @@ const Realizacje = () => {
       </Helmet>
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20 text-primary-foreground">
         <ContentContainer className="text-center">
-          <motion.h1
-            className="font-limelight text-3xl md:text-4xl font-bold mb-4 text-foreground"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold mb-4 text-foreground">
             {t("realizacjePage.title")}
-          </motion.h1>
-          <motion.div
-            className="w-20 h-1 bg-primary mx-auto mb-6"
-            initial={{ width: 0 }}
-            animate={{ width: "5rem" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          />
-          <motion.p
-            className="text-lg md:text-xl max-w-2xl mx-auto text-foreground"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          </h1>
+          <div className="w-20 h-1 bg-primary mx-auto mb-6" />
+          <p className="text-lg md:text-xl max-w-2xl mx-auto text-foreground">
             {t("realizacjePage.subtitle")}
-          </motion.p>
+          </p>
         </ContentContainer>
       </section>
       <section

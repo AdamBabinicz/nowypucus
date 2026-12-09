@@ -129,28 +129,13 @@ const Contact = () => {
 
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20">
         <ContentContainer className="text-center">
-          <motion.h1
-            className="font-limelight text-3xl md:text-4xl font-bold text-foreground dark:text-white mb-4"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold text-foreground dark:text-white mb-4">
             {t("contactPage.title")}
-          </motion.h1>
-          <motion.div
-            className="w-20 h-1 bg-primary mx-auto mb-6"
-            initial={{ width: 0 }}
-            animate={{ width: "5rem" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          ></motion.div>
-          <motion.p
-            className="text-foreground dark:text-white text-lg max-w-2xl mx-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
+          </h1>
+          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
+          <p className="text-foreground dark:text-white text-lg max-w-2xl mx-auto">
             {t("contactPage.subtitle")}
-          </motion.p>
+          </p>
         </ContentContainer>
       </section>
 
