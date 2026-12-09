@@ -20,6 +20,7 @@ if (!fs.existsSync(DIST) || !fs.existsSync(ASSETS)) {
 const requiredFiles = [
   ".htaccess",
   "index.html",
+  "robots.txt",
   "sitemap.xml",
   "llms.txt",
   "ard.json",
@@ -201,6 +202,20 @@ for (const item of prerenderChecks) {
       fail(`${item.file}: niepoprawny JSON-LD`);
     }
   }
+}
+
+// 6. Kompletnosc sitemap.xml (16/16 tras) oraz robots.txt
+const sitemapXml = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
+for (const item of prerenderChecks) {
+  const expectedLoc = `<loc>https://pranie-dywanow.j.pl${item.route}</loc>`;
+  if (!sitemapXml.includes(expectedLoc)) {
+    fail(`dist/public/sitemap.xml: brak wpisu ${expectedLoc}`);
+  }
+}
+
+const robotsTxt = fs.readFileSync(path.join(DIST, "robots.txt"), "utf8");
+if (!robotsTxt.includes("Sitemap: https://pranie-dywanow.j.pl/sitemap.xml")) {
+  fail("dist/public/robots.txt nie zawiera dyrektywy Sitemap");
 }
 
 if (errors.length > 0) {
