@@ -390,6 +390,11 @@ function renderRouteHtml(baseHtml, routeEntry, lang) {
     `<link rel="alternate" hreflang="pl" href="${escapeHtml(plUrl)}" data-rh="true" />`,
     `<link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" data-rh="true" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(plUrl)}" data-rh="true" />`,
+    ...(routeEntry.key === "offer"
+      ? [
+          `<link rel="preload" as="image" href="/images/dywany/83.avif" fetchpriority="high" />`,
+        ]
+      : []),
     ...schemas.map(
       (schema) =>
         `<script type="application/ld+json" data-rh="true">${safeJsonLd(schema)}</script>`,
