@@ -19,7 +19,7 @@ import ContentContainer from "@/components/ContentContainer";
 const Contact = () => {
   const { t, i18n } = useTranslation();
   const domain = "https://pranie-dywanow.j.pl";
-  const currentPath = i18n.language === "pl" ? "/kontakt" : "/contact";
+  const currentPath = i18n.language.startsWith("en") ? "/en/contact" : "/kontakt";
   const canonicalUrl = `${domain}${currentPath}`;
   const googleReviewLink =
     "https://search.google.com/local/writereview?placeid=ChIJ_9Tq7MReGEcRwnvtzQGkWL0";
@@ -123,36 +123,8 @@ const Contact = () => {
         />
         <link rel="canonical" href={canonicalUrl} />
         <link rel="alternate" hrefLang="pl" href={`${domain}/kontakt`} />
-        <link rel="alternate" hrefLang="en" href={`${domain}/contact`} />
+        <link rel="alternate" hrefLang="en" href={`${domain}/en/contact`} />
         <link rel="alternate" hrefLang="x-default" href={`${domain}/kontakt`} />
-
-        <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "SUPER PUCUŚ",
-            "image": "https://pranie-dywanow.j.pl/logo.avif",
-            "telephone": "+48531890827",
-            "email": "mariuszek1989poczta@wp.pl",
-            "address": {"@type": "PostalAddress", "addressLocality": "Radom", "addressRegion": "mazowieckie", "addressCountry": "PL"},
-            "geo": {"@type": "GeoCoordinates", "latitude": 51.4027, "longitude": 21.1470},
-            "url": "https://pranie-dywanow.j.pl",
-            "sameAs": [
-              "https://www.facebook.com/super.pucus",
-              "https://www.instagram.com/mariuszkucharski7",
-              "https://m.me/super.pucus",
-              "https://twitter.com/Mariusz04417578",
-              "https://pl.pinterest.com/praniedywanow03",
-              "https://www.youtube.com/@SuperPucusRadom",
-              "https://maps.app.goo.gl/htxu5uJDo4ZiFsKo6"
-            ],
-            "openingHoursSpecification": [
-              {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"},
-              {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}
-            ],
-            "priceRange": "PLN"
-          }
-        `}</script>
       </Helmet>
 
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20">

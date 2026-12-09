@@ -226,4 +226,70 @@ test.describe("SUPER PUCUŚ — E2E & SEO", () => {
       expect(data.entries.length).toBeGreaterThanOrEqual(3);
     }
   });
+
+  test("Surowy HTML podstron (bez JS) ma wlasne SEO meta, canonical, JSON-LD i zero 301", async ({
+    request,
+  }) => {
+    const routes = [
+      { route: "/", lang: "pl", expectBreadcrumb: false },
+      { route: "/oferta", lang: "pl", expectBreadcrumb: true },
+      { route: "/o-firmie", lang: "pl", expectBreadcrumb: true },
+      { route: "/realizacje", lang: "pl", expectBreadcrumb: true },
+      { route: "/sprzet", lang: "pl", expectBreadcrumb: true },
+      { route: "/kontakt", lang: "pl", expectBreadcrumb: true },
+      { route: "/regulamin", lang: "pl", expectBreadcrumb: true },
+      { route: "/polityka-prywatnosci", lang: "pl", expectBreadcrumb: true },
+      { route: "/en", lang: "en", expectBreadcrumb: false },
+      { route: "/en/services", lang: "en", expectBreadcrumb: true },
+      { route: "/en/about-us", lang: "en", expectBreadcrumb: true },
+      { route: "/en/portfolio", lang: "en", expectBreadcrumb: true },
+      { route: "/en/equipment", lang: "en", expectBreadcrumb: true },
+      { route: "/en/contact", lang: "en", expectBreadcrumb: true },
+      { route: "/en/terms-of-service", lang: "en", expectBreadcrumb: true },
+      { route: "/en/privacy-policy", lang: "en", expectBreadcrumb: true },
+    ];
+
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+
+    for (const item of routes) {
+      const res = await request.get(item.route, { maxRedirects: 0 });
+      expect(res.status(), `Status bez redirect dla ${item.route}`).toBe(200);
+
+      const html = await res.text();
+      expect(html, `lang dla ${item.route}`).toContain(`<html lang="${item.lang}"`);
+      expect(html, `canonical dla ${item.route}`).toContain(
+        `rel="canonical" href="https://pranie-dywanow.j.pl${item.route}"`,
+      );
+      expect(html, `hreflang pl dla ${item.route}`).toContain('hreflang="pl"');
+      expect(html, `hreflang en dla ${item.route}`).toContain('hreflang="en"');
+      expect(html, `hreflang x-default dla ${item.route}`).toContain('hreflang="x-default"');
+
+      const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/);
+      const title = titleMatch ? titleMatch[1].trim() : "";
+      expect(title.length, `Pusty title na ${item.route}`).toBeGreaterThan(5);
+      expect(titles.has(title), `Zduplikowany title na ${item.route}: ${title}`).toBe(false);
+      titles.add(title);
+
+      const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+      const desc = descMatch ? descMatch[1].trim() : "";
+      expect(desc.length, `Pusty description na ${item.route}`).toBeGreaterThan(20);
+      expect(descriptions.has(desc), `Zduplikowany description na ${item.route}`).toBe(false);
+      descriptions.add(desc);
+
+      const ldMatches = [
+        ...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+      ];
+      expect(
+        ldMatches.length,
+        `Liczba blokow JSON-LD na ${item.route}`,
+      ).toBe(item.expectBreadcrumb ? 3 : 2);
+      for (const m of ldMatches) {
+        expect(() => JSON.parse(m[1])).not.toThrow();
+      }
+    }
+
+    const hiddenRes = await request.get("/_prerender/oferta.html", { maxRedirects: 0 });
+    expect(hiddenRes.status()).toBe(404);
+  });
 });

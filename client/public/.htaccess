@@ -28,8 +28,8 @@ AddDefaultCharset utf-8
         Header set Access-Control-Allow-Origin "*"
     </FilesMatch>
 
-    # Brak cache dla index.html (żeby przeglądarki zawsze pobierały nową wersję aplikacji)
-    <FilesMatch "^index\.html$">
+    # Brak cache dla plików HTML (index.html oraz prerenderowane podstrony)
+    <FilesMatch "\.html$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
 
@@ -44,6 +44,14 @@ RewriteRule ^zamow-pranie-dywanow-wykladzin-tapicerki-meblowej/?$ /kontakt [L,R=
 RewriteRule ^czyszczenie-i-usuwanie-plam-z-dywanow-wykladzin-tapicerki-meblowej/?$ /realizacje [L,R=301,NC]
 RewriteRule ^czyszczenie-kostki-brukowej-wykladzin-tapicerki-meblowej/?$ /realizacje [L,R=301,NC]
 RewriteRule ^czyszczenie-tapicerki-meblowej-dywanow-wykladzin-oraz-kostki-brukowej/?$ /realizacje [L,R=301,NC]
+
+# 5b. Prerenderowane podstrony SEO (HTTP 200 bez fizycznych katalogów i bez DirectorySlash 301)
+RewriteCond %{THE_REQUEST} \s/_prerender/ [NC]
+RewriteRule ^ - [R=404,L]
+
+RewriteRule ^(oferta|o-firmie|realizacje|sprzet|kontakt|regulamin|polityka-prywatnosci)/?$ /_prerender/$1.html [L]
+RewriteRule ^en/?$ /_prerender/en.html [L]
+RewriteRule ^en/(services|about-us|portfolio|equipment|contact|terms-of-service|privacy-policy)/?$ /_prerender/en/$1.html [L]
 
 # 6. Obsługa React Router (fallback na index.html)
 RewriteCond %{REQUEST_FILENAME} !-f

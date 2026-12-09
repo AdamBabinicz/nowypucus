@@ -2,6 +2,7 @@ import { fileURLToPath } from "url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import fs from "fs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -50,8 +51,64 @@ function inlineCriticalCss(): Plugin {
   };
 }
 
+function previewPrerenderMiddleware(): Plugin {
+  return {
+    name: "preview-prerender-middleware",
+    configurePreviewServer(server) {
+      const distDir = path.resolve(__dirname, "dist/public");
+      const prerenderDir = path.join(distDir, "_prerender");
+      const prerenderRoutes = new Set([
+        "/oferta",
+        "/o-firmie",
+        "/realizacje",
+        "/sprzet",
+        "/kontakt",
+        "/regulamin",
+        "/polityka-prywatnosci",
+        "/en",
+        "/en/services",
+        "/en/about-us",
+        "/en/portfolio",
+        "/en/equipment",
+        "/en/contact",
+        "/en/terms-of-service",
+        "/en/privacy-policy",
+      ]);
+
+      server.middlewares.use((req, res, next) => {
+        const urlPath = (req.url || "/").split("?")[0];
+        const normalized =
+          urlPath.length > 1 && urlPath.endsWith("/")
+            ? urlPath.slice(0, -1)
+            : urlPath;
+
+        if (normalized.startsWith("/_prerender/")) {
+          res.statusCode = 404;
+          res.end("Not Found");
+          return;
+        }
+
+        if (prerenderRoutes.has(normalized)) {
+          const target = path.join(
+            prerenderDir,
+            `${normalized.slice(1)}.html`,
+          );
+          if (fs.existsSync(target)) {
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(fs.readFileSync(target, "utf8"));
+            return;
+          }
+        }
+
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), inlineCriticalCss()],
+  plugins: [react(), inlineCriticalCss(), previewPrerenderMiddleware()],
   root: path.resolve(__dirname, "client"),
   resolve: {
     alias: {

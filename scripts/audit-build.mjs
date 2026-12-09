@@ -91,6 +91,118 @@ if (llms.includes("biuro@pranie-dywanow.j.pl") || llms.toLowerCase().includes("t
   fail("dist/public/llms.txt zawiera nieaktualny e-mail lub tapicerke samochodowa");
 }
 
+// 5. Prerenderowane podstrony HTML + ochrona przed Apache DirectorySlash 301
+const forbiddenRouteDirs = [
+  "oferta",
+  "o-firmie",
+  "realizacje",
+  "sprzet",
+  "kontakt",
+  "regulamin",
+  "polityka-prywatnosci",
+  "en",
+];
+for (const dirName of forbiddenRouteDirs) {
+  if (fs.existsSync(path.join(DIST, dirName))) {
+    fail(`W dist/public istnieje fizyczny katalog "${dirName}/" — grozi 301 DirectorySlash na cba.pl!`);
+  }
+}
+
+const htaccessContent = fs.readFileSync(path.join(DIST, ".htaccess"), "utf8");
+if (!htaccessContent.includes("/_prerender/")) {
+  fail("dist/public/.htaccess nie zawiera regul przepisywania na /_prerender/");
+}
+
+const prerenderChecks = [
+  { route: "/", file: "index.html", lang: "pl", expectBreadcrumb: false },
+  { route: "/oferta", file: "_prerender/oferta.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/o-firmie", file: "_prerender/o-firmie.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/realizacje", file: "_prerender/realizacje.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/sprzet", file: "_prerender/sprzet.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/kontakt", file: "_prerender/kontakt.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/regulamin", file: "_prerender/regulamin.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/polityka-prywatnosci", file: "_prerender/polityka-prywatnosci.html", lang: "pl", expectBreadcrumb: true },
+  { route: "/en", file: "_prerender/en.html", lang: "en", expectBreadcrumb: false },
+  { route: "/en/services", file: "_prerender/en/services.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/about-us", file: "_prerender/en/about-us.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/portfolio", file: "_prerender/en/portfolio.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/equipment", file: "_prerender/en/equipment.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/contact", file: "_prerender/en/contact.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/terms-of-service", file: "_prerender/en/terms-of-service.html", lang: "en", expectBreadcrumb: true },
+  { route: "/en/privacy-policy", file: "_prerender/en/privacy-policy.html", lang: "en", expectBreadcrumb: true },
+];
+
+const seenTitles = new Set();
+const seenDescriptions = new Set();
+
+for (const item of prerenderChecks) {
+  const fullPath = path.join(DIST, item.file);
+  if (!fs.existsSync(fullPath)) {
+    fail(`Brak prerenderowanego pliku: ${item.file}`);
+    continue;
+  }
+
+  const pageHtml = fs.readFileSync(fullPath, "utf8");
+  const head1024 = Buffer.from(pageHtml, "utf8").subarray(0, 1024).toString("utf8");
+  if (!/charset=["']?UTF-8/i.test(head1024)) {
+    fail(`${item.file}: <meta charset="UTF-8"> poza pierwszymi 1024 bajtami`);
+  }
+
+  if (!new RegExp(`<html\\s+lang="${item.lang}"`).test(pageHtml)) {
+    fail(`${item.file}: brak <html lang="${item.lang}">`);
+  }
+
+  const titleMatch = pageHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/);
+  const titleVal = titleMatch ? titleMatch[1].trim() : "";
+  if (!titleVal) {
+    fail(`${item.file}: pusty <title>`);
+  } else if (seenTitles.has(titleVal)) {
+    fail(`${item.file}: zduplikowany <title> ("${titleVal}")`);
+  } else {
+    seenTitles.add(titleVal);
+  }
+
+  const descMatch = pageHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+  const descVal = descMatch ? descMatch[1].trim() : "";
+  if (!descVal) {
+    fail(`${item.file}: pusty meta description`);
+  } else if (seenDescriptions.has(descVal)) {
+    fail(`${item.file}: zduplikowany meta description`);
+  } else {
+    seenDescriptions.add(descVal);
+  }
+
+  const expectedCanonical = `https://pranie-dywanow.j.pl${item.route}`;
+  if (!pageHtml.includes(`rel="canonical" href="${expectedCanonical}"`)) {
+    fail(`${item.file}: brak canonical=${expectedCanonical}`);
+  }
+
+  if (
+    !pageHtml.includes('hreflang="pl"') ||
+    !pageHtml.includes('hreflang="en"') ||
+    !pageHtml.includes('hreflang="x-default"')
+  ) {
+    fail(`${item.file}: brak kompletu linkow hreflang`);
+  }
+
+  if (pageHtml.includes("biuro@pranie-dywanow.j.pl")) {
+    fail(`${item.file}: zawiera stary e-mail biuro@pranie-dywanow.j.pl`);
+  }
+
+  const ldMatches = [...pageHtml.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  const expectedSchemas = item.expectBreadcrumb ? 3 : 2;
+  if (ldMatches.length !== expectedSchemas) {
+    fail(`${item.file}: oczekiwano ${expectedSchemas} blokow JSON-LD, znaleziono ${ldMatches.length}`);
+  }
+  for (const m of ldMatches) {
+    try {
+      JSON.parse(m[1]);
+    } catch {
+      fail(`${item.file}: niepoprawny JSON-LD`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error("\nBLEDY AUDYTU:");
   for (const err of errors) console.error(" - " + err);
