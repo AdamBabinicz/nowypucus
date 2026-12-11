@@ -499,3 +499,118 @@ span[data-cs-show-title="cookie-script"]:hover,
 .dark #cookiescript_close {
   color: #f8fafc !important;
 }
+
+/* === Open Agentic Web (#agent-app & assistant-review) === */
+#agent-app {
+  --ns-font: inherit;
+  --ns-bg: hsl(var(--background));
+  --ns-fg: hsl(var(--foreground));
+  --ns-primary: hsl(var(--primary));
+  --ns-accent: hsl(var(--marine-h) var(--marine-s) var(--marine-l));
+  --ns-border: hsl(var(--border));
+  --ns-panelbg: hsl(var(--card));
+  --ns-msgbg: hsl(var(--muted));
+  --ns-muted: hsl(var(--muted-foreground));
+}
+.dark #agent-app {
+  --ns-primary: hsl(var(--sidebar-primary));
+  --ns-accent: hsl(var(--marine-h) var(--marine-s) 30%);
+  --ns-border: hsl(var(--sidebar-border));
+}
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  height: min(460px, 55vh);
+  min-height: 320px;
+}
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--radius);
+}
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: hsl(var(--muted)); }
+#agent-app .ns-consent {
+  background: hsl(var(--muted));
+  border: 1px solid var(--ns-border);
+  color: var(--ns-fg);
+}
+.dark #agent-app .ns-consent {
+  background: hsl(var(--sidebar-background));
+}
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+body > dialog.assistant-review {
+  max-width: 640px;
+  width: 88%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) + 4px);
+  padding: 24px;
+  font-family: inherit;
+  font-size: 15px;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.35);
+}
+body > dialog.assistant-review::backdrop { background: rgb(0 0 0 / 0.6); }
+body > dialog.assistant-review h2 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 700; }
+body > dialog.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+body > dialog.assistant-review dt { font-weight: 600; color: hsl(var(--muted-foreground)); }
+body > dialog.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+body > dialog.assistant-review details { margin: 12px 0; }
+body > dialog.assistant-review pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: hsl(var(--muted));
+}
+body > dialog.assistant-review .assistant-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+body > dialog.assistant-review button {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: 1px solid transparent;
+}
+body > dialog.assistant-review .assistant-decline {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+@media (min-width: 760px) {
+  .assistant-panels { grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; }
+}
+@media (max-width: 760px) {
+  body > dialog.assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  body > dialog.assistant-review dd { margin-bottom: 8px; }
+}

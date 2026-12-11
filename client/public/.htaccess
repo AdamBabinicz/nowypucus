@@ -12,7 +12,7 @@ RewriteRule ^index\.html$ https://pranie-dywanow.j.pl/ [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 4. Bezpieczeństwo i Cache
+# 4. Bezpieczeństwo, MIME, CORS i Cache
 Options -Indexes
 AddDefaultCharset utf-8
 
@@ -22,7 +22,7 @@ AddDefaultCharset utf-8
     Header set X-Frame-Options "SAMEORIGIN"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # Cache dla zasobów statycznych
+    # Cache dla zasobów statycznych (obrazy, fonty, paczki z hashem)
     <FilesMatch "\.(ico|jpe?g|png|gif|swf|svg|avif|webp|mp4|webm|woff2?|ttf|otf|css|js|webmanifest)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
         Header set Access-Control-Allow-Origin "*"
@@ -32,6 +32,35 @@ AddDefaultCharset utf-8
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
+
+    # Pliki Open Agentic Web (.json, .hocon) - brak agresywnego cache + CORS
+    <FilesMatch "\.(json|hocon)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    </FilesMatch>
+
+    # Niehashowane skrypty akcji i mostka agenta
+    <FilesMatch "^(site-actions|bridge-actions|pricing-core)\.js$">
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    </FilesMatch>
+
+    # Mostek P2P musi pozwalać na komunikację/osadzanie przez partnerów Open Agentic Web
+    <Files "action-bridge.html">
+        Header unset X-Frame-Options
+        Header set Content-Security-Policy "frame-ancestors *"
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
+
+    <Files "sandbox-worker.js">
+        Header set Content-Security-Policy "sandbox allow-scripts; default-src 'none'"
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
 
     Header append Vary "Accept-Encoding"
 </IfModule>
@@ -53,7 +82,10 @@ RewriteRule ^(oferta|o-firmie|realizacje|sprzet|kontakt|regulamin|polityka-prywa
 RewriteRule ^en/?$ /_prerender/en.html [L]
 RewriteRule ^en/(services|about-us|portfolio|equipment|contact|terms-of-service|privacy-policy)/?$ /_prerender/en/$1.html [L]
 
-# 6. Obsługa React Router (fallback na index.html)
+# 6. Obsługa React Router (fallback na index.html z wyłączeniem plików agentowych i JSON)
+RewriteCond %{REQUEST_URI} !^/(agent-manifest\.json|agent-mcp\.json|links\.json|ard\.json|ai-catalog\.json|robots\.txt|sitemap\.xml|llms\.txt|site-actions\.js)$ [NC]
+RewriteCond %{REQUEST_URI} !^/.*\.(network\.json|hocon)$ [NC]
+RewriteCond %{REQUEST_URI} !^/(\.well-known|bridge|runtime)/ [NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
@@ -66,6 +98,9 @@ RewriteRule . /index.html [L]
 </IfModule>
 
 # 8. Dodatkowe typy plików
+AddType application/json .json
+AddType text/plain .hocon
+AddType application/javascript .js
 AddType image/avif .avif
 AddType image/webp .webp
 

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "super_pucus"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -29,6 +29,20 @@ const requiredFiles = [
   ".well-known/ai-catalog.json",
   "images/dywany/88.avif",
   "images/dywany/88.jpg",
+  "catalog.json",
+  "agent-manifest.json",
+  "super_pucus.hocon",
+  "super_pucus.network.json",
+  "agent-mcp.json",
+  "links.json",
+  ".well-known/nsdeploy.json",
+  ".well-known/nsdeploy-agent.json",
+  "site-actions.js",
+  "bridge/action-bridge.html",
+  "bridge/agent-manifest.json",
+  "bridge/bridge-actions.js",
+  "bridge/pricing-core.js",
+  "runtime/index.js",
 ];
 for (const rel of requiredFiles) {
   if (!fs.existsSync(path.join(DIST, rel))) {
@@ -36,7 +50,12 @@ for (const rel of requiredFiles) {
   }
 }
 
-// 2. Synchronizacja .well-known <-> public
+// 2. Synchronizacja .well-known <-> public oraz shared/catalog.json
+const sharedCatalogPath = path.resolve("shared/catalog.json");
+const distCatalogPath = path.join(DIST, "catalog.json");
+if (fs.existsSync(sharedCatalogPath) && fs.existsSync(distCatalogPath) && sha256(sharedCatalogPath) !== sha256(distCatalogPath)) {
+  fail("Rozjazd zawartosci pomiedzy shared/catalog.json a dist/public/catalog.json");
+}
 for (const name of ["ard.json", "ai-catalog.json"]) {
   const a = path.join(DIST, name);
   const b = path.join(DIST, ".well-known", name);

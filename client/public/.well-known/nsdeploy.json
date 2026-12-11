@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "super_pucus",
+      "front_man": "pucus_front",
+      "aliases": [
+        "super_pucus",
+        "pucus_front"
+      ],
+      "url": "super_pucus"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

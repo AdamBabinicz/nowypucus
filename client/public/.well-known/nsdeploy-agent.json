@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "super_pucus",
+  "front_man": "pucus_front",
+  "available": false,
+  "reason": "Static browser bundle on cba.pl; cross-site calls use the action bridge."
+}

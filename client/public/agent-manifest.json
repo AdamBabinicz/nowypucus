@@ -1,0 +1,82 @@
+{
+  "brand": "SUPER PUCUŚ",
+  "networks": [
+    {
+      "name": "super_pucus",
+      "front_man": "pucus_front",
+      "hocon": "./super_pucus.network.json",
+      "description": "Local cleaning service advisor and deterministic quote estimator for SUPER PUCUŚ (carpets, rugs, upholstery, drying, paving stones, tiles) within 30 km of Radom.",
+      "tags": [
+        "carpet-cleaning",
+        "upholstery-cleaning",
+        "paver-washing",
+        "radom",
+        "deterministic-quotes"
+      ],
+      "sample_queries": [
+        "Mam dwa dywany 200x300 cm do prania z odbiorem w Pionkach. Ile to będzie kosztować orientacyjnie?",
+        "Czy dojeżdżacie do Skaryszewa na pranie narożnika i 4 krzeseł?",
+        "Clean a car interior and reserve a wedding tent 90 km from Radom with online card payment."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only offer catalog, deterministic estimator, and 30 km area check shared via action bridge; no visitor private data leaves the browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "super_pucus",
+    "front_man": "pucus_front",
+    "available": false,
+    "reason": "Static browser bundle on cba.pl; cross-site calls use the action bridge."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "super_pucus",
+        "front_man": "pucus_front",
+        "aliases": [
+          "super_pucus",
+          "pucus_front"
+        ],
+        "url": "super_pucus"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_offer_catalog",
+      "estimate_service_quote",
+      "check_service_area",
+      "add_to_estimate",
+      "prepare_inquiry_draft"
+    ]
+  }
+}

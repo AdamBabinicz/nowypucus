@@ -4,7 +4,10 @@ import path from "node:path";
 const ROOT = process.cwd();
 const DIST = path.resolve(ROOT, "dist/public");
 const PRERENDER_DIR = path.join(DIST, "_prerender");
-const BASE_URL = "https://pranie-dywanow.j.pl";
+const catalog = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/catalog.json"), "utf8"),
+);
+const BASE_URL = catalog.baseUrl;
 
 const baseHtmlPath = path.join(DIST, "index.html");
 if (!fs.existsSync(baseHtmlPath)) {
@@ -80,25 +83,6 @@ const ROUTES = [
   },
 ];
 
-const HASH_SLUGS = {
-  pl: {
-    carpets: "dywany",
-    flooring: "wykladziny",
-    upholstery: "meble",
-    drying: "dosuszanie",
-    pavers: "kostka",
-    tiles: "plytki",
-  },
-  en: {
-    carpets: "carpets",
-    flooring: "flooring",
-    upholstery: "furniture",
-    drying: "drying",
-    pavers: "pavers",
-    tiles: "tiles",
-  },
-};
-
 const SOCIAL_LINKS = [
   "https://www.facebook.com/super.pucus",
   "https://www.instagram.com/mariuszkucharski7",
@@ -120,11 +104,51 @@ const escapeHtml = (str) =>
 const safeJsonLd = (obj) =>
   JSON.stringify(obj).replace(/</g, "\\u003c");
 
-function buildSchemas(routeEntry, lang) {
-  const tr = translations[lang];
-  const hashes = HASH_SLUGS[lang];
+function buildOfferItems(lang) {
   const offerPath = lang === "pl" ? "/oferta" : "/en/services";
   const offerPageUrl = `${BASE_URL}${offerPath}`;
+
+  return catalog.offers.map((offer) => {
+    const hash = lang === "en" ? offer.hashEn : offer.hashPl;
+    const unitText = lang === "en" ? offer.unitLabelEn : offer.unitLabelPl;
+    const priceSpec = {
+      "@type": "UnitPriceSpecification",
+      priceCurrency: catalog.currency,
+      unitCode: offer.unitCode,
+      unitText,
+    };
+
+    if (offer.priceType === "fixed") {
+      priceSpec.price = offer.minPrice;
+    } else if (offer.priceType === "range" && offer.maxPrice !== null) {
+      priceSpec.minPrice = offer.minPrice;
+      priceSpec.maxPrice = offer.maxPrice;
+    } else {
+      priceSpec.minPrice = offer.minPrice;
+    }
+
+    const entry = {
+      "@type": "Offer",
+      url: `${offerPageUrl}#${hash}`,
+      priceCurrency: catalog.currency,
+      priceSpecification: priceSpec,
+      itemOffered: {
+        "@type": "Service",
+        name: lang === "en" ? offer.nameEn : offer.namePl,
+        description: lang === "en" ? offer.descriptionEn : offer.descriptionPl,
+      },
+    };
+
+    if (offer.priceType === "fixed") {
+      entry.price = String(offer.minPrice);
+    }
+
+    return entry;
+  });
+}
+
+function buildSchemas(routeEntry, lang) {
+  const tr = translations[lang];
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -133,13 +157,13 @@ function buildSchemas(routeEntry, lang) {
     name: tr.schema.serviceName,
     description: tr.schema.serviceDescription,
     url: BASE_URL,
-    telephone: "+48531890827",
-    email: "mariuszek1989poczta@wp.pl",
+    telephone: catalog.telephone,
+    email: catalog.email,
     image: `${BASE_URL}/images/dywany/88.avif`,
-    logo: `${BASE_URL}/android-chrome-192x192.png`,
-    priceRange: "$$",
-    currenciesAccepted: "PLN",
-    paymentAccepted: "Cash, Credit Card, BLIK, Bank Transfer",
+    logo: `${BASE_URL}/web-app-manifest-192x192.png`,
+    priceRange: catalog.priceRange,
+    currenciesAccepted: catalog.currency,
+    paymentAccepted: catalog.paymentAccepted,
     address: {
       "@type": "PostalAddress",
       streetAddress: tr.schema.streetAddress,
@@ -149,105 +173,35 @@ function buildSchemas(routeEntry, lang) {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 51.4027,
-      longitude: 21.1471,
+      latitude: catalog.geo.latitude,
+      longitude: catalog.geo.longitude,
     },
     areaServed: [
-      { "@type": "City", name: "Radom" },
-      { "@type": "City", name: "Kozienice" },
-      { "@type": "City", name: "Pionki" },
-      { "@type": "City", name: "Skaryszew" },
-      { "@type": "City", name: "Szydłowiec" },
-      { "@type": "City", name: "Iłża" },
-      { "@type": "AdministrativeArea", name: "Jedlińsk" },
-      { "@type": "AdministrativeArea", name: "Kowala" },
+      {
+        "@type": "GeoCircle",
+        geoMidpoint: {
+          "@type": "GeoCoordinates",
+          latitude: catalog.geo.latitude,
+          longitude: catalog.geo.longitude,
+        },
+        geoRadius: catalog.rules.areaRadiusKm * 1000,
+      },
+      ...catalog.areaTowns.map((town) => ({
+        "@type": town.type,
+        name: town.name,
+      })),
       { "@type": "AdministrativeArea", name: "województwo mazowieckie" },
     ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "17:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "09:00",
-        closes: "15:00",
-      },
-    ],
+    openingHoursSpecification: catalog.openingHours.map((slot) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: slot.dayOfWeek.length === 1 ? slot.dayOfWeek[0] : slot.dayOfWeek,
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: lang === "en" ? "Cleaning Services" : "Oferta usług czyszczących",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.carpets}`,
-          priceCurrency: "PLN",
-          price: "28",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.carpetCleaning,
-            description: tr.services.carpetCleaningDesc,
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.flooring}`,
-          priceCurrency: "PLN",
-          price: "15",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.floorCleaning,
-            description: tr.services.floorCleaningDesc,
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.upholstery}`,
-          priceCurrency: "PLN",
-          price: "15",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.furnitureCleaning,
-            description: tr.services.furnitureCleaningDesc,
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.drying}`,
-          priceCurrency: "PLN",
-          price: "50",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.drying,
-            description: tr.services.dryingDesc,
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.pavers}`,
-          priceCurrency: "PLN",
-          price: "7",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.paverCleaning,
-            description: tr.services.paverCleaningDesc,
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${hashes.tiles}`,
-          priceCurrency: "PLN",
-          price: "12",
-          itemOffered: {
-            "@type": "Service",
-            name: tr.services.tileCleaning,
-            description: tr.services.tileCleaningDesc,
-          },
-        },
-      ],
+      itemListElement: buildOfferItems(lang),
     },
     sameAs: SOCIAL_LINKS,
   };

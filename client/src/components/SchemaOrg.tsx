@@ -11,6 +11,7 @@ import {
   SupportedLanguage,
   PageKey,
 } from "@/config/slugs";
+import { CATALOG } from "@/data/catalog";
 
 interface BreadcrumbItem {
   "@type": "ListItem";
@@ -29,7 +30,7 @@ export const SchemaOrg = () => {
   const { t, i18n } = useTranslation();
   const [locationPath] = useLocation();
 
-  const baseUrl = "https://pranie-dywanow.j.pl";
+  const baseUrl = CATALOG.baseUrl;
   const pathOnly = locationPath.split("#")[0];
   const pathSegments = pathOnly.substring(1).split("/");
 
@@ -87,6 +88,38 @@ export const SchemaOrg = () => {
   const isEn = (i18n.language || langUsedInUrl).startsWith("en");
   const offerPageUrl = `${baseUrl}${getLocalizedPath(PAGE_KEYS.OFFER, langUsedInUrl)}`;
 
+  const offerItems = CATALOG.offers.map((offer) => {
+    const hash = isEn ? offer.hashEn : offer.hashPl;
+    const priceSpec: Record<string, string | number> = {
+      "@type": "UnitPriceSpecification",
+      priceCurrency: CATALOG.currency,
+      unitCode: offer.unitCode,
+      unitText: isEn ? offer.unitLabelEn : offer.unitLabelPl,
+    };
+
+    if (offer.priceType === "fixed") {
+      priceSpec.price = offer.minPrice;
+    } else if (offer.priceType === "range" && offer.maxPrice !== null) {
+      priceSpec.minPrice = offer.minPrice;
+      priceSpec.maxPrice = offer.maxPrice;
+    } else {
+      priceSpec.minPrice = offer.minPrice;
+    }
+
+    return {
+      "@type": "Offer",
+      url: `${offerPageUrl}#${hash}`,
+      priceCurrency: CATALOG.currency,
+      ...(offer.priceType === "fixed" ? { price: String(offer.minPrice) } : {}),
+      priceSpecification: priceSpec,
+      itemOffered: {
+        "@type": "Service",
+        name: isEn ? offer.nameEn : offer.namePl,
+        description: isEn ? offer.descriptionEn : offer.descriptionPl,
+      },
+    };
+  });
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "DryCleaningOrLaundry"],
@@ -100,121 +133,51 @@ export const SchemaOrg = () => {
       "Profesjonalne pranie dywanów, tapicerki meblowej oraz czyszczenie kostki brukowej z dojazdem do klienta w Radomiu i okolicach.",
     ),
     url: baseUrl,
-    telephone: "+48531890827",
-    email: "mariuszek1989poczta@wp.pl",
+    telephone: CATALOG.telephone,
+    email: CATALOG.email,
     image: `${baseUrl}/images/dywany/88.avif`,
-    logo: `${baseUrl}/android-chrome-192x192.png`,
-    priceRange: "$$",
-    currenciesAccepted: "PLN",
-    paymentAccepted: "Cash, Credit Card, BLIK, Bank Transfer",
+    logo: `${baseUrl}/web-app-manifest-192x192.png`,
+    priceRange: CATALOG.priceRange,
+    currenciesAccepted: CATALOG.currency,
+    paymentAccepted: CATALOG.paymentAccepted,
     address: {
       "@type": "PostalAddress",
-      streetAddress: t("schema.streetAddress", "Radom"),
-      addressLocality: t("schema.locality", "Radom"),
-      postalCode: t("schema.postalCode", "26-600"),
-      addressCountry: t("schema.country", "PL"),
+      streetAddress: t("schema.streetAddress", CATALOG.address.streetPl),
+      addressLocality: t("schema.locality", CATALOG.address.locality),
+      postalCode: t("schema.postalCode", CATALOG.address.postalCode),
+      addressCountry: t("schema.country", CATALOG.address.country),
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 51.4027,
-      longitude: 21.1471,
+      latitude: CATALOG.geo.latitude,
+      longitude: CATALOG.geo.longitude,
     },
     areaServed: [
-      { "@type": "City", name: "Radom" },
-      { "@type": "City", name: "Kozienice" },
-      { "@type": "City", name: "Pionki" },
-      { "@type": "City", name: "Skaryszew" },
-      { "@type": "City", name: "Szydłowiec" },
-      { "@type": "City", name: "Iłża" },
-      { "@type": "AdministrativeArea", name: "Jedlińsk" },
-      { "@type": "AdministrativeArea", name: "Kowala" },
+      {
+        "@type": "GeoCircle",
+        geoMidpoint: {
+          "@type": "GeoCoordinates",
+          latitude: CATALOG.geo.latitude,
+          longitude: CATALOG.geo.longitude,
+        },
+        geoRadius: CATALOG.rules.areaRadiusKm * 1000,
+      },
+      ...CATALOG.areaTowns.map((town) => ({
+        "@type": town.type,
+        name: town.name,
+      })),
       { "@type": "AdministrativeArea", name: "województwo mazowieckie" },
     ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "17:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "09:00",
-        closes: "15:00",
-      },
-    ],
+    openingHoursSpecification: CATALOG.openingHours.map((slot) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: slot.dayOfWeek.length === 1 ? slot.dayOfWeek[0] : slot.dayOfWeek,
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: isEn ? "Cleaning Services" : "Oferta usług czyszczących",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_CARPETS, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "28",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.carpetCleaning"),
-            description: t("services.carpetCleaningDesc"),
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_FLOORING, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "15",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.floorCleaning"),
-            description: t("services.floorCleaningDesc"),
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_UPHOLSTERY, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "15",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.furnitureCleaning"),
-            description: t("services.furnitureCleaningDesc"),
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_DRYING, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "50",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.drying"),
-            description: t("services.dryingDesc"),
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_PAVER_CLEANING, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "7",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.paverCleaning"),
-            description: t("services.paverCleaningDesc"),
-          },
-        },
-        {
-          "@type": "Offer",
-          url: `${offerPageUrl}#${getLocalizedSlug(PAGE_KEYS.HASH_TILE_CLEANING, langUsedInUrl)}`,
-          priceCurrency: "PLN",
-          price: "12",
-          itemOffered: {
-            "@type": "Service",
-            name: t("services.tileCleaning"),
-            description: t("services.tileCleaningDesc"),
-          },
-        },
-      ],
+      itemListElement: offerItems,
     },
     sameAs: socialLinksHrefs,
   };

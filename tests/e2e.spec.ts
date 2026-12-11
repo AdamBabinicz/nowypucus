@@ -292,4 +292,76 @@ test.describe("SUPER PUCUŚ — E2E & SEO", () => {
     const hiddenRes = await request.get("/_prerender/oferta.html", { maxRedirects: 0 });
     expect(hiddenRes.status()).toBe(404);
   });
+
+  test("Kalkulator: Pełny kosztorys 18 usług, strefa 30 km, szkic i runtime Doradcy AI", async ({
+    page,
+    baseURL,
+  }) => {
+    const collectors = attachErrorCollectors(page, baseURL!);
+    await page.addLocatorHandler(
+      page.locator("#cookiescript_injected"),
+      async () => {
+        const closeBtn = page.locator("#cookiescript_close");
+        if (await closeBtn.isVisible()) {
+          await closeBtn.click();
+        }
+      },
+    );
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: /szybka wycena/i }).click();
+
+    await page.getByRole("tab", { name: /pełny kosztorys/i }).click();
+    await page.locator("#full-offer-select").selectOption("floor-cleaning-standard");
+    await page.locator("#full-offer-qty").fill("60");
+    await page.getByRole("button", { name: /dodaj pozycję/i }).click();
+
+    await expect(page.getByText(/900[,.]00\s*zł/).last()).toBeVisible();
+    await page.locator("#full-locality").fill("Kozienice");
+    await expect(page.getByText(/Kozienice.*30 km/i)).toBeVisible();
+
+    await page.getByRole("button", { name: /przygotuj szkic zapytania/i }).click();
+    const calcModal = page.locator('[aria-labelledby="pucus-calc-title"]');
+    await expect(calcModal.locator('a[href^="mailto:mariuszek1989poczta@wp.pl"]')).toBeVisible();
+    await expect(calcModal.locator('a[href="tel:+48531890827"]')).toBeVisible();
+
+    await page.getByRole("tab", { name: /doradca ai/i }).click();
+    await expect(page.locator("#agent-app .ns-chat")).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator("#agent-app .ns-action-status")).toContainText("5 website actions connected", { timeout: 10_000 });
+
+    await page.locator('button[aria-label="Zamknij"]').click();
+    expect(collectors.pageErrors, "Błędy JS w kalkulatorze/runtime").toEqual([]);
+    expect(collectors.consoleErrors, "Błędy console.error w kalkulatorze/runtime").toEqual([]);
+    expect(collectors.failedOwnRequests, "Błędy HTTP >= 400").toEqual([]);
+  });
+
+  test("Open Agentic Web: manifesty, sieć, well-known nsdeploy i action bridge", async ({
+    request,
+  }) => {
+    for (const jsonPath of [
+      "/catalog.json",
+      "/agent-manifest.json",
+      "/super_pucus.network.json",
+      "/agent-mcp.json",
+      "/links.json",
+      "/.well-known/nsdeploy.json",
+      "/.well-known/nsdeploy-agent.json",
+      "/bridge/agent-manifest.json",
+    ]) {
+      const res = await request.get(jsonPath);
+      expect(res.status(), `Status JSON ${jsonPath}`).toBe(200);
+      await res.json();
+    }
+
+    for (const assetPath of [
+      "/super_pucus.hocon",
+      "/site-actions.js",
+      "/bridge/action-bridge.html",
+      "/bridge/bridge-actions.js",
+      "/bridge/pricing-core.js",
+      "/runtime/index.js",
+    ]) {
+      const res = await request.get(assetPath);
+      expect(res.status(), `Status zasobu ${assetPath}`).toBe(200);
+    }
+  });
 });

@@ -45,7 +45,18 @@ const Home = () => {
 
   // Preloadowany w index.html kluczowy obraz LCP
   const LCP_IMAGE = "/images/dywany/88.avif";
-  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+  const [calculatorTab, setCalculatorTab] = useState<
+    "quick" | "full" | "assistant"
+  >(() => {
+    if (typeof window === "undefined") return "quick";
+    const p = new URLSearchParams(window.location.search);
+    return p.has("code") && p.has("state") ? "assistant" : "quick";
+  });
+  const [isCalculatorOpen, setIsCalculatorOpen] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const p = new URLSearchParams(window.location.search);
+    return p.has("code") && p.has("state");
+  });
 
   // Leniwy montaż galerii i formularza dopiero przy przewinięciu (eliminuje 79 KiB z FCP/LCP)
   const [isGalleryVisible, setIsGalleryVisible] = useState(false);
@@ -865,7 +876,11 @@ const Home = () => {
         {isCalculatorOpen && (
           <PriceCalculator
             isOpen={isCalculatorOpen}
-            onClose={() => setIsCalculatorOpen(false)}
+            initialTab={calculatorTab}
+            onClose={() => {
+              setIsCalculatorOpen(false);
+              setCalculatorTab("quick");
+            }}
           />
         )}
       </Suspense>
