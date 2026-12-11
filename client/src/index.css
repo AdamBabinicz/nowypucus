@@ -523,13 +523,52 @@ span[data-cs-show-title="cookie-script"]:hover,
   gap: 12px;
 }
 #agent-app.ns-composed-app [data-ns-slot="chat"] {
-  height: min(460px, 55vh);
-  min-height: 320px;
+  height: auto;
+  min-height: 360px;
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat {
+  min-height: 360px;
+  max-height: 62vh;
 }
 #agent-app .ns-chat {
   background: var(--ns-bg);
   border: 1px solid var(--ns-border);
   border-radius: var(--radius);
+}
+#agent-app .ns-anode,
+#agent-app .ns-tbox,
+#agent-app .ns-widget,
+#agent-app .ns-modal-card,
+#agent-app .ns-w-choice,
+#agent-app .ns-row,
+#agent-app .ns-row pre,
+#agent-app .ns-modal-card pre,
+#agent-app .ns-mact {
+  background: var(--ns-panelbg);
+  color: var(--ns-fg);
+  border-color: var(--ns-border);
+}
+#agent-app .ns-w-choice:hover:not(:disabled),
+#agent-app .ns-w-choice:disabled:hover,
+#agent-app .ns-row,
+#agent-app .ns-mact {
+  background: var(--ns-msgbg);
+}
+#agent-app .ns-inputbar input,
+#agent-app .ns-settings-body input[type=text],
+#agent-app .ns-settings-body input[type=password],
+#agent-app .ns-settings-body input:not([type]),
+#agent-app .ns-settings-body select,
+#agent-app .ns-toolbar input,
+#agent-app .ns-w-row input[type=text],
+#agent-app .ns-w-row input[type=number],
+#agent-app .ns-w-row input[type=date],
+#agent-app .ns-w-row input[type=time],
+#agent-app .ns-w-row select,
+#agent-app .ns-w-row textarea {
+  background: var(--ns-bg);
+  color: var(--ns-fg);
+  border-color: var(--ns-border);
 }
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; }
@@ -545,7 +584,6 @@ span[data-cs-show-title="cookie-script"]:hover,
 #agent-app .ns-w-choice { color: var(--ns-fg); }
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
-#agent-app .ns-w-choice:disabled:hover { background: hsl(var(--muted)); }
 #agent-app .ns-consent {
   background: hsl(var(--muted));
   border: 1px solid var(--ns-border);

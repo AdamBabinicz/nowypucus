@@ -796,7 +796,7 @@ const PriceCalculator = ({
                   {quickError && (
                     <p
                       role="alert"
-                      className="text-sm font-medium text-destructive bg-destructive/10 px-3 py-2 rounded-md"
+                      className="text-sm font-medium text-red-600 dark:text-red-400 bg-destructive/15 px-3 py-2 rounded-md"
                     >
                       {quickError}
                     </p>
@@ -830,7 +830,7 @@ const PriceCalculator = ({
                         {formatCurrency(quickEstimate.totalMinPln)}
                       </p>
                       {quickEstimate.minimumOrderApplied && (
-                        <p className="text-xs font-medium text-destructive">
+                        <p className="text-xs font-medium text-red-600 dark:text-red-400">
                           (
                           {t("calculator.minOrderNote", {
                             minPrice: formatCurrency(
@@ -1129,7 +1129,7 @@ const PriceCalculator = ({
                         </span>
                       </div>
                       {fullEstimate.minimumOrderApplied && (
-                        <p className="text-xs font-medium text-destructive">
+                        <p className="text-xs font-medium text-red-600 dark:text-red-400">
                           {t("calculator.minOrderNote", {
                             minPrice: formatCurrency(
                               CATALOG.rules.minimumOrderPln,
@@ -1238,7 +1238,7 @@ const PriceCalculator = ({
 
               {/* TAB 3: Open Agentic Web AI Advisor (BYOK) */}
               <div className={activeTab === "assistant" ? "space-y-3" : "hidden"}>
-                <div className="p-3.5 rounded-lg bg-muted/60 border border-border space-y-2 text-xs text-muted-foreground">
+                <div className="p-2.5 sm:p-3 rounded-lg bg-muted/60 border border-border space-y-1 text-xs text-muted-foreground">
                   <p className="text-foreground text-sm font-medium">
                     {t("calculator.assistantIntro")}
                   </p>
@@ -1288,7 +1288,7 @@ const PriceCalculator = ({
 
             {/* Footer */}
             <div className="p-3.5 sm:p-5 border-t border-border text-center bg-card">
-              <p className="mb-1 text-xs sm:text-sm font-semibold text-destructive dark:text-destructive">
+              <p className="mb-1 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400">
                 {t("calculator.minOrderInfoAlwaysVisible", {
                   minPrice: formatCurrency(CATALOG.rules.minimumOrderPln),
                 })}
