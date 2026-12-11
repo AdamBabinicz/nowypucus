@@ -326,7 +326,15 @@ test.describe("SUPER PUCUŚ — E2E & SEO", () => {
 
     await page.getByRole("tab", { name: /doradca ai/i }).click();
     await expect(page.locator("#agent-app .ns-chat")).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator("#agent-app .ns-action-status")).toContainText("5 website actions connected", { timeout: 10_000 });
+    await expect(page.locator("#agent-app .ns-action-status")).toContainText(/(5 website actions connected|Połączono 5 akcji strony)/, { timeout: 10_000 });
+    await expect(page.locator("#agent-app .ns-llmbadge")).toContainText(/(API key required|Wymagany klucz AI)/);
+    await page.locator("#agent-app .ns-settings-advanced summary").click();
+    await expect(page.locator("#agent-app #ns-in-use")).toContainText(/Aktywny: brak klucza/i);
+    await expect(page.locator("#agent-app")).toContainText(/Po\u0142\u0105cz\s+z\s+Otari:\s*zaloguj\s+si\u0119/i);
+    await expect(page.locator("#agent-app")).toContainText(/Twoja\s+przegl\u0105darka\s+wysy\u0142a\s+klucz\s+bezpo\u015brednio/i);
+    await expect(page.locator("#agent-app")).not.toContainText(/no key yet|sign in to otari\.ai|approve a key|Your browser sends your key|Free tiers have usage limits/i);
+    await page.getByRole("button", { name: /Dywan 200×300 cm/i }).click();
+    await expect(calcModal.getByText(/193[,.]00\s*zł/).last()).toBeVisible();
 
     await page.locator('button[aria-label="Zamknij"]').click();
     expect(collectors.pageErrors, "Błędy JS w kalkulatorze/runtime").toEqual([]);

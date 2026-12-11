@@ -13,6 +13,7 @@ import {
   FiPhone,
   FiInfo,
   FiKey,
+  FiArrowRight,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -55,6 +56,68 @@ interface AssistantDialogContent {
   technicalLabel: string;
 }
 
+interface RuntimeDynamicTemplate {
+  prefixEn: string;
+  suffixEn: string;
+  prefixPl: string;
+  suffixPl: string;
+}
+
+interface RuntimeLabels {
+  exact?: Record<string, string>;
+  exactPairs?: Array<[string, string]>;
+  fragmentPairs?: Array<[string, string]>;
+  dynamicTemplates?: RuntimeDynamicTemplate[];
+  placeholders?: Record<string, string>;
+  actionsConnectedSingular?: string;
+  actionsConnectedTemplate?: string;
+  actionsZero?: string;
+  actionsListPrefix?: string;
+  asksYouFirst?: string;
+  inUsePrefix?: string;
+  eventsSuffix?: string;
+  actionNames?: Record<string, string>;
+}
+
+interface ScenarioPreset {
+  id: string;
+  labelKey: string;
+  promptKey: string;
+  items: EstimateLineDraft[];
+  includeTransport: boolean;
+  locality: string;
+}
+
+const SCENARIO_PRESETS: ScenarioPreset[] = [
+  {
+    id: "carpet-radom",
+    labelKey: "calculator.presetCarpetLabel",
+    promptKey: "calculator.presetCarpetPrompt",
+    items: [{ offerId: "carpet-cleaning", quantity: 6 }],
+    includeTransport: true,
+    locality: "Radom",
+  },
+  {
+    id: "floor-60",
+    labelKey: "calculator.presetFloorLabel",
+    promptKey: "calculator.presetFloorPrompt",
+    items: [{ offerId: "floor-cleaning-standard", quantity: 60 }],
+    includeTransport: false,
+    locality: "Radom",
+  },
+  {
+    id: "sofa-kozienice",
+    labelKey: "calculator.presetSofaLabel",
+    promptKey: "calculator.presetSofaPrompt",
+    items: [
+      { offerId: "upholstery-corner", quantity: 1 },
+      { offerId: "upholstery-chair", quantity: 4 },
+    ],
+    includeTransport: false,
+    locality: "Kozienice",
+  },
+];
+
 declare global {
   interface Window {
     __superPucusActions?: {
@@ -86,7 +149,7 @@ const PriceCalculator = ({
 
   const [activeTab, setActiveTab] = useState<CalculatorTab>(initialTab);
 
-  // Tab 1: Quick quote (backward-compatible selectors & E2E assertions)
+  // Tab 1: Quick quote
   const [serviceType, setServiceType] = useState<ServiceType>("carpet");
   const [width, setWidth] = useState<string>("");
   const [length, setLength] = useState<string>("");
@@ -112,6 +175,7 @@ const PriceCalculator = ({
   const [assistantActivated, setAssistantActivated] = useState<boolean>(
     initialTab === "assistant",
   );
+  const [assistantHasKey, setAssistantHasKey] = useState<boolean>(false);
   const [assistantStatus, setAssistantStatus] = useState<string>("");
   const [assistantNotice, setAssistantNotice] = useState<string>("");
   const [bootNonce, setBootNonce] = useState<number>(0);
@@ -129,6 +193,7 @@ const PriceCalculator = ({
   useEffect(() => {
     if (!isOpen) {
       setAssistantActivated(false);
+      setAssistantHasKey(false);
       setAssistantNotice("");
       setActiveTab(initialTab);
       return;
@@ -145,7 +210,6 @@ const PriceCalculator = ({
     }
   }, [activeTab]);
 
-  // Register live page action hooks when modal is open
   useEffect(() => {
     if (!isOpen) {
       delete window.__superPucusActions;
@@ -164,7 +228,9 @@ const PriceCalculator = ({
               raw.widthCm > 0 &&
               raw.lengthCm > 0
             ) {
-              qty = Math.round(((raw.widthCm / 100) * (raw.lengthCm / 100)) * 100) / 100;
+              qty =
+                Math.round((raw.widthCm / 100) * (raw.lengthCm / 100) * 100) /
+                100;
             } else if (typeof raw.areaM2 === "number" && raw.areaM2 > 0) {
               qty = raw.areaM2;
             } else if (typeof raw.quantity === "number" && raw.quantity > 0) {
@@ -202,14 +268,206 @@ const PriceCalculator = ({
     };
   }, [isOpen]);
 
-  // Lazy-boot Open Agentic Web runtime when user opens AI Advisor tab
   useEffect(() => {
     if (!isOpen || !assistantActivated || !agentMountRef.current) return;
 
     let cancelled = false;
+    let observer: MutationObserver | null = null;
+    let applyingLocalization = false;
     const mountEl = agentMountRef.current;
     mountEl.innerHTML = "";
     setAssistantStatus(tRef.current("calculator.assistantLoading"));
+
+    const localizeRuntimeDom = (hasActiveProvider: boolean) => {
+      if (applyingLocalization) return;
+      applyingLocalization = true;
+      try {
+        const labels = tRef.current("calculator.runtimeLabels", {
+          returnObjects: true,
+        }) as RuntimeLabels | null;
+
+        const firstBot = mountEl.querySelector(
+          "#ns-msgs > .ns-msg.bot:first-child",
+        ) as HTMLElement | null;
+        if (firstBot) {
+          const desiredMode = hasActiveProvider ? "ready" : "nokey";
+          if (firstBot.dataset.pucusWelcome !== desiredMode) {
+            firstBot.dataset.pucusWelcome = desiredMode;
+            firstBot.textContent = hasActiveProvider
+              ? tRef.current("calculator.assistantGreeting")
+              : tRef.current("calculator.assistantWelcomeNoKey");
+          }
+        }
+
+        if (!labels || typeof labels !== "object") return;
+
+        const norm = (s: string) =>
+          s.replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
+        const exactMap = new Map<string, string>();
+        for (const [k, v] of Object.entries(labels.exact || {})) {
+          if (k && v) exactMap.set(norm(k), v);
+        }
+        for (const pair of labels.exactPairs || []) {
+          if (Array.isArray(pair) && pair[0] && pair[1]) {
+            exactMap.set(norm(pair[0]), pair[1]);
+          }
+        }
+        const fragmentPairs = labels.fragmentPairs || [];
+        const dynamicTemplates = labels.dynamicTemplates || [];
+        const applyDynamicAndExact = (rawStr: string): string | undefined => {
+          const cleaned = norm(rawStr);
+          const direct = exactMap.get(cleaned);
+          if (direct) return direct;
+          for (const tpl of dynamicTemplates) {
+            const pEn = norm(tpl.prefixEn || "");
+            const sEn = norm(tpl.suffixEn || "");
+            if (
+              pEn &&
+              cleaned.startsWith(pEn) &&
+              (!sEn || cleaned.endsWith(sEn)) &&
+              cleaned.length >= pEn.length + sEn.length
+            ) {
+              const mid = cleaned
+                .slice(pEn.length, sEn ? cleaned.length - sEn.length : undefined)
+                .trim();
+              return `${tpl.prefixPl}${mid}${tpl.suffixPl}`;
+            }
+          }
+          return undefined;
+        };
+
+        const placeholders = labels.placeholders || {};
+        const actionNames = labels.actionNames || {};
+
+        const actionStatusEl = mountEl.querySelector(".ns-action-status");
+        if (actionStatusEl) {
+          const summaryEl = actionStatusEl.querySelector("summary");
+          if (summaryEl) {
+            const rawSum = norm(summaryEl.textContent || "");
+            const m = rawSum.match(/^(\d+)\s+website actions connected$/);
+            if (m) {
+              summaryEl.textContent =
+                m[1] === "1" && labels.actionsConnectedSingular
+                  ? labels.actionsConnectedSingular
+                  : (labels.actionsConnectedTemplate || rawSum).replace(
+                      "{{count}}",
+                      m[1],
+                    );
+            } else if (
+              rawSum === "No website actions connected" &&
+              labels.actionsZero
+            ) {
+              summaryEl.textContent = labels.actionsZero;
+            }
+          }
+
+          const detailEl = actionStatusEl.querySelector(
+            "p:not(.ns-action-list)",
+          );
+          if (detailEl) {
+            const mappedDet = applyDynamicAndExact(detailEl.textContent || "");
+            if (mappedDet && norm(detailEl.textContent || "") !== norm(mappedDet)) {
+              detailEl.textContent = mappedDet;
+            }
+          }
+
+          const listEl = actionStatusEl.querySelector(".ns-action-list");
+          if (listEl) {
+            const rawList = norm(listEl.textContent || "");
+            if (rawList.startsWith("Actions:") && labels.actionsListPrefix) {
+              const itemsStr = rawList
+                .replace(/^Actions:\s*/, "")
+                .replace(/\.$/, "");
+              const translatedItems = itemsStr
+                .split(",")
+                .map((part) => part.trim())
+                .filter(Boolean)
+                .map((part) => {
+                  const asksSuffix = " (asks you first)";
+                  const hasAsks = part.endsWith(asksSuffix);
+                  const baseName = hasAsks
+                    ? part.slice(0, -asksSuffix.length).trim()
+                    : part;
+                  const mappedName = actionNames[baseName] || baseName;
+                  return hasAsks && labels.asksYouFirst
+                    ? `${mappedName} (${labels.asksYouFirst})`
+                    : mappedName;
+                });
+              listEl.textContent = `${labels.actionsListPrefix} ${translatedItems.join(", ")}.`;
+            }
+          }
+        }
+
+        const walker = document.createTreeWalker(
+          mountEl,
+          NodeFilter.SHOW_TEXT,
+          null,
+        );
+        let node: Node | null = walker.nextNode();
+        while (node) {
+          const parentEl = node.parentElement;
+          const insideSkip =
+            parentEl &&
+            (parentEl.closest("pre, code, .ns-action-status") !== null ||
+              parentEl.closest("#ns-msgs > .ns-msg.bot:first-child") !== null);
+          if (!insideSkip && node.nodeValue) {
+            const raw = node.nodeValue;
+            const trimmed = norm(raw);
+            if (trimmed) {
+              let translated = applyDynamicAndExact(trimmed);
+              if (!translated && parentEl?.id === "ns-in-use") {
+                if (
+                  trimmed.startsWith("In use:") &&
+                  labels.inUsePrefix &&
+                  !trimmed.startsWith(norm(labels.inUsePrefix))
+                ) {
+                  let rest = trimmed.slice("In use:".length).trim();
+                  for (const pair of fragmentPairs) {
+                    if (Array.isArray(pair) && pair[0] && pair[1]) {
+                      rest = rest.split(norm(pair[0])).join(pair[1]);
+                    }
+                  }
+                  translated = `${labels.inUsePrefix} ${rest}`;
+                }
+              } else if (!translated && parentEl?.id === "ns-count") {
+                const evMatch = trimmed.match(/^(\d+)\s+events?$/i);
+                if (evMatch && labels.eventsSuffix) {
+                  translated = `${evMatch[1]} ${labels.eventsSuffix}`;
+                }
+              }
+              if (translated && norm(translated) !== trimmed) {
+                const lead = raw.match(/^\s*/)?.[0] || "";
+                const trail = raw.match(/\s*$/)?.[0] || "";
+                node.nodeValue = `${lead}${translated}${trail}`;
+              }
+            }
+          }
+          node = walker.nextNode();
+        }
+
+        mountEl
+          .querySelectorAll<HTMLElement>(".ns-hint, #ns-profile-hint, #ns-in-use")
+          .forEach((el) => {
+            const mapped = applyDynamicAndExact(el.textContent || "");
+            if (mapped && norm(el.textContent || "") !== norm(mapped)) {
+              el.textContent = mapped;
+            }
+          });
+
+        mountEl
+          .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+            "input[placeholder], textarea[placeholder]",
+          )
+          .forEach((field) => {
+            const ph = field.getAttribute("placeholder") || "";
+            if (placeholders[ph] && placeholders[ph] !== ph) {
+              field.setAttribute("placeholder", placeholders[ph]);
+            }
+          });
+      } finally {
+        applyingLocalization = false;
+      }
+    };
 
     const openReviewDialog = (
       content: AssistantDialogContent,
@@ -422,23 +680,35 @@ const PriceCalculator = ({
           return confirmed;
         };
 
-        const needsKey =
-          !engine.mockLLM &&
-          !engine.publisherFundedLLM &&
-          (!engine.byokKey || engine.byokKey === "demo");
+        const computeHasKey = () =>
+          Boolean(
+            engine.mockLLM ||
+              engine.publisherFundedLLM ||
+              (engine.byokKey && engine.byokKey !== "demo"),
+          );
 
+        const initialHasKey = computeHasKey();
+        setAssistantHasKey(initialHasKey);
         setAssistantStatus(
-          needsKey
-            ? tRef.current("calculator.assistantStatusNeedsKey")
-            : tRef.current("calculator.assistantStatusConnected"),
+          initialHasKey
+            ? tRef.current("calculator.assistantStatusConnected")
+            : tRef.current("calculator.assistantStatusNeedsKey"),
         );
 
-        if (!needsKey) {
-          const firstMsg = mountEl.querySelector("#ns-msgs .ns-msg.bot");
-          if (firstMsg) {
-            firstMsg.textContent = tRef.current("calculator.assistantGreeting");
-          }
-        }
+        localizeRuntimeDom(initialHasKey);
+
+        observer = new MutationObserver(() => {
+          const liveHasKey = computeHasKey();
+          setAssistantHasKey(liveHasKey);
+          localizeRuntimeDom(liveHasKey);
+        });
+        observer.observe(mountEl, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ["placeholder", "class"],
+        });
       } catch (err) {
         if (!cancelled) {
           console.error("Agentic runtime startup error:", err);
@@ -449,6 +719,7 @@ const PriceCalculator = ({
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
     };
   }, [isOpen, assistantActivated, bootNonce, i18n.language]);
 
@@ -506,7 +777,7 @@ const PriceCalculator = ({
     const w = parseFloat(width);
     const l = parseFloat(length);
     if (!Number.isFinite(w) || !Number.isFinite(l) || w <= 0 || l <= 0) return;
-    const areaM2 = Math.round(((w / 100) * (l / 100)) * 100) / 100;
+    const areaM2 = Math.round((w / 100) * (l / 100) * 100) / 100;
     const offerId =
       serviceType === "carpet" ? "carpet-cleaning" : "floor-cleaning-standard";
     setFullItems((prev) => {
@@ -520,6 +791,31 @@ const PriceCalculator = ({
       }
       return [...prev, { offerId, quantity: areaM2 }];
     });
+    setActiveTab("full");
+  };
+
+  const handleApplyPreset = (preset: ScenarioPreset) => {
+    setFullItems(preset.items);
+    setIncludeTransport(preset.includeTransport);
+    setLocality(preset.locality);
+    setDistanceKmInput("");
+    setDraft(null);
+
+    if (assistantHasKey && agentMountRef.current) {
+      const inputEl = agentMountRef.current.querySelector(
+        "#ns-input",
+      ) as HTMLInputElement | null;
+      const sendBtn = agentMountRef.current.querySelector(
+        "#ns-send",
+      ) as HTMLButtonElement | null;
+      if (inputEl && sendBtn) {
+        inputEl.value = t(preset.promptKey);
+        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+        sendBtn.click();
+        return;
+      }
+    }
+
     setActiveTab("full");
   };
 
@@ -621,6 +917,7 @@ const PriceCalculator = ({
     } catch {
       // ignore storage access issues
     }
+    setAssistantHasKey(false);
     setAssistantNotice(t("calculator.assistantKeyCleared"));
     setBootNonce((n) => n + 1);
   };
@@ -1079,7 +1376,7 @@ const PriceCalculator = ({
                           standaloneAreaCheck.inZone === true
                             ? "bg-primary/10 text-foreground border border-primary/25"
                             : standaloneAreaCheck.inZone === false
-                              ? "bg-destructive/10 text-destructive border border-destructive/25"
+                              ? "bg-destructive/15 text-red-600 dark:text-red-400 border border-destructive/30"
                               : "bg-background text-muted-foreground border border-border"
                         }`}
                       >
@@ -1238,16 +1535,48 @@ const PriceCalculator = ({
 
               {/* TAB 3: Open Agentic Web AI Advisor (BYOK) */}
               <div className={activeTab === "assistant" ? "space-y-3" : "hidden"}>
-                <div className="p-2.5 sm:p-3 rounded-lg bg-muted/60 border border-border space-y-1 text-xs text-muted-foreground">
-                  <p className="text-foreground text-sm font-medium">
-                    {t("calculator.assistantIntro")}
-                  </p>
-                  <p className="flex items-start gap-1.5">
-                    <FiInfo className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                {/* Zero-Key fallback CTA + 3 One-Click Presets */}
+                <div className="p-2.5 sm:p-3 rounded-lg bg-muted/60 border border-border space-y-2 text-xs">
+                  {!assistantHasKey && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border">
+                      <span className="font-medium text-foreground">
+                        {t("calculator.assistantNoKeyCta")}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("full")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+                      >
+                        <span>{t("calculator.assistantGoZeroKey")}</span>
+                        <FiArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <p className="font-medium text-muted-foreground">
+                      {t("calculator.assistantPresetsTitle")}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SCENARIO_PRESETS.map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => handleApplyPreset(preset)}
+                          className="px-2.5 py-1.5 rounded-md border border-border bg-background hover:bg-primary/10 hover:border-primary/40 text-foreground font-medium transition-colors"
+                        >
+                          {t(preset.labelKey)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="flex items-start gap-1.5 text-muted-foreground">
+                    <FiInfo className="w-3.5 h-3.5 mt-0.5 text-primary shrink-0" />
                     <span>{t("calculator.assistantPrivacyBadge")}</span>
                   </p>
-                  <p className="flex items-start gap-1.5">
-                    <FiKey className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                  <p className="flex items-start gap-1.5 text-muted-foreground">
+                    <FiKey className="w-3.5 h-3.5 mt-0.5 text-primary shrink-0" />
                     <span>{t("calculator.assistantOtariHint")}</span>
                   </p>
                 </div>

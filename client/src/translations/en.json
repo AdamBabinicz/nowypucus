@@ -698,7 +698,18 @@
     "dialogSyncSuccess": "Synchronized estimate with the Full estimate tab.",
     "dialogDraftSuccess": "Inquiry draft added to the Full estimate tab.",
     "transportYes": "Yes",
-    "transportNo": "No"
+    "transportNo": "No",
+    "assistantNoKeyCta": "No API key? Jump straight to the zero-key calculator:",
+    "assistantGoZeroKey": "Open Full estimate (zero-key)",
+    "assistantPresetsTitle": "Quick scenarios (1 click):",
+    "presetCarpetLabel": "Carpet 200×300 cm + transport (Radom)",
+    "presetFloorLabel": "Office lining 60 sq m (>50 sq m rate)",
+    "presetSofaLabel": "Corner sofa + 4 chairs (Kozienice, 29 km)",
+    "presetCarpetPrompt": "Calculate an indicative quote for cleaning a 200 x 300 cm carpet with transport in Radom and sync it to the calculator.",
+    "presetFloorPrompt": "How much is cleaning 60 sq m of office carpet lining in Radom? Apply the over-50 sq m threshold and sync it to the calculator.",
+    "presetSofaPrompt": "Quote cleaning an L-shaped corner sofa and 4 chairs and check service coverage for Kozienice.",
+    "assistantWelcomeNoKey": "SUPER PUCUŚ assistant — carpet laundry (8 stages), linings, upholstery, drying, paving stones & tiles (Radom + 30 km).\n\nTo chat using your own key, select 'Connect with Otari', 'Connect with OpenRouter', or paste a key in 'AI model settings' below. No key? Use the quick scenarios above or the 'Full estimate + 30 km' tab.",
+    "runtimeLabels": null
   },
   "schema": {
     "serviceName": "SUPER PUCUŚ - Carpet and Upholstery Cleaning Radom",

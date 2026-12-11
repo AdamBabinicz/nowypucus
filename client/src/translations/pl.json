@@ -679,7 +679,7 @@
     "assistantClearKey": "Usuń zapisany klucz AI z przeglądarki",
     "assistantKeyCleared": "Usunięto zapisane ustawienia klucza AI z tej przeglądarki.",
     "assistantLoading": "Łączenie asystenta ze stroną...",
-    "assistantStatusNeedsKey": "Asystent wymaga własnego klucza AI (BYOK) — kliknij „AI model settings” lub „Connect with Otari” poniżej, albo użyj zakładek bez klucza.",
+    "assistantStatusNeedsKey": "Asystent wymaga własnego klucza AI (BYOK) — kliknij „Ustawienia modelu AI” lub „Połącz z Otari” poniżej, albo użyj zakładek bez klucza.",
     "assistantStatusConnected": "Asystent połączony z deterministycznymi akcjami strony SUPER PUCUŚ.",
     "assistantStatusError": "Nie udało się uruchomić czatu AI. Nadal możesz korzystać z pełnego kalkulatora i formularza kontaktowego.",
     "assistantGreeting": "Cześć! Pomogę dobrać usługę SUPER PUCUŚ, policzę orientacyjną wycenę z cennika (Radom + 30 km, min. 100 zł dla dywanów i wykładzin) oraz mogę wpisać ją do kalkulatora lub przygotować szkic zapytania.",
@@ -699,7 +699,322 @@
     "dialogSyncSuccess": "Zsynchronizowano wycenę z zakładką Pełny kosztorys.",
     "dialogDraftSuccess": "Gotowy szkic zapytania został dodany w zakładce Pełny kosztorys.",
     "transportYes": "Tak",
-    "transportNo": "Nie"
+    "transportNo": "Nie",
+    "assistantNoKeyCta": "Nie masz klucza API? Użyj kalkulatora bez klucza:",
+    "assistantGoZeroKey": "Otwórz Pełny kosztorys (bez klucza)",
+    "assistantPresetsTitle": "Szybkie scenariusze (1 klik):",
+    "presetCarpetLabel": "Dywan 200×300 cm + transport (Radom)",
+    "presetFloorLabel": "Wykładzina biurowa 60 m² (rabat >50 m²)",
+    "presetSofaLabel": "Narożnik + 4 krzesła (Kozienice, 29 km)",
+    "presetCarpetPrompt": "Policz orientacyjną wycenę prania dywanu 200 na 300 cm z transportem w Radomiu i dodaj do kosztorysu.",
+    "presetFloorPrompt": "Ile kosztuje pranie 60 m² wykładziny biurowej w Radomiu? Uwzględnij próg powyżej 50 m² i dodaj do kosztorysu.",
+    "presetSofaPrompt": "Wyceń pranie narożnika i 4 krzeseł oraz sprawdź dojazd do miejscowości Kozienice.",
+    "assistantWelcomeNoKey": "Doradca SUPER PUCUŚ — pranie dywanów (8 etapów w pralni), wykładzin, tapicerki meblowej, dosuszanie oraz mycie kostki brukowej i posadzek (Radom + 30 km).\n\nAby rozmawiać z AI na własnym kluczu, wybierz poniżej „Połącz z Otari”, „Połącz z OpenRouter” lub wklej klucz w „Ustawienia modelu AI”. Bez klucza skorzystaj z szybkich scenariuszy powyżej lub zakładki „Pełny kosztorys + 30 km”.",
+    "runtimeLabels": {
+      "placeholders": {
+        "Type a request…": "Zadaj pytanie o wycenę lub strefę 30 km…",
+        "Type a request": "Zadaj pytanie o wycenę lub strefę 30 km…",
+        "Add guidance while the agents work…": "Dopisz wskazówkę w trakcie pracy…",
+        "Paste your API key": "Wklej swój klucz API",
+        "Local model, Google AI Studio, Groq": "Model lokalny, Google AI Studio, Groq",
+        "Uses this site's model": "Domyślny model strony",
+        "Uses the configured default": "Domyślny adres dostawcy"
+      },
+      "actionsConnectedSingular": "Połączono 1 akcję strony",
+      "actionsConnectedTemplate": "Połączono {{count}} akcji strony",
+      "actionsZero": "Brak podłączonych akcji strony",
+      "actionsListPrefix": "Dostępne akcje:",
+      "asksYouFirst": "wymaga zgody",
+      "inUsePrefix": "Aktywny:",
+      "eventsSuffix": "zdarzeń",
+      "actionNames": {
+        "get offer catalog": "pobierz cennik",
+        "estimate service quote": "wyceń usługę",
+        "check service area": "sprawdź strefę 30 km",
+        "add to estimate": "dodaj do kosztorysu",
+        "prepare inquiry draft": "przygotuj szkic zapytania"
+      },
+      "exactPairs": [
+        [
+          "API key required",
+          "Wymagany klucz AI"
+        ],
+        [
+          "⚙ Developer",
+          "⚙ Tryb deweloperski"
+        ],
+        [
+          "⚙ AI model settings",
+          "⚙ Ustawienia modelu AI"
+        ],
+        [
+          "Saved setup",
+          "Zapisana konfiguracja"
+        ],
+        [
+          "Custom / unsaved",
+          "Własna / niezapisana"
+        ],
+        [
+          "Don't have an API key?",
+          "Nie masz klucza API?"
+        ],
+        [
+          "An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.",
+          "Klucz API to indywidualny kod od dostawcy AI. Pozwala tej stronie korzystać z wybranego modelu na Twoim limicie — nie jest to Twoje hasło."
+        ],
+        [
+          "What is an API key and how do I get one?",
+          "Czym jest klucz API i jak go uzyskać?"
+        ],
+        [
+          "Choose a provider below and create a key. Its recommended settings will be filled in for you.",
+          "Wybierz dostawcę poniżej i utwórz klucz. Zalecane ustawienia zostaną uzupełnione automatycznie."
+        ],
+        [
+          "Free tier",
+          "Plan darmowy"
+        ],
+        [
+          "Billing may be required",
+          "Może wymagać płatności"
+        ],
+        [
+          "Free tiers have usage limits and may vary by region. Other providers may require billing.",
+          "Plany darmowe mają dzienne limity i mogą zależeć od regionu. Pozostali dostawcy mogą wymagać rozliczania."
+        ],
+        [
+          "API key",
+          "Klucz API"
+        ],
+        [
+          "Save and start",
+          "Zapisz i uruchom"
+        ],
+        [
+          "or",
+          "lub"
+        ],
+        [
+          "Connect with Otari",
+          "Połącz z Otari"
+        ],
+        [
+          "Connect with OpenRouter",
+          "Połącz z OpenRouter"
+        ],
+        [
+          "Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.",
+          "Połącz z Otari: zaloguj się na otari.ai i zatwierdź klucz dla tej strony bez kopiowania. Sam ustalasz limit wydatków oraz termin ważności."
+        ],
+        [
+          "Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.",
+          "Połącz z OpenRouter: zaloguj się na openrouter.ai i zatwierdź klucz bez kopiowania. Korzysta z darmowego modelu z limitem dziennym."
+        ],
+        [
+          "Manage this key on OpenRouter",
+          "Zarządzaj tym kluczem w OpenRouter"
+        ],
+        [
+          "See what it spends, set a spending limit, or revoke it.",
+          "Sprawdź zużycie, ustaw limit wydatków lub cofnij klucz."
+        ],
+        [
+          "Manage this key on Otari",
+          "Zarządzaj tym kluczem w Otari"
+        ],
+        [
+          "See what it spends, or revoke it.",
+          "Sprawdź zużycie lub cofnij klucz."
+        ],
+        [
+          "Advanced settings (optional)",
+          "Ustawienia zaawansowane (opcjonalnie)"
+        ],
+        [
+          "Setup name (optional)",
+          "Nazwa konfiguracji (opcjonalnie)"
+        ],
+        [
+          "Model (optional)",
+          "Model (opcjonalnie)"
+        ],
+        [
+          "Provider URL (optional)",
+          "Adres URL dostawcy (opcjonalnie)"
+        ],
+        [
+          "Save setup",
+          "Zapisz profil"
+        ],
+        [
+          "Delete setup",
+          "Usuń profil"
+        ],
+        [
+          "Send",
+          "Wyślij"
+        ],
+        [
+          "Update",
+          "Doprecyzuj"
+        ],
+        [
+          "New chat",
+          "Nowy czat"
+        ],
+        [
+          "Agents working for you",
+          "Aktywni agenci"
+        ],
+        [
+          "Ready when you are.",
+          "Gotowy do rozmowy."
+        ],
+        [
+          "your concierge",
+          "Twój doradca"
+        ],
+        [
+          "Agent graph & origins",
+          "Graf agentów i źródła"
+        ],
+        [
+          "Execution log",
+          "Dziennik wykonania"
+        ],
+        [
+          "Export JSON",
+          "Eksportuj JSON"
+        ],
+        [
+          "You confirm actions that cannot be undone before they run. Other actions run right away.",
+          "Akcje wymagające akceptacji (np. szkic zapytania) najpierw proszą o Twoje potwierdzenie. Wyceny działają od razu."
+        ],
+        [
+          "Actions run after you review and confirm them. Server responses appear as receipts.",
+          "Akcje uruchamiają się po Twoim zatwierdzeniu."
+        ],
+        [
+          "LLM configured — awaiting verification",
+          "Model AI skonfigurowany — oczekiwanie na test"
+        ],
+        [
+          "LLM ERROR — not verified",
+          "Błąd połączenia z modelem AI"
+        ],
+        [
+          "⚠ MOCK LLM — no real model",
+          "⚠ Tryb testowy (bez modelu)"
+        ],
+        [
+          "In use: no key yet",
+          "Aktywny: brak klucza"
+        ],
+        [
+          "no key yet",
+          "brak klucza"
+        ],
+        [
+          "In use:",
+          "Aktywny:"
+        ],
+        [
+          "sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.",
+          "zaloguj się na otari.ai i zatwierdź klucz dla tej strony bez kopiowania. Sam ustalasz limit wydatków oraz termin ważności."
+        ],
+        [
+          "sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.",
+          "zaloguj się na openrouter.ai i zatwierdź klucz bez kopiowania. Korzysta z darmowego modelu z limitem dziennym."
+        ],
+        [
+          "Connect with Otari:",
+          "Połącz z Otari:"
+        ],
+        [
+          "Connect with OpenRouter:",
+          "Połącz z OpenRouter:"
+        ],
+        [
+          "To start, connect an AI provider. In ⚙ AI model settings, select Connect with Otari or Connect with OpenRouter. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved in this browser.",
+          "Aby uruchomić czat AI, wybierz powyżej „Połącz z Otari” lub „Połącz z OpenRouter”, albo wklej swój klucz API i kliknij „Zapisz i uruchom”. Klucz zapisywany jest wyłącznie w Twojej przeglądarce."
+        ],
+        [
+          "To start, add an AI provider key. In ⚙ AI model settings, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved in this browser.",
+          "Aby uruchomić czat AI, wybierz dostawcę, utwórz klucz na jego stronie, wklej go w pole Klucz API i kliknij „Zapisz i uruchom”. Klucz zapisywany jest wyłącznie w Twojej przeglądarce."
+        ],
+        [
+          "In use: the demo mock, no real model",
+          "Aktywny: tryb testowy (bez modelu)"
+        ],
+        [
+          "Your browser sends your key directly to the Provider URL above.",
+          "Twoja przeglądarka wysyła klucz bezpośrednio na powyższy adres URL dostawcy."
+        ],
+        [
+          "Saved setups are kept in this browser for this site.",
+          "Zapisane konfiguracje są przechowywane lokalnie w tej przeglądarce."
+        ],
+        [
+          "Saved setups are kept in this browser and mirrored to a local cookie, so they follow nsDeploy across localhost ports.",
+          "Zapisane konfiguracje są przechowywane lokalnie w tej przeglądarce."
+        ],
+        [
+          "Your API key is ready. Select Save and start before sending a request.",
+          "Klucz API jest gotowy. Kliknij „Zapisz i uruchom” przed wysłaniem pytania."
+        ],
+        [
+          "Your model is ready. Select Save and start before sending a request.",
+          "Model jest gotowy. Kliknij „Zapisz i uruchom” przed wysłaniem pytania."
+        ],
+        [
+          "No active run.",
+          "Brak aktywnego zadania."
+        ]
+      ],
+      "fragmentPairs": [
+        [
+          "no key yet",
+          "brak klucza"
+        ],
+        [
+          "via this site",
+          "przez tę stronę"
+        ],
+        [
+          "no provider set",
+          "nie ustawiono dostawcy"
+        ],
+        [
+          "paid for by this site, no key needed",
+          "opłacany przez stronę, bez klucza"
+        ],
+        [
+          "the demo mock, no real model",
+          "tryb testowy (bez modelu)"
+        ]
+      ],
+      "dynamicTemplates": [
+        {
+          "prefixEn": "Your browser sends your key directly to ",
+          "suffixEn": ", this site's router for visitors' own keys.",
+          "prefixPl": "Twoja przeglądarka wysyła klucz bezpośrednio do ",
+          "suffixPl": " (routera tej strony dla własnych kluczy)."
+        },
+        {
+          "prefixEn": "Mock router (no key needed). To use a real LLM, enter a key — it will route via ",
+          "suffixEn": ".",
+          "prefixPl": "Router testowy (klucz nie jest wymagany). Aby użyć prawdziwego AI, wpisz klucz — połączenie pójdzie przez ",
+          "suffixPl": "."
+        },
+        {
+          "prefixEn": "Checking ",
+          "suffixEn": " systems…",
+          "prefixPl": "Sprawdzanie systemu ",
+          "suffixPl": "…"
+        }
+      ]
+    }
   },
   "schema": {
     "serviceName": "SUPER PUCUŚ - Pranie Dywanów i Tapicerki Radom",
