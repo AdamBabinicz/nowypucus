@@ -9,3 +9,5 @@ vite.config.ts.*
 playwright-report
 test-results
 _archiwum_obrazow
+!client/public/*.txt
+!client/public/**/*.txt
