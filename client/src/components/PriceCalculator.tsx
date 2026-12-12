@@ -865,6 +865,15 @@ const PriceCalculator = ({
     setActiveTab("full");
   };
 
+  const handleSelectOfferChange = (nextId: string) => {
+    const prevUnit = selectedOffer?.unitCode;
+    const nextOffer = CATALOG.offers.find((o) => o.id === nextId);
+    setSelectedOfferId(nextId);
+    if (nextOffer && prevUnit !== nextOffer.unitCode) {
+      setItemQuantity(nextOffer.unitCode === "MTK" ? "6" : "1");
+    }
+  };
+
   const handleAddItem = () => {
     const qty = parseFloat(itemQuantity);
     if (!Number.isFinite(qty) || qty <= 0 || !selectedOffer) return;
@@ -913,9 +922,16 @@ const PriceCalculator = ({
         ? formatCurrency(fullEstimate.totalMinPln)
         : `${formatCurrency(fullEstimate.totalMinPln)} - ${formatCurrency(fullEstimate.totalMaxPln)}`;
 
-    const areaText = fullEstimate.areaCheck
-      ? `${fullEstimate.areaCheck.locality} (${isEn ? fullEstimate.areaCheck.noteEn : fullEstimate.areaCheck.notePl})`
-      : t("calculator.localityPlaceholder");
+    const areaLine = fullEstimate.areaCheck
+      ? `\n${t("calculator.areaResultTitle")} ${fullEstimate.areaCheck.locality} (${isEn ? fullEstimate.areaCheck.noteEn : fullEstimate.areaCheck.notePl})`
+      : "";
+
+    const transportPart =
+      fullEstimate.transportPln > 0
+        ? ` (${t("calculator.draftTransportIncluded", {
+            price: formatCurrency(fullEstimate.transportPln),
+          })})`
+        : "";
 
     const notePart =
       includeNote && customerNote.trim()
@@ -927,8 +943,8 @@ const PriceCalculator = ({
       : `Zapytanie o wycenę — ${CATALOG.brand}`;
 
     const body = isEn
-      ? `Hello,\n\nI would like to request an estimate and availability check:\n${linesSummary}\n${t("calculator.areaResultTitle")} ${areaText}\n${t("calculator.totalLabel")} ${totalText}${fullEstimate.transportPln > 0 ? ` (+${formatCurrency(fullEstimate.transportPln)} transport)` : ""}${notePart}`
-      : `Dzień dobry,\n\nproszę o potwierdzenie terminu oraz wyceny usług:\n${linesSummary}\n${t("calculator.areaResultTitle")} ${areaText}\n${t("calculator.totalLabel")} ${totalText}${fullEstimate.transportPln > 0 ? ` (+${formatCurrency(fullEstimate.transportPln)} transport)` : ""}${notePart}`;
+      ? `Hello,\n\nI would like to request an estimate and availability check:\n${linesSummary}${areaLine}\n${t("calculator.totalLabel")} ${totalText}${transportPart}${notePart}`
+      : `Dzień dobry,\n\nproszę o potwierdzenie terminu oraz wyceny usług:\n${linesSummary}${areaLine}\n${t("calculator.totalLabel")} ${totalText}${transportPart}${notePart}`;
 
     const mailtoUrl = `mailto:${CATALOG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setDraft({
@@ -1221,7 +1237,7 @@ const PriceCalculator = ({
                       <select
                         id="full-offer-select"
                         value={selectedOfferId}
-                        onChange={(e) => setSelectedOfferId(e.target.value)}
+                        onChange={(e) => handleSelectOfferChange(e.target.value)}
                         className="w-full max-w-full min-w-0 px-3 py-2 border border-input rounded-md bg-background text-foreground text-sm focus:ring-2 focus:ring-primary"
                       >
                         {offerGroups.map(

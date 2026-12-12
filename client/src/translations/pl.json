@@ -669,6 +669,7 @@
     "fromPriceHint": "Uwaga: część wybranych pozycji ma cenę „od” — ostateczna stawka zależy od stanu materiału.",
     "subtotalLabel": "Suma usług:",
     "transportRowLabel": "Transport dywanu (w obie strony):",
+    "draftTransportIncluded": "w tym {{price}} transport",
     "totalLabel": "Szacunkowa suma końcowa:",
     "prepareDraftBtn": "Przygotuj szkic zapytania",
     "draftTitle": "Gotowy szkic zapytania (do wglądu przed wysłaniem)",

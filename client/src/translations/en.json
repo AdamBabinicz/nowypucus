@@ -668,6 +668,7 @@
     "fromPriceHint": "Note: some selected items have 'from' pricing — final rate depends on item condition.",
     "subtotalLabel": "Services subtotal:",
     "transportRowLabel": "Carpet transport (round-trip):",
+    "draftTransportIncluded": "includes {{price}} transport",
     "totalLabel": "Estimated total:",
     "prepareDraftBtn": "Prepare inquiry draft",
     "draftTitle": "Ready inquiry draft (review before sending)",
