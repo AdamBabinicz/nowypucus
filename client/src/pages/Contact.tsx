@@ -13,7 +13,8 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import { FaGoogle, FaStar } from "react-icons/fa";
 import ContactForm from "@/components/ContactForm";
-import qrCode from "@assets/qr.avif";
+import qrCode from "@assets/qr-160.avif";
+import qrCode2x from "@assets/qr-320.avif";
 import ContentContainer from "@/components/ContentContainer";
 
 const Contact = () => {
@@ -234,6 +235,9 @@ const Contact = () => {
                   <div className="flex items-center space-x-6">
                     <img
                       src={qrCode}
+                      srcSet={`${qrCode} 1x, ${qrCode2x} 2x`}
+                      width="160"
+                      height="160"
                       alt={t(
                         "contactPage.qrAltToReview",
                         "QR code to leave a Google review",

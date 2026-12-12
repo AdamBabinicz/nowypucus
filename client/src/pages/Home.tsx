@@ -16,7 +16,8 @@ import { BsPiggyBank } from "react-icons/bs";
 import { MdChair, MdGridOn, MdOutlineLayers } from "react-icons/md";
 import ServiceCard from "@/components/ServiceCard";
 import CallToAction from "@/components/CallToAction";
-import qrCode from "@assets/qr.avif";
+import qrCode from "@assets/qr-160.avif";
+import qrCode2x from "@assets/qr-320.avif";
 import ContentContainer from "@/components/ContentContainer";
 import HeroImageSlider from "@/components/HeroImageSlider";
 import {
@@ -115,8 +116,8 @@ const Home = () => {
   const heroSliderImages = [
     LCP_IMAGE,
     "/images/dywany/96.avif",
-    "/images/kostka/24.avif",
-    "/images/meble/64.avif",
+    "/images/kostka/24-hero.avif",
+    "/images/meble/64-hero.avif",
   ];
 
   // --- SZYBKI CENNIK W SEKCIJI HERO Z LINKOWANIEM ---
@@ -166,7 +167,8 @@ const Home = () => {
         { id: "c2", text: t("services.carpetFeature2") },
         { id: "c3", text: t("services.carpetFeature3") },
       ],
-      image: "/images/dywany/55.avif",
+      image: "/images/dywany/55-360.avif",
+      srcSet: "/images/dywany/55-360.avif 360w, /images/dywany/55.avif 480w",
       modalContent: {
         title: t("services.carpetCleaning"),
         content: (
@@ -237,7 +239,8 @@ const Home = () => {
         { id: "f2", text: t("services.furnitureFeature2") },
         { id: "f3", text: t("services.furnitureFeature3") },
       ],
-      image: "/images/meble/p15.avif",
+      image: "/images/meble/5-360.avif",
+      srcSet: "/images/meble/5-360.avif 360w, /images/meble/5.avif 640w",
       modalContent: {
         title: t("services.furnitureCleaning"),
         content: (
@@ -325,7 +328,8 @@ const Home = () => {
         { id: "p1", text: t("services.paverFeature1") },
         { id: "p2", text: t("services.paverFeature2") },
       ],
-      image: "/images/kostka/5.avif",
+      image: "/images/kostka/5-360.avif",
+      srcSet: "/images/kostka/5-360.avif 360w, /images/kostka/5.avif 480w",
       modalContent: {
         title: t("services.paverCleaning"),
         content: (
@@ -380,25 +384,33 @@ const Home = () => {
   const carpetImages: any[] = [
     {
       id: "c1",
-      src: "/images/dywany/48.avif",
+      src: "/images/dywany/48-g500.avif",
+      srcSet: "/images/dywany/48-g340.avif 340w, /images/dywany/48-g500.avif 500w",
+      fullSrc: "/images/dywany/48.avif",
       alt: t("realizacjePage.alt.carpetBefore"),
       type: "before",
     },
     {
       id: "c2",
-      src: "/images/dywany/102.avif",
+      src: "/images/dywany/102-g480.avif",
+      srcSet: "/images/dywany/102-g340.avif 340w, /images/dywany/102-g480.avif 480w",
+      fullSrc: "/images/dywany/102.avif",
       alt: t("realizacjePage.alt.carpetAfter"),
       type: "after",
     },
     {
       id: "c3",
-      src: "/images/dywany/52.avif",
+      src: "/images/dywany/52-g500.avif",
+      srcSet: "/images/dywany/52-g340.avif 340w, /images/dywany/52-g500.avif 500w",
+      fullSrc: "/images/dywany/52.avif",
       alt: t("realizacjePage.alt.otherCarpetBefore"),
       type: "before",
     },
     {
       id: "c4",
-      src: "/images/dywany/53.avif",
+      src: "/images/dywany/53-g500.avif",
+      srcSet: "/images/dywany/53-g340.avif 340w, /images/dywany/53-g500.avif 500w",
+      fullSrc: "/images/dywany/53.avif",
       alt: t("realizacjePage.alt.otherCarpetAfter"),
       type: "after",
     },
@@ -407,25 +419,33 @@ const Home = () => {
   const floorImages: any[] = [
     {
       id: "w1",
-      src: "/images/wykladzina/1.avif",
+      src: "/images/wykladzina/1-g500.avif",
+      srcSet: "/images/wykladzina/1-g340.avif 340w, /images/wykladzina/1-g500.avif 500w",
+      fullSrc: "/images/wykladzina/1.avif",
       alt: t("realizacjePage.alt.floorBefore"),
       type: "before",
     },
     {
       id: "w2",
-      src: "/images/wykladzina/2.avif",
+      src: "/images/wykladzina/2-g500.avif",
+      srcSet: "/images/wykladzina/2-g340.avif 340w, /images/wykladzina/2-g500.avif 500w",
+      fullSrc: "/images/wykladzina/2.avif",
       alt: t("realizacjePage.alt.floorAfter"),
       type: "after",
     },
     {
       id: "w3",
-      src: "/images/wykladzina/3.avif",
+      src: "/images/wykladzina/3-g500.avif",
+      srcSet: "/images/wykladzina/3-g340.avif 340w, /images/wykladzina/3-g500.avif 500w",
+      fullSrc: "/images/wykladzina/3.avif",
       alt: t("realizacjePage.alt.floorBefore"),
       type: "before",
     },
     {
       id: "w4",
-      src: "/images/wykladzina/4.avif",
+      src: "/images/wykladzina/4-g500.avif",
+      srcSet: "/images/wykladzina/4-g340.avif 340w, /images/wykladzina/4-g500.avif 500w",
+      fullSrc: "/images/wykladzina/4.avif",
       alt: t("realizacjePage.alt.floorAfter"),
       type: "after",
     },
@@ -434,25 +454,33 @@ const Home = () => {
   const furnitureImages: any[] = [
     {
       id: "f1",
-      src: "/images/meble/p1.avif",
+      src: "/images/meble/p1-g480.avif",
+      srcSet: "/images/meble/p1-g340.avif 340w, /images/meble/p1-g480.avif 480w",
+      fullSrc: "/images/meble/p1.avif",
       alt: t("realizacjePage.alt.furnitureBefore"),
       type: "before",
     },
     {
       id: "f2",
-      src: "/images/meble/p2.avif",
+      src: "/images/meble/p2-g480.avif",
+      srcSet: "/images/meble/p2-g340.avif 340w, /images/meble/p2-g480.avif 480w",
+      fullSrc: "/images/meble/p2.avif",
       alt: t("realizacjePage.alt.furnitureAfter"),
       type: "after",
     },
     {
       id: "f3",
-      src: "/images/meble/39.avif",
+      src: "/images/meble/39-g500.avif",
+      srcSet: "/images/meble/39-g340.avif 340w, /images/meble/39-g500.avif 500w",
+      fullSrc: "/images/meble/39.avif",
       alt: t("realizacjePage.alt.furnitureBefore"),
       type: "before",
     },
     {
       id: "f4",
-      src: "/images/meble/38.avif",
+      src: "/images/meble/38-g500.avif",
+      srcSet: "/images/meble/38-g340.avif 340w, /images/meble/38-g500.avif 500w",
+      fullSrc: "/images/meble/38.avif",
       alt: t("realizacjePage.alt.furnitureAfter"),
       type: "after",
     },
@@ -461,25 +489,33 @@ const Home = () => {
   const paverImages: any[] = [
     {
       id: "kp1",
-      src: "/images/kostka/9.avif",
+      src: "/images/kostka/9-g500.avif",
+      srcSet: "/images/kostka/9-g340.avif 340w, /images/kostka/9-g500.avif 500w",
+      fullSrc: "/images/kostka/9.avif",
       alt: t("realizacjePage.alt.paverBefore"),
       type: "before",
     },
     {
       id: "kp2",
-      src: "/images/kostka/8.avif",
+      src: "/images/kostka/8-g500.avif",
+      srcSet: "/images/kostka/8-g340.avif 340w, /images/kostka/8-g500.avif 500w",
+      fullSrc: "/images/kostka/8.avif",
       alt: t("realizacjePage.alt.paverAfter"),
       type: "after",
     },
     {
       id: "kp3",
-      src: "/images/kostka/20.avif",
+      src: "/images/kostka/20-g500.avif",
+      srcSet: "/images/kostka/20-g340.avif 340w, /images/kostka/20-g500.avif 500w",
+      fullSrc: "/images/kostka/20.avif",
       alt: t("realizacjePage.alt.paverBefore"),
       type: "before",
     },
     {
       id: "kp4",
-      src: "/images/kostka/21.avif",
+      src: "/images/kostka/21-g500.avif",
+      srcSet: "/images/kostka/21-g340.avif 340w, /images/kostka/21-g500.avif 500w",
+      fullSrc: "/images/kostka/21.avif",
       alt: t("realizacjePage.alt.paverAfter"),
       type: "after",
     },
@@ -839,6 +875,7 @@ const Home = () => {
                 >
                   <img
                     src={qrCode}
+                    srcSet={`${qrCode} 1x, ${qrCode2x} 2x`}
                     alt={t("contactPage.qrAltToReview")}
                     width="160"
                     height="160"

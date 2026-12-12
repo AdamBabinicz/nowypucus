@@ -34,7 +34,8 @@ const Oferta = () => {
         { id: "c3", text: t("services.carpetFeature3") },
         { id: "c4", text: t("services.carpetFeature4") },
       ],
-      image: "/images/dywany/83.avif",
+      image: "/images/dywany/83-360.avif",
+      srcSet: "/images/dywany/83-360.avif 360w, /images/dywany/83-card.avif 640w",
       modalContent: {
         title: t("services.carpetCleaning"),
         content: (
@@ -107,7 +108,8 @@ const Oferta = () => {
         { id: "w2", text: t("services.floorFeature2") },
         { id: "w3", text: t("services.floorFeature3") },
       ],
-      image: "/images/dywany/86.avif",
+      image: "/images/dywany/86-360.avif",
+      srcSet: "/images/dywany/86-360.avif 360w, /images/dywany/86-card.avif 480w",
       modalContent: {
         title: t("services.floorCleaning"),
         content: (
@@ -177,7 +179,8 @@ const Oferta = () => {
         { id: "f2", text: t("services.furnitureFeature2") },
         { id: "f3", text: t("services.furnitureFeature3") },
       ],
-      image: "/images/meble/5.avif",
+      image: "/images/meble/5-360.avif",
+      srcSet: "/images/meble/5-360.avif 360w, /images/meble/5.avif 640w",
       modalContent: {
         title: t("services.furnitureCleaning"),
         content: (
@@ -316,7 +319,8 @@ const Oferta = () => {
         { id: "d2", text: t("services.dryingFeature2") },
         { id: "d3", text: t("services.dryingFeature3") },
       ],
-      image: "/images/tools/dripod.avif",
+      image: "/images/tools/dripod-360.avif",
+      srcSet: "/images/tools/dripod-360.avif 360w, /images/tools/dripod-card.avif 560w",
       modalContent: {
         title: t("services.drying"),
         content: (
@@ -367,7 +371,8 @@ const Oferta = () => {
         { id: "p1", text: t("services.paverFeature1") },
         { id: "p2", text: t("services.paverFeature2") },
       ],
-      image: "/images/kostka/4.avif",
+      image: "/images/kostka/4-360.avif",
+      srcSet: "/images/kostka/4-360.avif 360w, /images/kostka/4.avif 640w",
       modalContent: {
         title: t("services.paverCleaning"),
         content: (
@@ -428,7 +433,8 @@ const Oferta = () => {
         { id: "t2", text: t("services.tileFeature2") },
         { id: "t3", text: t("services.tileFeature3") },
       ],
-      image: "/images/glazura/2.avif",
+      image: "/images/glazura/2-360.avif",
+      srcSet: "/images/glazura/2-360.avif 360w, /images/glazura/2.avif 640w",
       modalContent: {
         title: t("services.tileCleaning"),
         content: (

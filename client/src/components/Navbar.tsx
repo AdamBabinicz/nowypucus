@@ -178,7 +178,8 @@ const Navbar = () => {
             onClick={() => handleLocalizedLinkClick(PAGE_KEYS.HOME)}
           >
             <img
-              src={logoPath}
+              src="/images/sp-32.webp"
+              srcSet={`/images/sp-32.webp 1x, ${logoPath} 2x`}
               alt={t("nav.logoAlt", "SUPER PUCUŚ Logo")}
               width="32"
               height="32"

@@ -14,6 +14,8 @@ interface ServiceCardProps {
   description: string;
   features: Feature[];
   image: string;
+  srcSet?: string;
+  sizes?: string;
   priceTag?: string;
   priority?: boolean;
   modalContent: {
@@ -28,6 +30,8 @@ const ServiceCard = ({
   description,
   features,
   image,
+  srcSet,
+  sizes,
   priceTag,
   priority = false,
   modalContent,
@@ -69,13 +73,20 @@ const ServiceCard = ({
       <article className="bg-card dark:bg-card rounded-xl shadow-md overflow-hidden h-full flex flex-col border border-border">
         <img
           src={image}
+          srcSet={srcSet}
+          sizes={
+            srcSet
+              ? (sizes ??
+                "(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 360px")
+              : undefined
+          }
           alt={title}
-          width="800"
-          height="600"
+          width="360"
+          height="270"
           decoding="async"
           loading={priority ? "eager" : "lazy"}
           {...(priority ? ({ fetchpriority: "high" } as React.ImgHTMLAttributes<HTMLImageElement>) : {})}
-          className="w-full h-80 object-cover"
+          className="w-full aspect-[4/3] object-cover"
         />
         <div className="p-6 flex-grow">
           <h3 className="font-heading text-xl font-semibold mb-2 text-card-foreground">

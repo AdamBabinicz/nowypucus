@@ -7,6 +7,8 @@ import Modal from "@/components/Modal";
 interface Image {
   id: string;
   src: string;
+  srcSet?: string;
+  fullSrc?: string;
   alt: string;
   type: "before" | "after";
 }
@@ -221,9 +223,15 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
                   <div className="media-frame aspect-[4/3] w-full rounded-lg">
                     <img
                       src={image.src}
+                      srcSet={image.srcSet}
+                      sizes={
+                        image.srcSet
+                          ? "(max-width: 767px) calc(100vw - 4rem), 496px"
+                          : undefined
+                      }
                       alt={image.alt}
-                      width={800}
-                      height={600}
+                      width={500}
+                      height={375}
                       className="w-full h-full rounded-lg object-cover"
                       loading="lazy"
                       decoding="async"
@@ -317,7 +325,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
         >
           <div className="flex justify-center">
             <img
-              src={modalImage.src}
+              src={modalImage.fullSrc ?? modalImage.src}
               alt={modalImage.alt}
               width={1200}
               height={900}
