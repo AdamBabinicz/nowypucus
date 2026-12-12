@@ -128,7 +128,7 @@ const ServiceCard = ({
            dark:hover:bg-[hsl(175,60%,75%)] dark:hover:text-[hsl(175,30%,15%)]"
             data-service={id}
           >
-            <strong>{t("services.detailsAndPricing")}</strong>
+            {t("services.detailsAndPricing")}
           </button>
         </div>
       </article>
