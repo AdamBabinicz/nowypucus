@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import {
   FiAward,
   FiClipboard,
@@ -19,28 +18,6 @@ const OFirmie = () => {
   const canonicalUrl = `${domain}${isPl ? "/o-firmie" : "/about"}`;
   const alternateUrl = `${domain}${isPl ? "/about" : "/o-firmie"}`;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        when: "beforeChildren",
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 50,
-      },
-    },
-  };
 
   return (
     <>
@@ -83,11 +60,7 @@ const OFirmie = () => {
       <section className="py-16 bg-white dark:bg-slate-900 overflow-hidden">
         <ContentContainer>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
             >
               <h2 className="font-limelight text-3xl font-bold mb-6 text-gray-800 dark:text-white">
                 {t("aboutPage.ourStoryTitle")}
@@ -105,13 +78,9 @@ const OFirmie = () => {
                   </strong>
                 </p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
               className="relative h-96 md:h-full min-h-[320px] bg-gray-200 dark:bg-transparent rounded-xl overflow-hidden"
             >
               <img
@@ -119,8 +88,9 @@ const OFirmie = () => {
                 alt={t("aboutPage.teamImageAlt")}
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
-            </motion.div>
+            </div>
           </div>
         </ContentContainer>
       </section>
@@ -136,16 +106,11 @@ const OFirmie = () => {
             </p>
           </div>
 
-          <motion.div
+          <div
             className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
           >
-            <motion.div
+            <div
               className="bg-white dark:bg-slate-700 p-6 rounded-xl shadow-md text-center"
-              variants={itemVariants}
             >
               <div className="rounded-full bg-primary-100 dark:bg-primary-900 w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <FiAward className="w-8 h-8 text-primary dark:text-primary-400" />
@@ -156,11 +121,10 @@ const OFirmie = () => {
               <p className="text-gray-700 dark:text-gray-300">
                 {t("aboutPage.value1Desc")}
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className="bg-white dark:bg-slate-700 p-6 rounded-xl shadow-md text-center"
-              variants={itemVariants}
             >
               <div className="rounded-full bg-primary-100 dark:bg-primary-900 w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <FiSmile className="w-8 h-8 text-primary dark:text-primary-400" />
@@ -171,11 +135,10 @@ const OFirmie = () => {
               <p className="text-gray-700 dark:text-gray-300">
                 {t("aboutPage.value2Desc")}
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className="bg-white dark:bg-slate-700 p-6 rounded-xl shadow-md text-center"
-              variants={itemVariants}
             >
               <div className="rounded-full bg-primary-100 dark:bg-primary-900 w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <FiClipboard className="w-8 h-8 text-primary dark:text-primary-400" />
@@ -186,8 +149,8 @@ const OFirmie = () => {
               <p className="text-gray-700 dark:text-gray-300">
                 {t("aboutPage.value3Desc")}
               </p>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </ContentContainer>
       </section>
 
@@ -198,11 +161,7 @@ const OFirmie = () => {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
               className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6 shadow-md"
             >
               <div className="flex items-start mb-4">
@@ -218,13 +177,9 @@ const OFirmie = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+            <div
               className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6 shadow-md"
             >
               <div className="flex items-start mb-4">
@@ -240,13 +195,9 @@ const OFirmie = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+            <div
               className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6 shadow-md"
             >
               <div className="flex items-start mb-4">
@@ -275,13 +226,9 @@ const OFirmie = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+            <div
               className="bg-gray-50 dark:bg-slate-800 rounded-xl p-6 shadow-md"
             >
               <div className="flex items-start mb-4">
@@ -297,7 +244,7 @@ const OFirmie = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </ContentContainer>
       </section>
