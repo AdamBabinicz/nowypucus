@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import type { ImgHTMLAttributes } from "react";
 import CallToAction from "@/components/CallToAction";
 import ContentContainer from "@/components/ContentContainer";
 import { getLocalizedPath, PAGE_KEYS } from "@/config/slugs";
@@ -16,28 +16,6 @@ const Sprzet = () => {
   const plUrl = `${domain}${getLocalizedPath(PAGE_KEYS.EQUIPMENT, "pl")}`; // https://pranie-dywanow.j.pl/sprzet
   const enUrl = `${domain}${getLocalizedPath(PAGE_KEYS.EQUIPMENT, "en")}`; // https://pranie-dywanow.j.pl/en/equipment
   const canonicalUrl = isPl ? plUrl : enUrl;
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-      },
-    },
-  };
 
   const equipment = [
     {
@@ -278,24 +256,21 @@ const Sprzet = () => {
               {t("equipmentPage.mainEquipmentDesc")}
             </p>
           </div>
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {equipment.map((item) => (
-              <motion.div
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            {equipment.map((item, idx) => (
+              <div
                 key={item.id}
-                variants={itemVariants}
                 className="bg-card dark:bg-card rounded-xl shadow-md overflow-hidden flex flex-col"
               >
                 <img
                   src={item.image}
                   alt={item.name}
                   className="w-full h-[480px] object-cover"
-                  loading="lazy"
+                  loading={idx < 2 ? "eager" : "lazy"}
+                  decoding={idx < 2 ? "sync" : "async"}
+                  {...(idx < 2
+                    ? ({ fetchpriority: "high" } as ImgHTMLAttributes<HTMLImageElement>)
+                    : {})}
                 />
                 <div className="p-6 flex-grow flex flex-col">
                   <h3 className="font-heading text-xl font-semibold mb-3 text-card-foreground dark:text-card-foreground">
@@ -329,9 +304,9 @@ const Sprzet = () => {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </ContentContainer>
       </section>
 
@@ -397,12 +372,7 @@ const Sprzet = () => {
       <section className="py-16 bg-background dark:bg-background">
         <ContentContainer>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center overflow-hidden">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
+            <div>
               <h2 className="font-limelight text-3xl font-bold mb-6 text-foreground dark:text-foreground">
                 {t("equipmentPage.approachTitle")}
               </h2>
@@ -458,14 +428,8 @@ const Sprzet = () => {
                   </li>
                 </ul>
               </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative h-80 md:h-full min-h-[320px] bg-card dark:bg-card rounded-xl overflow-hidden"
-            >
+            </div>
+            <div className="relative h-80 md:h-full min-h-[320px] bg-card dark:bg-card rounded-xl overflow-hidden">
               <img
                 src="/images/tools/ashbys.avif"
                 alt={t(
@@ -475,7 +439,7 @@ const Sprzet = () => {
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
               />
-            </motion.div>
+            </div>
           </div>
         </ContentContainer>
       </section>
