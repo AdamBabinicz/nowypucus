@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import { HelmetProvider } from "react-helmet-async";
@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Layout from "@/components/Layout";
+import { Toaster } from "@/components/ui/toaster";
 import i18n from "@/i18n";
 import Home from "@/pages/Home";
 import Oferta from "@/pages/Oferta";
@@ -41,20 +42,25 @@ export function renderRoute(
   const helmetContext: Record<string, unknown> = {};
 
   return renderToString(
-    <HelmetProvider context={helmetContext}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <ThemeProvider>
-            <LanguageProvider initialLanguage={lang}>
-              <Router ssrPath={routePath}>
-                <Layout>
-                  <Page />
-                </Layout>
-              </Router>
-            </LanguageProvider>
-          </ThemeProvider>
-        </TooltipProvider>
-      </QueryClientProvider>
-    </HelmetProvider>,
+    <React.StrictMode>
+      <HelmetProvider context={helmetContext}>
+        <ThemeProvider>
+          <LanguageProvider initialLanguage={lang}>
+            <QueryClientProvider client={queryClient}>
+              <TooltipProvider>
+                <Router ssrPath={routePath}>
+                  <Layout>
+                    <Suspense fallback={<div className="min-h-screen bg-[#0f172a]"></div>}>
+                      <Page />
+                    </Suspense>
+                    <Toaster />
+                  </Layout>
+                </Router>
+              </TooltipProvider>
+            </QueryClientProvider>
+          </LanguageProvider>
+        </ThemeProvider>
+      </HelmetProvider>
+    </React.StrictMode>,
   );
 }

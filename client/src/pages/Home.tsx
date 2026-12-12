@@ -870,7 +870,6 @@ const Home = () => {
                   href={googleReviewLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t("contactPage.qrAltToReview")}
                 >
                   <img
                     src="/images/qr-160.avif"
@@ -882,7 +881,7 @@ const Home = () => {
                     loading="lazy"
                   />
                   <span className="sr-only">
-                    {t("contactPage.qrAltToReview")}
+                    {isPl ? "Dodaj opinię w Google" : "Leave a Google review"}
                   </span>
                 </a>
               </div>

@@ -34,24 +34,14 @@ export function LanguageProvider({
       }
       return ssrLang;
     }
-    // Inicjalizuj na podstawie i18next lub localStorage, potem domyślny
-    const savedLang = localStorage.getItem("i18nextLng") as Language | null;
-    if (savedLang && (savedLang === "pl" || savedLang === "en")) {
-      if (i18n.language !== savedLang) {
-        i18n.changeLanguage(savedLang);
-      }
-      document.documentElement.lang = savedLang;
-      return savedLang;
+    const pathname = window.location.pathname;
+    const urlLang: Language =
+      pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pl";
+    if (i18n.language !== urlLang) {
+      i18n.changeLanguage(urlLang);
     }
-    // Jeśli i18n.language jest już poprawnie ustawiony (pl/en) przez detektor i18next
-    if (i18n.language === "pl" || i18n.language === "en") {
-      document.documentElement.lang = i18n.language;
-      return i18n.language as Language;
-    }
-    // Fallback
-    document.documentElement.lang = "pl";
-    i18n.changeLanguage("pl");
-    return "pl";
+    document.documentElement.lang = urlLang;
+    return urlLang;
   });
 
   useEffect(() => {
