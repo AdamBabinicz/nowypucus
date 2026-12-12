@@ -348,7 +348,7 @@ function renderRouteHtml(baseHtml, routeEntry, lang, renderRoute) {
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(plUrl)}" data-rh="true" />`,
     ...(routeEntry.key === "offer"
       ? [
-          `<link rel="preload" as="image" href="/images/dywany/83.avif" fetchpriority="high" />`,
+          `<link rel="preload" as="image" imagesrcset="/images/dywany/83-360.avif 360w, /images/dywany/83-card.avif 640w" imagesizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) 46vw, 360px" fetchpriority="high" />`,
         ]
       : []),
     ...(routeEntry.key === "equipment"

@@ -83,7 +83,7 @@ const ServiceCard = ({
           alt={title}
           width="360"
           height="270"
-          decoding="async"
+          decoding={priority ? "sync" : "async"}
           loading={priority ? "eager" : "lazy"}
           {...(priority ? ({ fetchpriority: "high" } as React.ImgHTMLAttributes<HTMLImageElement>) : {})}
           className="w-full aspect-[4/3] object-cover"
