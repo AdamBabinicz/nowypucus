@@ -335,6 +335,9 @@ const Navbar = () => {
               aria-label={t("nav.connectMessenger", "Connect on Messenger")}
             >
               <BsMessenger className="w-6 h-6" aria-hidden="true" />
+              <span className="sr-only">
+                {t("nav.connectMessenger", "Connect on Messenger")}
+              </span>
             </a>
           </div>
         </div>

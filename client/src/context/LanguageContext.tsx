@@ -19,8 +19,21 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined
 );
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({
+  children,
+  initialLanguage,
+}: {
+  children: ReactNode;
+  initialLanguage?: Language;
+}) {
   const [language, setLanguageState] = useState<Language>(() => {
+    if (typeof window === "undefined") {
+      const ssrLang: Language = initialLanguage ?? "pl";
+      if (i18n.language !== ssrLang) {
+        i18n.changeLanguage(ssrLang);
+      }
+      return ssrLang;
+    }
     // Inicjalizuj na podstawie i18next lub localStorage, potem domyślny
     const savedLang = localStorage.getItem("i18nextLng") as Language | null;
     if (savedLang && (savedLang === "pl" || savedLang === "en")) {

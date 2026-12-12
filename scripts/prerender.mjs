@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { build as viteBuild } from "vite";
 
 const ROOT = process.cwd();
 const DIST = path.resolve(ROOT, "dist/public");
@@ -252,7 +254,7 @@ function replaceMetaTag(html, regex, replacement) {
   return html.replace(regex, () => replacement);
 }
 
-function renderRouteHtml(baseHtml, routeEntry, lang) {
+function renderRouteHtml(baseHtml, routeEntry, lang, renderRoute) {
   const tr = translations[lang];
   const title = routeEntry.getTitle(tr);
   const description = routeEntry.getDescription(tr);
@@ -356,8 +358,25 @@ function renderRouteHtml(baseHtml, routeEntry, lang) {
   ].join("\n    ");
 
   html = replaceMetaTag(html, /<\/head>/, `    ${headInjections}\n  </head>`);
+  const appHtml = renderRoute(routeEntry.key, routePath, lang);
+  html = replaceMetaTag(html, /<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`);
   return html;
 }
+
+const SSR_DIR = path.resolve(ROOT, "dist/ssr");
+fs.rmSync(SSR_DIR, { recursive: true, force: true });
+await viteBuild({
+  configFile: path.resolve(ROOT, "vite.config.ts"),
+  build: {
+    ssr: path.resolve(ROOT, "client/src/entry-server.tsx"),
+    outDir: SSR_DIR,
+  },
+  logLevel: "silent",
+});
+const ssrEntry = fs.existsSync(path.join(SSR_DIR, "entry-server.mjs"))
+  ? path.join(SSR_DIR, "entry-server.mjs")
+  : path.join(SSR_DIR, "entry-server.js");
+const { renderRoute } = await import(pathToFileURL(ssrEntry).href);
 
 const baseHtml = fs.readFileSync(baseHtmlPath, "utf8");
 fs.rmSync(PRERENDER_DIR, { recursive: true, force: true });
@@ -368,7 +387,7 @@ let count = 0;
 for (const routeEntry of ROUTES) {
   for (const lang of ["pl", "en"]) {
     const routePath = routeEntry[lang];
-    const rendered = renderRouteHtml(baseHtml, routeEntry, lang);
+    const rendered = renderRouteHtml(baseHtml, routeEntry, lang, renderRoute);
 
     if (routePath === "/") {
       fs.writeFileSync(baseHtmlPath, rendered, "utf8");
@@ -382,4 +401,5 @@ for (const routeEntry of ROUTES) {
   }
 }
 
-console.log(`Prerender SEO zakonczony: wygenerowano ${count} tras HTML (root + _prerender/).`);
+fs.rmSync(SSR_DIR, { recursive: true, force: true });
+console.log(`Prerender SEO+SSR zakonczony: wygenerowano ${count} tras HTML (root + _prerender/).`);

@@ -62,7 +62,7 @@ const Layout = ({ children }: LayoutProps) => {
       <Helmet htmlAttributes={{ lang: i18n.language, dir: "ltr" }} />
       <SchemaOrg />
       <Navbar />
-      <main className="flex-grow" style={{ paddingTop: HEADER_OFFSET }}>
+      <main className="flex-grow pt-[70px]">
         {children}
       </main>
       <Footer />
@@ -73,7 +73,8 @@ const Layout = ({ children }: LayoutProps) => {
         className="fixed bottom-[96px] right-6 z-50 flex items-center justify-center w-16 h-16 bg-[hsl(175_60%_65%)] text-[hsl(175_30%_15%)] rounded-full shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] md:hidden hover:scale-110 active:scale-95 transition-transform"
         aria-label={t("contact.phone")}
       >
-        <FiPhone className="w-8 h-8" />
+        <FiPhone className="w-8 h-8" aria-hidden="true" />
+        <span className="sr-only">{t("nav.callNow")}: +48 531 890 827</span>
       </a>
     </>
   );

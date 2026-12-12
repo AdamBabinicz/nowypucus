@@ -206,7 +206,7 @@ const Realizacje = () => {
   }, [t]);
 
   const [activeSectionId, setActiveSectionId] = useState<PageKey | null>(() => {
-    const initialLocalizedHash = window.location.hash.substring(1);
+    const initialLocalizedHash = typeof window !== "undefined" ? window.location.hash.substring(1) : "";
     if (initialLocalizedHash) {
       const canonicalKey = getCanonicalKeyFromSlug(
         initialLocalizedHash,

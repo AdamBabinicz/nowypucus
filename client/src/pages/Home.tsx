@@ -16,8 +16,6 @@ import { BsPiggyBank } from "react-icons/bs";
 import { MdChair, MdGridOn, MdOutlineLayers } from "react-icons/md";
 import ServiceCard from "@/components/ServiceCard";
 import CallToAction from "@/components/CallToAction";
-import qrCode from "@assets/qr-160.avif";
-import qrCode2x from "@assets/qr-320.avif";
 import ContentContainer from "@/components/ContentContainer";
 import HeroImageSlider from "@/components/HeroImageSlider";
 import {
@@ -872,16 +870,20 @@ const Home = () => {
                   href={googleReviewLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={t("contactPage.qrAltToReview")}
                 >
                   <img
-                    src={qrCode}
-                    srcSet={`${qrCode} 1x, ${qrCode2x} 2x`}
+                    src="/images/qr-160.avif"
+                    srcSet="/images/qr-160.avif 1x, /images/qr-320.avif 2x"
                     alt={t("contactPage.qrAltToReview")}
                     width="160"
                     height="160"
                     className="w-40 h-40 cursor-pointer transition-opacity hover:opacity-80"
                     loading="lazy"
                   />
+                  <span className="sr-only">
+                    {t("contactPage.qrAltToReview")}
+                  </span>
                 </a>
               </div>
             </div>

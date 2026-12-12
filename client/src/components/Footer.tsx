@@ -217,6 +217,7 @@ const Footer = () => {
                     aria-label={translatedAriaLabel}
                   >
                     <IconComponent className="w-6 h-6" aria-hidden="true" />
+                    <span className="sr-only">{translatedAriaLabel}</span>
                   </a>
                 );
               })}

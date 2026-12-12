@@ -107,8 +107,11 @@ function previewPrerenderMiddleware(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), inlineCriticalCss(), previewPrerenderMiddleware()],
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [
+    react(),
+    ...(!isSsrBuild ? [inlineCriticalCss(), previewPrerenderMiddleware()] : []),
+  ],
   root: path.resolve(__dirname, "client"),
   resolve: {
     alias: {
@@ -117,55 +120,72 @@ export default defineConfig({
       "@assets": path.resolve(__dirname, "attached_assets"),
     },
   },
-  // Bezpieczne czyszczenie konsoli i debuggerów w kodzie produkcyjnym
-  esbuild: {
-    drop: ["console", "debugger"],
+  ssr: {
+    noExternal: [
+      "react-helmet-async",
+      "wouter",
+      "react-icons",
+      "framer-motion",
+      "lucide-react",
+      "@radix-ui/react-tooltip",
+      "i18next",
+      "react-i18next",
+      "i18next-browser-languagedetector",
+    ],
   },
+  // Bezpieczne czyszczenie konsoli i debuggerów w kodzie produkcyjnym
+  esbuild: isSsrBuild
+    ? undefined
+    : {
+        drop: ["console", "debugger"],
+      },
   build: {
-    outDir: path.resolve(__dirname, "dist/public"),
+    outDir: path.resolve(__dirname, isSsrBuild ? "dist/ssr" : "dist/public"),
     emptyOutDir: true,
     sourcemap: false,
     cssCodeSplit: false,
-    target: "es2020",
+    target: isSsrBuild ? "node20" : "es2020",
     reportCompressedSize: false,
     cssMinify: "esbuild",
-    rollupOptions: {
-      output: {
-        /**
-         * Zoptymalizowany podział paczek (Code Splitting):
-         * Normalizacja ścieżek Windows (\ -> /) gwarantuje, że manualChunks
-         * działa niezawodnie na maszynach lokalnych z systemem Windows.
-         */
-        manualChunks(id) {
-          const normalizedId = id.replace(/\\/g, "/");
-          if (!normalizedId.includes("node_modules")) return;
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            /**
+             * Zoptymalizowany podział paczek (Code Splitting):
+             * Normalizacja ścieżek Windows (\ -> /) gwarantuje, że manualChunks
+             * działa niezawodnie na maszynach lokalnych z systemem Windows.
+             */
+            manualChunks(id) {
+              const normalizedId = id.replace(/\\/g, "/");
+              if (!normalizedId.includes("node_modules")) return;
 
-          // Ekosystem React + i18n + router w jednym chunku bez ryzyka circular dependency
-          if (
-            normalizedId.includes("/react/") ||
-            normalizedId.includes("/react-dom/") ||
-            normalizedId.includes("/scheduler/") ||
-            normalizedId.includes("/use-sync-external-store/") ||
-            normalizedId.includes("i18next") ||
-            normalizedId.includes("react-i18next") ||
-            normalizedId.includes("/wouter/") ||
-            normalizedId.includes("react-helmet-async")
-          ) {
-            return "react";
-          }
+              // Ekosystem React + i18n + router w jednym chunku bez ryzyka circular dependency
+              if (
+                normalizedId.includes("/react/") ||
+                normalizedId.includes("/react-dom/") ||
+                normalizedId.includes("/scheduler/") ||
+                normalizedId.includes("/use-sync-external-store/") ||
+                normalizedId.includes("i18next") ||
+                normalizedId.includes("react-i18next") ||
+                normalizedId.includes("/wouter/") ||
+                normalizedId.includes("react-helmet-async")
+              ) {
+                return "react";
+              }
 
-          // Odseparowane ciężkie biblioteki ładowane asynchronicznie
-          if (normalizedId.includes("framer-motion")) return "motion";
-          if (normalizedId.includes("@radix-ui")) return "radix";
-          if (normalizedId.includes("react-icons")) return "icons";
-          if (
-            normalizedId.includes("recharts") ||
-            normalizedId.includes("/d3-")
-          )
-            return "charts";
-          if (normalizedId.includes("@tanstack")) return "query";
+              // Odseparowane ciężkie biblioteki ładowane asynchronicznie
+              if (normalizedId.includes("framer-motion")) return "motion";
+              if (normalizedId.includes("@radix-ui")) return "radix";
+              if (normalizedId.includes("react-icons")) return "icons";
+              if (
+                normalizedId.includes("recharts") ||
+                normalizedId.includes("/d3-")
+              )
+                return "charts";
+              if (normalizedId.includes("@tanstack")) return "query";
+            },
+          },
         },
-      },
-    },
   },
-});
+}));
