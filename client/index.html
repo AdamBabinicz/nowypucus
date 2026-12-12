@@ -4,14 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- 1. Błyskawiczny preconnect do serwerów czcionek -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="anonymous"
-    />
-
     <!-- 2. Krytyczny CSS: stabilizacja geometrii nagłówków H1 i zerowy CLS -->
     <style>
       body {
@@ -91,20 +83,6 @@
       href="/agent-manifest.json"
       type="application/json"
     />
-
-    <!-- Google Fonts ładowane asynchronicznie bez blokowania renderu -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Limelight&family=Montserrat:wght@700&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Limelight&family=Montserrat:wght@700&display=swap"
-      />
-    </noscript>
 
     <!-- Ikony i manifest PWA -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
