@@ -652,3 +652,67 @@ body > dialog.assistant-review .assistant-decline {
   body > dialog.assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   body > dialog.assistant-review dd { margin-bottom: 8px; }
 }
+
+/* Mobile single-column layout for #agent-app */
+@media (max-width: 767px) {
+  #agent-app .ns-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding: 8px;
+    row-gap: 10px;
+  }
+  #agent-app .ns-header {
+    grid-column: 1;
+    gap: 8px;
+  }
+  #agent-app .ns-title {
+    font-size: 16px;
+  }
+  #agent-app .ns-llmbadge {
+    font-size: 11px;
+    padding: 2px 8px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  #agent-app .ns-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #agent-app .ns-split {
+    display: none;
+  }
+  #agent-app .ns-agents,
+  #agent-app .ns-dev {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: 240px;
+  }
+  #agent-app.ns-composed-app [data-ns-slot="chat"],
+  #agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat,
+  #agent-app .ns-chat {
+    min-height: 280px;
+    max-height: none;
+  }
+  #agent-app .ns-msgs {
+    padding: 8px;
+  }
+  #agent-app .ns-msg {
+    max-width: 94%;
+  }
+  #agent-app .ns-rich svg {
+    min-width: 0;
+  }
+  #agent-app .ns-inputbar {
+    padding: 8px;
+  }
+  #agent-app .ns-inputbar input {
+    flex: 1 1 160px;
+  }
+}
+
+#cookiescript_badge {
+  z-index: 40 !important;
+}

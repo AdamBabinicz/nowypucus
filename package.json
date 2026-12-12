@@ -1,6 +1,7 @@
 {
   "name": "rest-express",
   "version": "1.0.0",
+  "packageManager": "npm@11.19.1",
   "type": "module",
   "license": "MIT",
   "scripts": {

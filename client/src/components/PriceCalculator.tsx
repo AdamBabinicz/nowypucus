@@ -939,7 +939,7 @@ const PriceCalculator = ({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[60] bg-black/50 dark:bg-black/70 flex items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-[60] bg-black/50 dark:bg-black/70 flex items-center justify-center p-1.5 sm:p-4"
           initial="hidden"
           animate="visible"
           exit="exit"
@@ -950,11 +950,11 @@ const PriceCalculator = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="pucus-calc-title"
-            className={`bg-card text-card-foreground w-full ${modalWidthClass} rounded-xl shadow-2xl relative overflow-hidden max-h-[92vh] flex flex-col transition-all duration-200`}
+            className={`bg-card text-card-foreground w-full ${modalWidthClass} rounded-lg sm:rounded-xl shadow-2xl relative overflow-hidden max-h-[96dvh] sm:max-h-[92vh] flex flex-col transition-all duration-200`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 sm:p-5 border-b border-border">
+            <div className="flex items-center justify-between px-3.5 py-2.5 sm:p-5 border-b border-border">
               <h2
                 id="pucus-calc-title"
                 className="text-lg sm:text-xl font-semibold font-heading flex items-center"
@@ -976,52 +976,58 @@ const PriceCalculator = ({
             <div
               role="tablist"
               aria-label={t("calculator.title")}
-              className="grid grid-cols-3 gap-1 p-2 bg-muted/60 border-b border-border text-xs sm:text-sm"
+              className="grid grid-cols-3 gap-1 p-1.5 sm:p-2 bg-muted/60 border-b border-border text-xs sm:text-sm"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "quick"}
+                aria-label={t("calculator.tabQuick")}
                 onClick={() => setActiveTab("quick")}
-                className={`py-2 px-2 rounded-md font-medium transition-colors truncate ${
+                className={`py-2 px-1.5 sm:px-2 rounded-md font-medium transition-colors truncate ${
                   activeTab === "quick"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
-                {t("calculator.tabQuick")}
+                <span className="sm:hidden">{t("calculator.tabQuickShort")}</span>
+                <span className="hidden sm:inline">{t("calculator.tabQuick")}</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "full"}
+                aria-label={t("calculator.tabFull")}
                 onClick={() => setActiveTab("full")}
-                className={`py-2 px-2 rounded-md font-medium transition-colors truncate ${
+                className={`py-2 px-1.5 sm:px-2 rounded-md font-medium transition-colors truncate ${
                   activeTab === "full"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
-                {t("calculator.tabFull")}
+                <span className="sm:hidden">{t("calculator.tabFullShort")}</span>
+                <span className="hidden sm:inline">{t("calculator.tabFull")}</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "assistant"}
+                aria-label={t("calculator.tabAssistant")}
                 onClick={() => setActiveTab("assistant")}
-                className={`py-2 px-2 rounded-md font-medium transition-colors inline-flex items-center justify-center gap-1.5 truncate ${
+                className={`py-2 px-1.5 sm:px-2 rounded-md font-medium transition-colors inline-flex items-center justify-center gap-1 sm:gap-1.5 truncate ${
                   activeTab === "assistant"
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <FiMessageSquare className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{t("calculator.tabAssistant")}</span>
+                <span className="sm:hidden truncate">{t("calculator.tabAssistantShort")}</span>
+                <span className="hidden sm:inline truncate">{t("calculator.tabAssistant")}</span>
               </button>
             </div>
 
             {/* Body */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5">
+            <div className="p-3 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 min-w-0 space-y-4 sm:space-y-5">
               {/* TAB 1: Quick Quote */}
               {activeTab === "quick" && (
                 <div className="space-y-5">
@@ -1534,7 +1540,7 @@ const PriceCalculator = ({
               )}
 
               {/* TAB 3: Open Agentic Web AI Advisor (BYOK) */}
-              <div className={activeTab === "assistant" ? "space-y-3" : "hidden"}>
+              <div className={activeTab === "assistant" ? "space-y-3 min-w-0" : "hidden"}>
                 {/* Zero-Key fallback CTA + 3 One-Click Presets */}
                 <div className="p-2.5 sm:p-3 rounded-lg bg-muted/60 border border-border space-y-2 text-xs">
                   {!assistantHasKey && (
@@ -1610,19 +1616,19 @@ const PriceCalculator = ({
                 <div
                   id="agent-app"
                   ref={agentMountRef}
-                  className="ns-composed-app"
+                  className="ns-composed-app min-w-0 max-w-full overflow-x-hidden"
                 />
               </div>
             </div>
 
             {/* Footer */}
-            <div className="p-3.5 sm:p-5 border-t border-border text-center bg-card">
-              <p className="mb-1 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400">
+            <div className="px-3 py-2 sm:p-5 border-t border-border text-center bg-card">
+              <p className="mb-0.5 sm:mb-1 text-[11px] leading-snug sm:text-sm font-semibold text-red-600 dark:text-red-400">
                 {t("calculator.minOrderInfoAlwaysVisible", {
                   minPrice: formatCurrency(CATALOG.rules.minimumOrderPln),
                 })}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[11px] leading-snug sm:text-xs text-muted-foreground">
                 {t("calculator.transportInfo", {
                   price: formatCurrency(
                     CATALOG.rules.carpetTransportRoundTripPln,
