@@ -236,7 +236,7 @@ const Sprzet = () => {
 
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20">
         <ContentContainer className="text-center">
-          <h1 className="font-limelight text-3xl md:text-4xl font-bold dark:text-primary-foreground mb-4">
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold dark:text-primary-foreground mb-4 min-h-[104px] md:min-h-0">
             {t("equipmentPage.title")}
           </h1>
           <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
@@ -266,9 +266,9 @@ const Sprzet = () => {
                   src={item.image}
                   alt={item.name}
                   className="w-full h-[480px] object-cover"
-                  loading={idx < 2 ? "eager" : "lazy"}
-                  decoding={idx < 2 ? "sync" : "async"}
-                  {...(idx < 2
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  {...(idx === 0
                     ? ({ fetchpriority: "high" } as ImgHTMLAttributes<HTMLImageElement>)
                     : {})}
                 />

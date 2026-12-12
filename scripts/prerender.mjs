@@ -351,6 +351,11 @@ function renderRouteHtml(baseHtml, routeEntry, lang, renderRoute) {
           `<link rel="preload" as="image" href="/images/dywany/83.avif" fetchpriority="high" />`,
         ]
       : []),
+    ...(routeEntry.key === "equipment"
+      ? [
+          `<link rel="preload" as="image" href="/images/tools/ashbys.avif" fetchpriority="high" />`,
+        ]
+      : []),
     ...schemas.map(
       (schema) =>
         `<script type="application/ld+json" data-rh="true">${safeJsonLd(schema)}</script>`,
