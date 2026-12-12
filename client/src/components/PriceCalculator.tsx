@@ -118,6 +118,13 @@ const SCENARIO_PRESETS: ScenarioPreset[] = [
   },
 ];
 
+const CARPET_FLOOR_IDS = new Set([
+  "carpet-cleaning",
+  "oriental-carpet-cleaning",
+  "floor-cleaning-standard",
+  "floor-cleaning-large",
+]);
+
 declare global {
   interface Window {
     __superPucusActions?: {
@@ -735,6 +742,45 @@ const PriceCalculator = ({
     [selectedOfferId],
   );
 
+  const offerGroups = useMemo(
+    () => [
+      {
+        labelKey: "calculator.groupCarpetsFlooring",
+        offers: CATALOG.offers.filter((o) => CARPET_FLOOR_IDS.has(o.id)),
+      },
+      {
+        labelKey: "calculator.groupUpholstery",
+        offers: CATALOG.offers.filter((o) => o.id.startsWith("upholstery-")),
+      },
+      {
+        labelKey: "calculator.groupOther",
+        offers: CATALOG.offers.filter(
+          (o) =>
+            !CARPET_FLOOR_IDS.has(o.id) && !o.id.startsWith("upholstery-"),
+        ),
+      },
+    ],
+    [],
+  );
+
+  const renderOfferOption = (offer: (typeof CATALOG.offers)[number]) => {
+    const label = isEn ? offer.nameEn : offer.namePl;
+    const unit =
+      offer.unitCode === "MTK"
+        ? t("calculator.unitSqm")
+        : t("calculator.unitPiece");
+    const currency = t("calculator.currencyShort");
+    const priceLabel =
+      offer.priceType === "range" && offer.maxPrice
+        ? `${offer.minPrice}–${offer.maxPrice}\u00A0${currency}/${unit}`
+        : `${offer.priceType === "from" ? `${t("calculator.priceFromPrefix")}\u00A0` : ""}${offer.minPrice}\u00A0${currency}/${unit}`;
+    return (
+      <option key={offer.id} value={offer.id}>
+        {`${label} — ${priceLabel}`}
+      </option>
+    );
+  };
+
   const parsedDistance = useMemo(() => {
     const val = parseFloat(distanceKmInput);
     return Number.isFinite(val) && val >= 0 ? val : undefined;
@@ -1035,11 +1081,11 @@ const PriceCalculator = ({
                     <label className="block text-sm font-medium text-foreground/80 mb-1">
                       {t("calculator.serviceType")}
                     </label>
-                    <div className="flex space-x-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setServiceType("carpet")}
-                        className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+                        className={`py-2 px-3 rounded-md text-sm font-medium transition-colors ${
                           serviceType === "carpet"
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted hover:bg-muted/80 text-muted-foreground"
@@ -1050,7 +1096,7 @@ const PriceCalculator = ({
                       <button
                         type="button"
                         onClick={() => setServiceType("lining")}
-                        className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+                        className={`py-2 px-3 rounded-md text-sm font-medium transition-colors ${
                           serviceType === "lining"
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted hover:bg-muted/80 text-muted-foreground"
@@ -1164,8 +1210,8 @@ const PriceCalculator = ({
               {/* TAB 2: Full Deterministic Estimator + 30 km Area Check + Inquiry Draft */}
               {activeTab === "full" && (
                 <div className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                    <div className="sm:col-span-7">
+                  <div className="grid grid-cols-2 sm:grid-cols-12 gap-3 items-end">
+                    <div className="col-span-2 sm:col-span-7 min-w-0">
                       <label
                         htmlFor="full-offer-select"
                         className="block text-sm font-medium text-foreground/80 mb-1"
@@ -1176,28 +1222,20 @@ const PriceCalculator = ({
                         id="full-offer-select"
                         value={selectedOfferId}
                         onChange={(e) => setSelectedOfferId(e.target.value)}
-                        className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground text-sm focus:ring-2 focus:ring-primary"
+                        className="w-full max-w-full min-w-0 px-3 py-2 border border-input rounded-md bg-background text-foreground text-sm focus:ring-2 focus:ring-primary"
                       >
-                        {CATALOG.offers.map((offer) => {
-                          const label = isEn ? offer.nameEn : offer.namePl;
-                          const unit =
-                            offer.unitCode === "MTK"
-                              ? t("calculator.unitSqm")
-                              : t("calculator.unitPiece");
-                          const priceLabel =
-                            offer.priceType === "range" && offer.maxPrice
-                              ? `${offer.minPrice}-${offer.maxPrice} PLN/${unit}`
-                              : `${offer.priceType === "from" ? `${isEn ? "from" : "od"} ` : ""}${offer.minPrice} PLN/${unit}`;
-                          return (
-                            <option key={offer.id} value={offer.id}>
-                              {`${label} (${priceLabel})`}
-                            </option>
-                          );
-                        })}
+                        {offerGroups.map(
+                          (group) =>
+                            group.offers.length > 0 && (
+                              <optgroup key={group.labelKey} label={t(group.labelKey)}>
+                                {group.offers.map(renderOfferOption)}
+                              </optgroup>
+                            ),
+                        )}
                       </select>
                     </div>
 
-                    <div className="sm:col-span-2">
+                    <div className="col-span-1 sm:col-span-2 min-w-0">
                       <label
                         htmlFor="full-offer-qty"
                         className="block text-sm font-medium text-foreground/80 mb-1"
@@ -1220,7 +1258,7 @@ const PriceCalculator = ({
                       />
                     </div>
 
-                    <div className="sm:col-span-3">
+                    <div className="col-span-1 sm:col-span-3 min-w-0">
                       <button
                         type="button"
                         onClick={handleAddItem}
