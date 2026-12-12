@@ -28,13 +28,13 @@ const ThemeToggle = ({ onThemeToggle }: ThemeToggleProps) => {
           : t("common.switch_dark_mode", "Przełącz na tryb ciemny")
       }
     >
-      <div className="transition-transform duration-200 hover:rotate-12 active:scale-90 flex items-center justify-center">
+      <span className="transition-transform duration-200 hover:rotate-12 active:scale-90 flex items-center justify-center">
         {theme === "dark" ? (
           <FiSun className="w-6 h-6 text-amber-400" />
         ) : (
           <FiMoon className="w-6 h-6 text-slate-700" />
         )}
-      </div>
+      </span>
     </button>
   );
 };
