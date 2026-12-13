@@ -545,7 +545,8 @@
     "faq3Question": "Czy można przebywać w mieszkaniu podczas czyszczenia?",
     "faq3Answer": "Tak, można przebywać w mieszkaniu podczas wykonywania usługi. Stosujemy bezpieczne, profesjonalne środki czyszczące, które nie wydzielają szkodliwych oparów. Zalecamy jednak, aby na czas schnięcia dywanów czy tapicerki ograniczyć korzystanie z czyszczonych mebli i pomieszczeń, aby przyspieszyć proces schnięcia i uniknąć ponownego zabrudzenia.",
     "faq4Question": "Czy wykonujecie darmową wycenę?",
-    "faq4Answer": "Tak, oferujemy bezpłatną wycenę usług. Możemy dokonać wyceny telefonicznie lub mailowo na podstawie przesłanych informacji i zdjęć. W przypadku bardziej skomplikowanych zleceń przyjeżdżamy na miejsce, aby dokonać dokładnej oceny i zaproponować najlepsze rozwiązanie."
+    "faq4Answer": "Tak, oferujemy bezpłatną wycenę usług. Możemy dokonać wyceny telefonicznie lub mailowo na podstawie przesłanych informacji i zdjęć. W przypadku bardziej skomplikowanych zleceń przyjeżdżamy na miejsce, aby dokonać dokładnej oceny i zaproponować najlepsze rozwiązanie.",
+    "loadMap": "Załaduj interaktywną mapę Google"
   },
   "termsPage": {
     "title": "Regulamin świadczenia usług",

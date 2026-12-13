@@ -544,7 +544,8 @@
     "faq3Question": "Can I stay in the apartment during cleaning?",
     "faq3Answer": "Yes, you can stay in the apartment while the service is being performed. We use safe, professional cleaning agents that do not emit harmful fumes. However, we recommend limiting the use of cleaned furniture and rooms during the drying time of carpets or upholstery to speed up the drying process and avoid re-soiling.",
     "faq4Question": "Do you provide a free quote?",
-    "faq4Answer": "Yes, we offer a free service quote. We can provide a quote by phone or email based on the information and photos provided. For more complex orders, we come to the site to make an accurate assessment and propose the best solution."
+    "faq4Answer": "Yes, we offer a free service quote. We can provide a quote by phone or email based on the information and photos provided. For more complex orders, we come to the site to make an accurate assessment and propose the best solution.",
+    "loadMap": "Load interactive Google Map"
   },
   "termsPage": {
     "title": "Terms of Service",

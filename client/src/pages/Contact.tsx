@@ -1,7 +1,6 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { FiPhone, FiMail, FiClock, FiMapPin } from "react-icons/fi";
 import {
   BsFacebook,
@@ -22,6 +21,18 @@ const Contact = () => {
   const canonicalUrl = `${domain}${currentPath}`;
   const googleReviewLink =
     "https://search.google.com/local/writereview?placeid=ChIJ_9Tq7MReGEcRwnvtzQGkWL0";
+  const [showMap, setShowMap] = useState(false);
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || showMap) return;
+    if (typeof IntersectionObserver === "undefined") { setShowMap(true); return; }
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { setShowMap(true); io.disconnect(); }
+    }, { rootMargin: "150px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [showMap]);
 
   // --- AKTUALIZACJA: Śledzenie konwersji połączenia telefonicznego ---
   const trackPhoneClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -128,7 +139,7 @@ const Contact = () => {
 
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20">
         <ContentContainer className="text-center">
-          <h1 className="font-limelight text-3xl md:text-4xl font-bold text-foreground dark:text-white mb-4">
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold text-foreground dark:text-white mb-4 min-h-[72px] md:min-h-0 flex items-center justify-center">
             {t("contactPage.title")}
           </h1>
           <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
@@ -143,11 +154,7 @@ const Contact = () => {
         <ContentContainer>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
+              <div>
                 <h2 className="font-limelight text-3xl font-bold mb-6 text-foreground dark:text-white">
                   {t("contact.getInTouch")}{" "}
                   <span className="text-primary dark:text-primary-400">
@@ -242,6 +249,7 @@ const Contact = () => {
                       )}
                       className="w-40 h-40"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div>
                       <p className="text-gray-600 dark:text-gray-300 mb-3">
@@ -296,21 +304,17 @@ const Contact = () => {
                     })}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
+            <div>
               <div className="bg-gray-50 dark:bg-slate-800 rounded-xl shadow-md p-6">
                 <h2 className="font-heading text-2xl font-semibold mb-6 text-foreground dark:text-white">
                   {t("contactPage.contactFormTitle")}
                 </h2>
                 <ContactForm />
               </div>
-            </motion.div>
+            </div>
           </div>
         </ContentContainer>
       </section>
@@ -327,16 +331,18 @@ const Contact = () => {
           </div>
 
           <div className="bg-white dark:bg-slate-700 rounded-xl shadow-md">
-            <div className="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
-              <iframe
-                title="Google Map of Radom area"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2489.1710010793204!2d21.167129199999998!3d51.39991260000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47185ec4ecead4ff%3A0xbd58a401cded7bc2!2sPralnia%20Super%20Pucu%C5%9B.%20Pranie%20dywan%C3%B3w%20i%20tapicerki%20meblowej.!5e0!3m2!1spl!2spl!4v1709036383720!5m2!1spl!2spl"
-                width="100%"
-                height="450"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="rounded-lg"
-              ></iframe>
+            <div ref={mapRef} className="h-[450px] rounded-lg overflow-hidden bg-gray-100 dark:bg-slate-800">
+              {showMap ? (
+                <iframe title="Google Map of Radom area" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2489.1710010793204!2d21.167129199999998!3d51.39991260000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47185ec4ecead4ff%3A0xbd58a401cded7bc2!2sPralnia%20Super%20Pucu%C5%9B.%20Pranie%20dywan%C3%B3w%20i%20tapicerki%20meblowej.!5e0!3m2!1spl!2spl!4v1709036383720!5m2!1spl!2spl" width="100%" height="450" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full h-[450px] rounded-lg border-0"></iframe>
+              ) : (
+                <div className="h-full w-full flex flex-col items-center justify-center gap-4 p-6 text-center">
+                  <FiMapPin className="w-10 h-10 text-primary dark:text-primary-400" aria-hidden="true" />
+                  <p className="text-gray-700 dark:text-gray-200 font-medium max-w-md">{t("contactPage.locationDesc")}</p>
+                  <button type="button" onClick={() => setShowMap(true)} className="inline-flex items-center font-semibold px-4 py-2 rounded-lg transition-colors duration-300 bg-[hsl(var(--marine-h)_var(--marine-s)_65%)] text-[hsl(var(--marine-h)_30%_15%)] border-2 border-transparent hover:bg-transparent hover:text-[hsl(var(--marine-h)_var(--marine-s)_var(--marine-l))] hover:border-[hsl(var(--marine-h)_var(--marine-s)_var(--marine-l))] dark:hover:text-[hsl(var(--foreground))] dark:hover:border-[hsl(var(--foreground))]">
+                    {t("contactPage.loadMap", i18n.language.startsWith("en") ? "Load interactive Google Map" : "Załaduj interaktywną mapę Google")}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           <p className="text-gray-600 dark:text-gray-300 my-6">
