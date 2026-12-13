@@ -86,7 +86,7 @@ const OFirmie = () => {
               <img
                 src="/images/team/5.avif"
                 alt={t("aboutPage.teamImageAlt")}
-                className="absolute inset-0 w-full h-full object-contain"
+                className="absolute inset-0 w-full h-full object-contain object-bottom"
                 loading="lazy"
                 decoding="async"
               />
