@@ -11,6 +11,7 @@
 - [O firmie](https://pranie-dywanow.j.pl/o-firmie): Doświadczenie, zasady pracy i certyfikaty
 - [Kontakt i FAQ](https://pranie-dywanow.j.pl/kontakt): Telefon, formularz kontaktowy i najczęstsze pytania
 - [English version](https://pranie-dywanow.j.pl/en): Service overview in English
+- [Pełna dokumentacja (llms-full.txt)](https://pranie-dywanow.j.pl/llms-full.txt): Pełny opis usług, cennik JSON, miejscowości i FAQ
 
 ## Zakres usług i orientacyjny cennik (Radom i okolice do 30 km, waluta PLN)
 

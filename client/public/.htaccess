@@ -83,7 +83,7 @@ RewriteRule ^en/?$ /_prerender/en.html [L]
 RewriteRule ^en/(services|about-us|portfolio|equipment|contact|terms-of-service|privacy-policy)/?$ /_prerender/en/$1.html [L]
 
 # 6. Obsługa React Router (fallback na index.html z wyłączeniem plików agentowych i JSON)
-RewriteCond %{REQUEST_URI} !^/(agent-manifest\.json|agent-mcp\.json|links\.json|ard\.json|ai-catalog\.json|robots\.txt|sitemap\.xml|llms\.txt|site-actions\.js)$ [NC]
+RewriteCond %{REQUEST_URI} !^/(agent-manifest\.json|agent-mcp\.json|links\.json|ard\.json|ai-catalog\.json|robots\.txt|sitemap\.xml|llms\.txt|llms-full\.txt|catalog\.json|site-actions\.js)$ [NC]
 RewriteCond %{REQUEST_URI} !^/.*\.(network\.json|hocon)$ [NC]
 RewriteCond %{REQUEST_URI} !^/(\.well-known|bridge|runtime)/ [NC]
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -100,6 +100,7 @@ RewriteRule . /index.html [L]
 # 8. Dodatkowe typy plików
 AddType application/json .json
 AddType text/plain .hocon
+AddType text/plain .txt
 AddType application/javascript .js
 AddType image/avif .avif
 AddType image/webp .webp

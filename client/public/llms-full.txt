@@ -1,0 +1,95 @@
+# SUPER PUCUŚ — Pranie dywanów, tapicerki meblowej i mycie kostki brukowej w Radomiu
+
+> Profesjonalna firma czyszcząca z Radomia (działająca w promieniu do 30 km: m.in. Kozienice, Pionki, Skaryszew, Jedlińsk, Kowala, Szydłowiec, Iłża, Zwoleń, Przytyk, Białobrzegi, Przysucha). Oferujemy 8-etapowe pranie dywanów w pralni z odbiorem i dowozem, pranie wykładzin oraz tapicerki meblowej z dojazdem do klienta, mechaniczne dosuszanie oraz wysokociśnieniowe mycie kostki brukowej, tarasów i płytek.
+
+## Główne strony serwisu
+
+- [Strona główna](https://pranie-dywanow.j.pl/): Przegląd oferty, szybki cennik i kalkulator wyceny
+- [Oferta usług i cennik](https://pranie-dywanow.j.pl/oferta): Szczegółowe opisy usług i stawki
+- [Nasze realizacje (przed i po)](https://pranie-dywanow.j.pl/realizacje): Galeria efektów czyszczenia dywanów, wykładzin, mebli i kostki brukowej
+- [Nasz sprzęt i chemia](https://pranie-dywanow.j.pl/sprzet): Wykorzystywane maszyny i atestowane środki czyszczące
+- [O firmie](https://pranie-dywanow.j.pl/o-firmie): Doświadczenie, zasady pracy i certyfikaty
+- [Kontakt i FAQ](https://pranie-dywanow.j.pl/kontakt): Telefon, formularz kontaktowy i najczęstsze pytania
+- [English version](https://pranie-dywanow.j.pl/en): Service overview in English
+- [Pełna dokumentacja (llms-full.txt)](https://pranie-dywanow.j.pl/llms-full.txt): Pełny opis usług, cennik JSON, miejscowości i FAQ
+
+## Zakres usług i orientacyjny cennik (Radom i okolice do 30 km, waluta PLN)
+
+- **Pranie dywanów i dywanów orientalnych (8 etapów w pralni: trzepanie mechaniczne, pranie zasadnicze, wirowanie do 95% wody, suszenie, perfumowanie):** od 28 zł/m² (opcjonalny transport w obie strony: 25 zł)
+- **Pranie wykładzin (domy, biura, obiekty):** do 50 m² — od 28 zł/m²; powyżej 50 m² — od 15 zł/m²
+- **Pranie tapicerki meblowej (z dojazdem):** krzesło 15–30 zł/szt., poduchy meblowe od 10 zł/szt., pufa 20–50 zł/szt., fotel od 70 zł/szt., sofa 2-osobowa od 100 zł/szt., sofa 3-osobowa / wersalka / tapczan od 150 zł/szt., narożnik od 250 zł/szt., materac 1-osobowy od 120 zł/szt., materac 2-osobowy od 200 zł/szt.
+- **Dosuszanie wykładzin i tapicerki meblowej:** 50 zł/szt. (cena stała)
+- **Mycie kostki brukowej (usuwanie mchu, chwastów, tarasy i podjazdy):** od 7 zł/m²
+- **Mycie płytek i posadzek (fugi, terakota, gres):** od 12 zł/m²
+- **Minimalna wartość zamówienia (pranie dywanów i wykładzin):** 100 zł
+
+*Uwaga: ceny oznaczone „od” są stawkami wyjściowymi i mogą się różnić w zależności od stopnia zabrudzenia oraz rodzaju materiału.*
+
+## Technologia i sprzęt
+
+- **Pranie i ekstrakcja:** Ashbys Sensei 250 psi (z podgrzewaczem wody), Kärcher Puzzi 10/1, szorowarki Viper LS 160 i walcowa CARPET CLEANER TM3 Renovator, odkurzacz przemysłowy Viper LSU 375
+- **Pralnia dywanów:** trzepaczka mechaniczna Clean-System, wirówka do dywanów Rimpar (do 95% odwirowanej wody), stojaki do suszenia
+- **Dosuszanie:** pochłaniacz wilgoci Warmtek OP-50 (do 50 l/24h), dmuchawa Dri-Pod (1270 m³/h), nagrzewnice
+- **Prace zewnętrzne:** myjka spalinowa LAVOR (13 HP + zbiornik buforowy 240 l), myjka Nilfisk Premium 200 (200 bar)
+- **Preparaty:** Eco Shine, Solution World of Clean Blaze, Atmocid, impregnat Rinal (bezpieczne dla dzieci, alergików i zwierząt)
+
+## Dane kontaktowe
+
+- **Telefon:** +48 531 890 827
+- **E-mail:** mariuszek1989poczta@wp.pl
+- **Obszar działania:** Radom i okolice (do 30 km)
+- **Godziny pracy:** Poniedziałek – Piątek 08:00 – 17:00, Sobota 09:00 – 15:00
+- **Wizytówka Google:** https://maps.app.goo.gl/htxu5uJDo4ZiFsKo6
+
+## Obsługiwane miejscowości (promień do 30 km od Radomia)
+
+Radom (0 km), Kowala (11 km), Zakrzew (13 km), Jedlińsk (14 km), Jedlnia-Letnisko (14 km), Skaryszew (14 km), Wolanów (15 km), Jastrzębia (16 km), Gózd (17 km), Wierzbica (19 km), Przytyk (22 km), Pionki (23 km), Iłża (28 km), Szydłowiec (29 km), Kozienice (30 km), Zwoleń (30 km), Białobrzegi (30 km), Przysucha (30 km)
+
+## Pełny katalog usług i cennik (PL / EN)
+
+- **Pranie dywanu (8 etapów w pralni)** (Carpet Cleaning (8-stage laundry process)): **od 28 PLN/m²** — Profesjonalne 8-etapowe pranie dywanów w pralni: trzepanie mechaniczne, pranie zasadnicze, wirowanie do 95% wody, suszenie i perfumowanie. (`https://pranie-dywanow.j.pl/realizacje#dywany`)
+- **Pranie dywanu orientalnego** (Oriental Carpet Cleaning): **od 28 PLN/m²** — Specjalistyczne pranie dywanów orientalnych i delikatnych w pralni z kontrolą włókien i kolorów. (`https://pranie-dywanow.j.pl/realizacje#dywany`)
+- **Pranie wykładzin (do 50 m²)** (Lining & Carpeted Floor Cleaning (up to 50 sq m)): **od 28 PLN/m²** — Ekstrakcyjne i mechaniczne czyszczenie wykładzin dywanowych w domach i mniejszych lokalach do 50 m². (`https://pranie-dywanow.j.pl/realizacje#wykladziny`)
+- **Pranie wykładzin (powyżej 50 m²)** (Lining & Carpeted Floor Cleaning (over 50 sq m)): **od 15 PLN/m²** — Czyszczenie wykładzin dla biur, hoteli i obiektów powyżej 50 m². (`https://pranie-dywanow.j.pl/realizacje#wykladziny`)
+- **Pranie sofy 2-osobowej** (2-seater Sofa Upholstery Cleaning): **od 100 PLN/szt.** — Ekstrakcyjne pranie sofy 2-osobowej z dojazdem do klienta w Radomiu i okolicach. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie sofy 3-osobowej** (3-seater Sofa Upholstery Cleaning): **od 150 PLN/szt.** — Ekstrakcyjne pranie sofy 3-osobowej z dojazdem do klienta. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie narożnika** (Corner Sofa Cleaning): **od 250 PLN/szt.** — Kompleksowe pranie narożnika tapicerowanego z odciąganiem wilgoci. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie fotela** (Armchair Upholstery Cleaning): **od 70 PLN/szt.** — Głębokie czyszczenie tapicerki fotela z usuwaniem plam. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie krzesła tapicerowanego** (Upholstered Chair Cleaning): **15–30 PLN/szt.** — Czyszczenie krzeseł tapicerowanych domowych i biurowych (15–30 zł w zależności od powierzchni tapicerki). (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie pufy** (Pouf Upholstery Cleaning): **20–50 PLN/szt.** — Pranie tapicerki pufy (20–50 zł w zależności od rozmiaru i materiału). (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie wersalki** (Sofa Bed Cleaning): **od 150 PLN/szt.** — Ekstrakcyjne pranie i odświeżanie wersalki z dojazdem. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie tapczanu** (Couch Cleaning): **od 150 PLN/szt.** — Czyszczenie i odświeżanie tapczanu wraz z dezynfekcją. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie poduch meblowych** (Furniture Cushions Cleaning): **od 10 PLN/szt.** — Czyszczenie poduch meblowych i oparciowych. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie materaca 1-osobowego** (Single Mattress Cleaning): **od 120 PLN/szt.** — Pranie ekstrakcyjne i usuwanie alergenów z materaca 1-osobowego. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Pranie materaca 2-osobowego** (Double Mattress Cleaning): **od 200 PLN/szt.** — Pranie ekstrakcyjne i usuwanie alergenów z materaca 2-osobowego. (`https://pranie-dywanow.j.pl/realizacje#meble`)
+- **Dosuszanie wykładzin i tapicerki meblowej** (Carpet & Upholstery Mechanical Drying): **50 PLN/szt. (stała)** — Mechaniczne dosuszanie po praniu przy użyciu pochłaniacza wilgoci i dmuchawy Dri-Pod. (`https://pranie-dywanow.j.pl/realizacje#dosuszanie`)
+- **Mycie kostki brukowej** (Paving Stone Pressure Washing): **od 7 PLN/m²** — Wysokociśnieniowe mycie kostki brukowej, tarasów i podjazdów oraz usuwanie mchu i chwastów. (`https://pranie-dywanow.j.pl/realizacje#kostka`)
+- **Mycie płytek i posadzek** (Tile and Floor Washing): **od 12 PLN/m²** — Doczyszczanie płytek, fug, terakoty i gresu wewnątrz oraz na zewnątrz budynków. (`https://pranie-dywanow.j.pl/realizacje#plytki`)
+
+- **Minimalna wartość zamówienia (dywany i wykładziny):** 100 PLN
+- **Transport dywanów w obie strony:** 25 PLN
+- **Próg rabatu przy praniu wykładzin:** powyżej 50 m²
+- **Akceptowane płatności:** Cash, Credit Card, BLIK, Bank Transfer
+
+## Najczęściej zadawane pytania (FAQ)
+
+### Jaki jest czas schnięcia po praniu dywanu lub tapicerki?
+Czas schnięcia zależy od wielu czynników, takich jak rodzaj materiału, grubość dywanu lub tapicerki, temperatura i wilgotność powietrza. Zazwyczaj dywan schnie od 6 do 12 godzin, a tapicerka meblowa od 2 do 6 godzin. Dzięki zastosowaniu nowoczesnych urządzeń ekstrakcyjnych, które odciągają większość wilgoci, czas schnięcia jest znacznie krótszy niż przy tradycyjnych metodach czyszczenia.
+
+### Czy usuwasz wszystkie rodzaje plam?
+Większość popularnych plam jesteśmy w stanie usunąć całkowicie lub znacznie zmniejszyć ich widoczność. Skuteczność usuwania plam zależy od wielu czynników: rodzaju plamy, czasu jaki upłynął od jej powstania, rodzaju materiału oraz wcześniejszych prób czyszczenia. Niektóre plamy (np. farby, barwniki, rdza) mogą być trudne lub niemożliwe do całkowitego usunięcia. Zawsze informujemy Klienta o możliwościach przed przystąpieniem do pracy.
+
+### Czy można przebywać w mieszkaniu podczas czyszczenia?
+Tak, można przebywać w mieszkaniu podczas wykonywania usługi. Stosujemy bezpieczne, profesjonalne środki czyszczące, które nie wydzielają szkodliwych oparów. Zalecamy jednak, aby na czas schnięcia dywanów czy tapicerki ograniczyć korzystanie z czyszczonych mebli i pomieszczeń, aby przyspieszyć proces schnięcia i uniknąć ponownego zabrudzenia.
+
+### Czy wykonujecie darmową wycenę?
+Tak, oferujemy bezpłatną wycenę usług. Możemy dokonać wyceny telefonicznie lub mailowo na podstawie przesłanych informacji i zdjęć. W przypadku bardziej skomplikowanych zleceń przyjeżdżamy na miejsce, aby dokonać dokładnej oceny i zaproponować najlepsze rozwiązanie.
+
+## Endpointy maszynowe i Open Agentic Web
+
+- Katalog JSON usług i cennik: `https://pranie-dywanow.j.pl/catalog.json`
+- AI Catalog (WebMCP): `https://pranie-dywanow.j.pl/.well-known/ai-catalog.json`
+- ARD Discovery: `https://pranie-dywanow.j.pl/.well-known/ard.json`
+- Agent Manifest: `https://pranie-dywanow.j.pl/agent-manifest.json`
+- Akcje przeglądarkowe WebMCP: `https://pranie-dywanow.j.pl/site-actions.js`
+- Mapa witryny: `https://pranie-dywanow.j.pl/sitemap.xml`

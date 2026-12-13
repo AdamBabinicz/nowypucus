@@ -23,6 +23,8 @@ const requiredFiles = [
   "robots.txt",
   "sitemap.xml",
   "llms.txt",
+  "llms-full.txt",
+  ".well-known/security.txt",
   "ard.json",
   "ai-catalog.json",
   ".well-known/ard.json",

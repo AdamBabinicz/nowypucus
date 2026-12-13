@@ -1,0 +1,5 @@
+Contact: mailto:mariuszek1989poczta@wp.pl
+Contact: tel:+48531890827
+Canonical: https://pranie-dywanow.j.pl/.well-known/security.txt
+Preferred-Languages: pl, en
+Expires: 2027-12-31T23:59:59Z
