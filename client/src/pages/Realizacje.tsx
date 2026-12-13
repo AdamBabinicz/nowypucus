@@ -139,25 +139,33 @@ const Realizacje = () => {
     const mebleImages: Image[] = [
       {
         id: "m1",
-        src: "/images/meble/43.avif",
+        src: "/images/meble/43-g500.avif",
+        srcSet: "/images/meble/43-g340.avif 340w, /images/meble/43-g500.avif 500w",
+        fullSrc: "/images/meble/43.avif",
         alt: t("realizacjePage.alt.furnitureBefore"),
         type: "before",
       },
       {
         id: "m2",
-        src: "/images/meble/44.avif",
+        src: "/images/meble/44-g500.avif",
+        srcSet: "/images/meble/44-g340.avif 340w, /images/meble/44-g500.avif 500w",
+        fullSrc: "/images/meble/44.avif",
         alt: t("realizacjePage.alt.furnitureAfter"),
         type: "after",
       },
       {
         id: "m3",
-        src: "/images/meble/65.avif",
+        src: "/images/meble/65-g500.avif",
+        srcSet: "/images/meble/65-g340.avif 340w, /images/meble/65-g500.avif 500w",
+        fullSrc: "/images/meble/65.avif",
         alt: t("realizacjePage.alt.furnitureBefore"),
         type: "before",
       },
       {
         id: "m4",
-        src: "/images/meble/66.avif",
+        src: "/images/meble/66-g500.avif",
+        srcSet: "/images/meble/66-g340.avif 340w, /images/meble/66-g500.avif 500w",
+        fullSrc: "/images/meble/66.avif",
         alt: t("realizacjePage.alt.furnitureAfter"),
         type: "after",
       },
@@ -226,142 +234,41 @@ const Realizacje = () => {
     ];
   }, [t]);
 
-  const [activeSectionId, setActiveSectionId] = useState<PageKey | null>(() => {
-    const initialLocalizedHash = typeof window !== "undefined" ? window.location.hash.substring(1) : "";
-    if (initialLocalizedHash) {
-      const canonicalKey = getCanonicalKeyFromSlug(
-        initialLocalizedHash,
-        currentLang,
-      );
-      if (canonicalKey && sectionsData.some((s) => s.id === canonicalKey)) {
-        return canonicalKey;
-      }
-    }
-    return sectionsData.length > 0 ? sectionsData[0].id : null;
-  });
-
+  const [activeSectionId, setActiveSectionId] = useState<PageKey>(() => sectionsData[0].id);
   const galleryDisplayAreaRef = useRef<HTMLDivElement>(null);
   const sectionNavRef = useRef<HTMLDivElement>(null);
-  const isInitialMountRef = useRef(true);
 
-  const scrollToSection = useCallback(
-    (targetId: PageKey | null, behavior: ScrollBehavior = "smooth") => {
-      if (targetId && galleryDisplayAreaRef.current && sectionNavRef.current) {
-        const localizedSlugForId = getLocalizedSlug(targetId, currentLang);
-        const element = document.getElementById(localizedSlugForId);
-        if (element) {
-          const navHeight = sectionNavRef.current.offsetHeight;
-          const yOffset = -(HEADER_OFFSET + navHeight + 20);
-          const elementPosition =
-            element.getBoundingClientRect().top + window.pageYOffset;
-          const offsetPosition = elementPosition + yOffset;
-          window.scrollTo({ top: Math.max(0, offsetPosition), behavior });
-        }
-      }
-    },
-    [currentLang],
-  );
-
-  const updateActiveSectionFromHashAndScroll = useCallback(() => {
-    const localizedHashSlug = window.location.hash.substring(1);
-    const canonicalKeyFromHash = getCanonicalKeyFromSlug(
-      localizedHashSlug,
-      currentLang,
-    );
-    const portfolioBasePath = getLocalizedPath(
-      PAGE_KEYS.PORTFOLIO,
-      currentLang,
-    );
-
-    let newActiveId: PageKey | null = null;
-
-    if (
-      canonicalKeyFromHash &&
-      sectionsData.some((s) => s.id === canonicalKeyFromHash)
-    ) {
-      newActiveId = canonicalKeyFromHash;
-    } else if (sectionsData.length > 0) {
-      newActiveId = sectionsData[0].id;
-      const localizedDefaultHash = getLocalizedSlug(newActiveId, currentLang);
-      if (
-        currentWouterPath.split("#")[0] === portfolioBasePath &&
-        window.location.hash !== `#${localizedDefaultHash}` &&
-        !window.location.hash &&
-        isInitialMountRef.current
-      ) {
-        navigateWouter(`${portfolioBasePath}#${localizedDefaultHash}`, {
-          replace: true,
-        });
-      }
-    }
-
-    if (newActiveId && newActiveId !== activeSectionId) {
-      setActiveSectionId(newActiveId);
-    }
-  }, [
-    activeSectionId,
-    currentWouterPath,
-    navigateWouter,
-    currentLang,
-    sectionsData,
-  ]);
+  const scrollToSection = useCallback((targetId: PageKey, behavior: ScrollBehavior = "smooth") => {
+    const el = document.getElementById(getLocalizedSlug(targetId, currentLang));
+    if (!el) return;
+    const navH = sectionNavRef.current?.offsetHeight ?? 0;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - (HEADER_OFFSET + navH + 20);
+    window.scrollTo({ top: Math.max(0, top), behavior });
+  }, [currentLang]);
 
   useEffect(() => {
-    updateActiveSectionFromHashAndScroll();
-    window.addEventListener(
-      "hashchange",
-      updateActiveSectionFromHashAndScroll,
-      false,
-    );
-    isInitialMountRef.current = false;
-    return () => {
-      window.removeEventListener(
-        "hashchange",
-        updateActiveSectionFromHashAndScroll,
-        false,
-      );
+    const syncFromHash = () => {
+      const slug = window.location.hash.substring(1);
+      if (!slug) return;
+      const key = getCanonicalKeyFromSlug(slug, currentLang);
+      if (key && sectionsData.some((s) => s.id === key)) {
+        setActiveSectionId(key);
+        requestAnimationFrame(() => scrollToSection(key, "auto"));
+      }
     };
-  }, [updateActiveSectionFromHashAndScroll]);
-
-  useEffect(() => {
-    if (activeSectionId) {
-      const behavior =
-        isInitialMountRef.current && window.location.hash ? "auto" : "smooth";
-      const timer = setTimeout(
-        () => scrollToSection(activeSectionId, behavior),
-        50,
-      );
-      return () => clearTimeout(timer);
-    }
-  }, [activeSectionId, currentLang, scrollToSection]);
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash, false);
+    return () => window.removeEventListener("hashchange", syncFromHash, false);
+  }, [currentLang, sectionsData, scrollToSection]);
 
   const handleInternalNavClick = (sectionCanonicalId: PageKey) => {
-    const localizedHash = getLocalizedSlug(sectionCanonicalId, currentLang);
-    const portfolioBasePath = getLocalizedPath(
-      PAGE_KEYS.PORTFOLIO,
-      currentLang,
-    );
-    const targetPath = `${portfolioBasePath}#${localizedHash}`;
-
-    if (
-      activeSectionId === sectionCanonicalId &&
-      window.location.hash === `#${localizedHash}`
-    ) {
-      scrollToSection(sectionCanonicalId, "smooth");
-    } else {
-      setActiveSectionId(sectionCanonicalId);
-      if (
-        currentWouterPath !== targetPath ||
-        window.location.hash !== `#${localizedHash}`
-      ) {
-        navigateWouter(targetPath);
-      }
+    const targetPath = `${getLocalizedPath(PAGE_KEYS.PORTFOLIO, currentLang)}#${getLocalizedSlug(sectionCanonicalId, currentLang)}`;
+    setActiveSectionId(sectionCanonicalId);
+    if (currentWouterPath !== targetPath || window.location.hash !== `#${getLocalizedSlug(sectionCanonicalId, currentLang)}`) {
+      navigateWouter(targetPath);
     }
+    scrollToSection(sectionCanonicalId, "smooth");
   };
-
-  const activeSectionData = sectionsData.find(
-    (sec) => sec.id === activeSectionId,
-  );
 
   return (
     <>
@@ -416,51 +323,25 @@ const Realizacje = () => {
         </ContentContainer>
       </section>
       <div id="gallery-display-area-wrapper" ref={galleryDisplayAreaRef}>
-        {activeSectionData ? (
-            <section key={activeSectionData.id} id={getLocalizedSlug(activeSectionData.id, currentLang)}
-              className={`py-12 md:py-16 ${
-                sectionsData.findIndex((s) => s.id === activeSectionData.id) %
-                  2 ===
-                0
-                  ? "bg-muted/50 dark:bg-slate-800/50"
-                  : "bg-background dark:bg-slate-800"
-              }`}
-            >
-              <ContentContainer>
-                <div className="max-w-4xl mx-auto">
-                  <h2 className="font-limelight text-2xl md:text-3xl font-bold text-center mb-4 text-foreground dark:text-white">
-                    {t(activeSectionData.titleKey)}
-                  </h2>
-                  <p className="text-muted-foreground dark:text-gray-300 text-center max-w-2xl mx-auto mb-10">
-                    {t(activeSectionData.descriptionKey)}
-                  </p>
-                  {activeSectionData.images &&
-                  activeSectionData.images.length > 0 ? (
-                    <GallerySlider
-                      images={activeSectionData.images}
-                      title={t(activeSectionData.titleKey)}
-                    />
-                  ) : (
-                    <div className="text-center py-8 px-4 bg-card dark:bg-slate-700 rounded-lg">
-                      <p className="text-muted-foreground dark:text-gray-300">
-                        {t(
-                          "realizacjePage.noImages",
-                          "Wybierz kategorię, aby zobaczyć realizacje.",
-                        )}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </ContentContainer>
-            </section>
-          ) : (
-            <div className="py-12 text-center text-muted-foreground">
-              {t(
-                "realizacjePage.selectCategory",
-                "Wybierz kategorię, aby zobaczyć realizacje.",
-              )}
-            </div>
-          )}
+        {sectionsData.map((section, idx) => (
+          <section
+            key={section.id}
+            id={getLocalizedSlug(section.id, currentLang)}
+            className={`py-12 md:py-16 scroll-mt-[150px] md:scroll-mt-[135px] ${idx % 2 === 0 ? "bg-muted/50 dark:bg-slate-800/50" : "bg-background dark:bg-slate-800"}`}
+          >
+            <ContentContainer>
+              <div className="max-w-4xl mx-auto">
+                <h2 className="font-limelight text-2xl md:text-3xl font-bold text-center mb-4 text-foreground dark:text-white min-h-[36px] md:min-h-[40px] flex items-center justify-center">
+                  {t(section.titleKey)}
+                </h2>
+                <p className="text-muted-foreground dark:text-gray-300 text-center max-w-2xl mx-auto mb-10">
+                  {t(section.descriptionKey)}
+                </p>
+                <GallerySlider images={section.images} title={t(section.titleKey)} />
+              </div>
+            </ContentContainer>
+          </section>
+        ))}
       </div>
     </>
   );
