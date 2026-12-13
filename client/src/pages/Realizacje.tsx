@@ -8,7 +8,6 @@ import React, {
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useLocation as useWouterLocation } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
 import { HEADER_OFFSET } from "@/App";
 import ContentContainer from "@/components/ContentContainer";
 import GallerySlider from "@/components/GallerySlider";
@@ -23,6 +22,8 @@ import {
 interface Image {
   id: string;
   src: string;
+  srcSet?: string;
+  fullSrc?: string;
   alt: string;
   type: "before" | "after";
 }
@@ -48,13 +49,17 @@ const Realizacje = () => {
     const dywanyImages: Image[] = [
       {
         id: "d1",
-        src: "/images/dywany/48.avif",
+        src: "/images/dywany/48-g500.avif",
+        srcSet: "/images/dywany/48-g340.avif 340w, /images/dywany/48-g500.avif 500w",
+        fullSrc: "/images/dywany/48.avif",
         alt: t("realizacjePage.alt.carpetBefore"),
         type: "before",
       },
       {
         id: "d2",
-        src: "/images/dywany/102.avif",
+        src: "/images/dywany/102-g480.avif",
+        srcSet: "/images/dywany/102-g340.avif 340w, /images/dywany/102-g480.avif 480w",
+        fullSrc: "/images/dywany/102.avif",
         alt: t("realizacjePage.alt.carpetAfter"),
         type: "after",
       },
@@ -99,25 +104,33 @@ const Realizacje = () => {
     const wykladzinyImages: Image[] = [
       {
         id: "w1",
-        src: "/images/wykladzina/1.avif",
+        src: "/images/wykladzina/1-g500.avif",
+        srcSet: "/images/wykladzina/1-g340.avif 340w, /images/wykladzina/1-g500.avif 500w",
+        fullSrc: "/images/wykladzina/1.avif",
         alt: t("realizacjePage.alt.floorBefore"),
         type: "before",
       },
       {
         id: "w2",
-        src: "/images/wykladzina/2.avif",
+        src: "/images/wykladzina/2-g500.avif",
+        srcSet: "/images/wykladzina/2-g340.avif 340w, /images/wykladzina/2-g500.avif 500w",
+        fullSrc: "/images/wykladzina/2.avif",
         alt: t("realizacjePage.alt.floorAfter"),
         type: "after",
       },
       {
         id: "w3",
-        src: "/images/wykladzina/3.avif",
+        src: "/images/wykladzina/3-g500.avif",
+        srcSet: "/images/wykladzina/3-g340.avif 340w, /images/wykladzina/3-g500.avif 500w",
+        fullSrc: "/images/wykladzina/3.avif",
         alt: t("realizacjePage.alt.floorBefore"),
         type: "before",
       },
       {
         id: "w4",
-        src: "/images/wykladzina/4.avif",
+        src: "/images/wykladzina/4-g500.avif",
+        srcSet: "/images/wykladzina/4-g340.avif 340w, /images/wykladzina/4-g500.avif 500w",
+        fullSrc: "/images/wykladzina/4.avif",
         alt: t("realizacjePage.alt.floorAfter"),
         type: "after",
       },
@@ -153,25 +166,33 @@ const Realizacje = () => {
     const kostkaPlytkiImages: Image[] = [
       {
         id: "kp1",
-        src: "/images/kostka/9.avif",
+        src: "/images/kostka/9-g500.avif",
+        srcSet: "/images/kostka/9-g340.avif 340w, /images/kostka/9-g500.avif 500w",
+        fullSrc: "/images/kostka/9.avif",
         alt: t("realizacjePage.alt.paverBefore"),
         type: "before",
       },
       {
         id: "kp2",
-        src: "/images/kostka/8.avif",
+        src: "/images/kostka/8-g500.avif",
+        srcSet: "/images/kostka/8-g340.avif 340w, /images/kostka/8-g500.avif 500w",
+        fullSrc: "/images/kostka/8.avif",
         alt: t("realizacjePage.alt.paverAfter"),
         type: "after",
       },
       {
         id: "kp3",
-        src: "/images/kostka/20.avif",
+        src: "/images/kostka/20-g500.avif",
+        srcSet: "/images/kostka/20-g340.avif 340w, /images/kostka/20-g500.avif 500w",
+        fullSrc: "/images/kostka/20.avif",
         alt: t("realizacjePage.alt.paverBefore"),
         type: "before",
       },
       {
         id: "kp4",
-        src: "/images/kostka/21.avif",
+        src: "/images/kostka/21-g500.avif",
+        srcSet: "/images/kostka/21-g340.avif 340w, /images/kostka/21-g500.avif 500w",
+        fullSrc: "/images/kostka/21.avif",
         alt: t("realizacjePage.alt.paverAfter"),
         type: "after",
       },
@@ -363,7 +384,7 @@ const Realizacje = () => {
       </Helmet>
       <section className="bg-gradient-to-r from-primary-700 to-primary-800 pt-32 pb-12 md:pt-40 md:pb-20 text-primary-foreground">
         <ContentContainer className="text-center">
-          <h1 className="font-limelight text-3xl md:text-4xl font-bold mb-4 text-foreground">
+          <h1 className="font-limelight text-3xl md:text-4xl font-bold mb-4 text-foreground min-h-[72px] md:min-h-0 flex items-center justify-center">
             {t("realizacjePage.title")}
           </h1>
           <div className="w-20 h-1 bg-primary mx-auto mb-6" />
@@ -395,15 +416,8 @@ const Realizacje = () => {
         </ContentContainer>
       </section>
       <div id="gallery-display-area-wrapper" ref={galleryDisplayAreaRef}>
-        <AnimatePresence mode="wait">
-          {activeSectionData ? (
-            <motion.section
-              key={activeSectionData.id}
-              id={getLocalizedSlug(activeSectionData.id, currentLang)}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+        {activeSectionData ? (
+            <section key={activeSectionData.id} id={getLocalizedSlug(activeSectionData.id, currentLang)}
               className={`py-12 md:py-16 ${
                 sectionsData.findIndex((s) => s.id === activeSectionData.id) %
                   2 ===
@@ -438,7 +452,7 @@ const Realizacje = () => {
                   )}
                 </div>
               </ContentContainer>
-            </motion.section>
+            </section>
           ) : (
             <div className="py-12 text-center text-muted-foreground">
               {t(
@@ -447,7 +461,6 @@ const Realizacje = () => {
               )}
             </div>
           )}
-        </AnimatePresence>
       </div>
     </>
   );

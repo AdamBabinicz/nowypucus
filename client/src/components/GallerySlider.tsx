@@ -1,5 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import { useState, useRef, useEffect, useCallback, type PointerEvent } from "react";
 import { FiChevronLeft, FiChevronRight, FiMaximize } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import Modal from "@/components/Modal";
@@ -40,35 +39,10 @@ interface GallerySliderProps {
  * 5. Autoplay wstrzymany, gdy karta jest w tle albo slider jest poza
  *    widokiem (IntersectionObserver) – koniec z odliczaniem w tle.
  */
-const variants = {
-  enter: (direction: number) => {
-    return {
-      x: direction > 0 ? 300 : -300,
-      opacity: 0,
-    };
-  },
-  center: {
-    zIndex: 1,
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => {
-    return {
-      zIndex: 0,
-      x: direction < 0 ? 300 : -300,
-      opacity: 0,
-    };
-  },
-};
-
-const swipeConfidenceThreshold = 10000;
-const swipePower = (offset: number, velocity: number) => {
-  return Math.abs(offset) * velocity;
-};
-
 const GallerySlider = ({ images, title }: GallerySliderProps) => {
   const { t } = useTranslation();
-  const [[page, direction], setPage] = useState([0, 0]);
+  const [page, setPage] = useState(0);
+  const dragStartXRef = useRef<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImage, setModalImage] = useState<Image | null>(null);
   const autoplayIntervalRef = useRef<number | null>(null);
@@ -100,7 +74,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
     if (totalPairs <= 1) return;
 
     autoplayIntervalRef.current = window.setInterval(() => {
-      setPage(([currentPage]) => [currentPage + 1, 1]);
+      setPage((currentPage) => currentPage + 1);
     }, 5000);
   }, [totalPairs]);
 
@@ -110,7 +84,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
   }, [startAutoplay, stopAutoplay]);
 
   const paginate = (newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
+    setPage((currentPage) => currentPage + newDirection);
     resetAutoplay();
   };
 
@@ -165,17 +139,13 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
     return () => observer.disconnect();
   }, [startAutoplay, stopAutoplay]);
 
-  const handleDragEnd = (
-    _e: MouseEvent | TouchEvent | PointerEvent,
-    { offset, velocity }: PanInfo,
-  ) => {
-    const swipe = swipePower(offset.x, velocity.x);
-
-    if (swipe < -swipeConfidenceThreshold) {
-      paginate(1);
-    } else if (swipe > swipeConfidenceThreshold) {
-      paginate(-1);
-    }
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => { dragStartXRef.current = e.clientX; };
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (dx < -50) paginate(1);
+    else if (dx > 50) paginate(-1);
   };
 
   if (totalPairs === 0) {
@@ -198,24 +168,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
       </h3>
 
       <div ref={containerRef} className="relative w-full overflow-hidden">
-        <AnimatePresence initial={false} custom={direction} mode="wait">
-          <motion.div
-            key={page}
-            custom={direction}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
-            }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={1}
-            onDragEnd={handleDragEnd}
-            className="relative w-full space-y-2 cursor-grab active:cursor-grabbing"
-          >
+        <div key={page} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} className="relative w-full space-y-2 cursor-grab active:cursor-grabbing touch-pan-y select-none">
             {groupedImages[imageIndex] &&
               groupedImages[imageIndex].map((image) => (
                 <div key={image.id} className="relative">
@@ -255,8 +208,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
                   </div>
                 </div>
               ))}
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {totalPairs > 1 && (
           <>
@@ -280,8 +232,7 @@ const GallerySlider = ({ images, title }: GallerySliderProps) => {
                 <button
                   key={idx}
                   onClick={() => {
-                    const newDirection = idx > imageIndex ? 1 : -1;
-                    setPage([idx, newDirection]);
+                    setPage(idx);
                     resetAutoplay();
                   }}
                   className={`
