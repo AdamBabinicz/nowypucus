@@ -9,6 +9,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import Layout from "@/components/Layout";
 import { Toaster } from "@/components/ui/toaster";
 import i18n from "@/i18n";
+import enTranslation from "@/translations/en.json";
+
+if (!i18n.hasResourceBundle("en", "translation")) {
+  i18n.addResourceBundle("en", "translation", enTranslation, true, true);
+}
 import Home from "@/pages/Home";
 import Oferta from "@/pages/Oferta";
 import OFirmie from "@/pages/OFirmie";

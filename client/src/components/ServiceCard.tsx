@@ -107,8 +107,8 @@ const ServiceCard = ({
 
         {priceTag && (
           <div className="px-6 pb-2">
-            <div className="p-3 bg-primary/10 dark:bg-primary/90 rounded-lg text-center border border-primary/20 dark:border-white/20">
-              <span className="text-sm uppercase tracking-widest text-muted-foreground dark:text-white/80 mr-2 font-semibold leading-none">
+            <div className="p-3 bg-primary/10 dark:bg-[#075985] rounded-lg text-center border border-primary/20 dark:border-white/20">
+              <span className="text-sm uppercase tracking-widest text-slate-700 dark:text-white mr-2 font-semibold leading-none">
                 {t("modalContent.price")}:
               </span>
               <span className="text-xl font-bold text-primary dark:text-white leading-none">

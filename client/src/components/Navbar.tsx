@@ -146,8 +146,8 @@ const Navbar = () => {
     const isActive = currentPath.split("#")[0] === localizedTarget;
     return `font-medium ${
       isActive
-        ? "text-primary dark:text-primary-400"
-        : "text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-primary-400"
+        ? "text-primary dark:text-sky-400"
+        : "text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-sky-400"
     } transition-colors`;
   };
 
@@ -156,7 +156,7 @@ const Navbar = () => {
     const isActive = currentPath.split("#")[0] === localizedTarget;
     return `block py-2.5 font-medium ${
       isActive
-        ? "text-primary dark:text-primary-400"
+        ? "text-primary dark:text-sky-400"
         : "text-gray-800 dark:text-gray-100"
     }`;
   };
@@ -309,7 +309,7 @@ const Navbar = () => {
                 href="https://dywany-pranie.blogspot.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-primary-400 transition-colors"
+                className="font-medium text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-sky-400 transition-colors"
               >
                 {t("nav.blog")}
               </a>
@@ -454,7 +454,7 @@ const Navbar = () => {
                     e.preventDefault();
                     handleLocalizedLinkClick(PAGE_KEYS.PORTFOLIO, link.hashKey);
                   }}
-                  className="block py-1.5 text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-primary-400"
+                  className="block py-1.5 text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-sky-400"
                 >
                   {t(link.labelKey)}
                 </a>

@@ -2,7 +2,7 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "@/App";
 import "@/index.css";
-import "@/i18n";
+import i18n, { ensureLanguageLoaded } from "@/i18n";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { HelmetProvider } from "react-helmet-async";
@@ -22,8 +22,22 @@ const appElement = (
   </React.StrictMode>
 );
 
-if (container.hasChildNodes()) {
-  hydrateRoot(container, appElement);
+const renderApp = () => {
+  if (container.hasChildNodes()) {
+    hydrateRoot(container, appElement);
+  } else {
+    createRoot(container).render(appElement);
+  }
+};
+
+const isEnRoute =
+  window.location.pathname === "/en" ||
+  window.location.pathname.startsWith("/en/");
+
+if (isEnRoute) {
+  ensureLanguageLoaded("en")
+    .then(() => i18n.changeLanguage("en"))
+    .then(renderApp);
 } else {
-  createRoot(container).render(appElement);
+  renderApp();
 }
