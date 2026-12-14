@@ -773,9 +773,3 @@ body > dialog.assistant-review .assistant-decline {
 #cookiescript_badge {
   z-index: 40 !important;
 }
-
-/* Odroczenie layoutu/stylu dla sekcji ponizej Hero i stopki (nizszy TBT mobile) */
-main > section:not(:first-of-type) {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
-}

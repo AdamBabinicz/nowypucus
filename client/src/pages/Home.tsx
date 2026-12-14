@@ -783,7 +783,7 @@ const Home = () => {
           <div className="text-center">
             <WouterLink
               href={getLocalizedPath(PAGE_KEYS.PORTFOLIO, currentLang)}
-              className="inline-block font-semibold py-3 px-8 rounded-lg shadow-lg transition-colors duration-300 border-2 border-marine bg-transparent text-marine hover:bg-marine hover:text-marine-foreground hover:border-marine"
+              className="inline-block font-semibold py-3 px-8 rounded-lg shadow-lg transition-colors duration-300 border-2 border-[#155e57] bg-white text-[#155e57] hover:bg-[#155e57] hover:text-white dark:border-marine dark:bg-card dark:text-marine dark:hover:bg-marine dark:hover:text-marine-foreground dark:hover:border-marine"
             >
               {t("gallery.viewMore")}
             </WouterLink>
