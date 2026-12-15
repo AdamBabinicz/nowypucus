@@ -77,6 +77,7 @@ RewriteRule ^czyszczenie-tapicerki-meblowej-dywanow-wykladzin-oraz-kostki-brukow
 # 5b. Prerenderowane podstrony SEO (HTTP 200 bez fizycznych katalogów i bez DirectorySlash 301)
 RewriteCond %{THE_REQUEST} \s/_prerender/ [NC]
 RewriteRule ^ - [R=404,L]
+ErrorDocument 404 /404.html
 
 RewriteRule ^(oferta|o-firmie|realizacje|sprzet|kontakt|regulamin|polityka-prywatnosci)/?$ /_prerender/$1.html [L]
 RewriteRule ^en/?$ /_prerender/en.html [L]
