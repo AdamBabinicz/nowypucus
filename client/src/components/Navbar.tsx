@@ -204,6 +204,7 @@ const Navbar = () => {
                 className={navLinkClasses(PAGE_KEYS.HOME)}
               >
                 {t("nav.home")}
+                <span className="sr-only">{t("nav.homeSrSuffix")}</span>
               </WouterLink>
             </li>
             <li>
@@ -384,6 +385,7 @@ const Navbar = () => {
               className={mobileNavLinkClasses(PAGE_KEYS.HOME)}
             >
               {t("nav.home")}
+              <span className="sr-only">{t("nav.homeSrSuffix")}</span>
             </WouterLink>
           </li>
           <li>

@@ -235,6 +235,7 @@ const Footer = () => {
                   className={footerLinkClasses}
                 >
                   {t("nav.home")}
+                  <span className="sr-only">{t("nav.homeSrSuffix")}</span>
                 </WouterLink>
               </li>
               <li>
