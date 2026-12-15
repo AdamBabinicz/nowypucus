@@ -7,6 +7,13 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { HelmetProvider } from "react-helmet-async";
 
+import { triggerChunkReload } from "@/lib/safeLazy";
+
+window.addEventListener("vite:preloadError", (event) => {
+  event.preventDefault();
+  triggerChunkReload();
+});
+
 const container = document.getElementById("root");
 if (!container) throw new Error("Failed to find the root element");
 

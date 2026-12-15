@@ -82,13 +82,11 @@ RewriteRule ^(oferta|o-firmie|realizacje|sprzet|kontakt|regulamin|polityka-prywa
 RewriteRule ^en/?$ /_prerender/en.html [L]
 RewriteRule ^en/(services|about-us|portfolio|equipment|contact|terms-of-service|privacy-policy)/?$ /_prerender/en/$1.html [L]
 
-# 6. Obsługa React Router (fallback na index.html z wyłączeniem plików agentowych i JSON)
-RewriteCond %{REQUEST_URI} !^/(agent-manifest\.json|agent-mcp\.json|links\.json|ard\.json|ai-catalog\.json|robots\.txt|sitemap\.xml|llms\.txt|llms-full\.txt|catalog\.json|site-actions\.js)$ [NC]
-RewriteCond %{REQUEST_URI} !^/.*\.(network\.json|hocon)$ [NC]
-RewriteCond %{REQUEST_URI} !^/(\.well-known|bridge|runtime)/ [NC]
+# 6. Nieistniejące ścieżki i brakujące pliki -> prawdziwy HTTP 404 (bez Soft-404 i błędów MIME)
+RewriteCond %{REQUEST_URI} !^/$
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteRule ^ - [R=404,L]
 
 # 7. Kompresja GZIP
 <IfModule mod_deflate.c>

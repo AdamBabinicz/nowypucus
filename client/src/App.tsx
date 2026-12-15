@@ -11,18 +11,7 @@ import Layout from "@/components/Layout";
 // Stronę główną ładujemy bezpośrednio (żeby FCP/LCP było jak najszybsze na start)
 import Home from "@/pages/Home";
 
-// --- OPTYMALIZACJA: Bezpieczny Code Splitting z obsługą błędu brakującego chunka ---
-const safeLazy = (importFunction: () => Promise<any>) =>
-  React.lazy(async () => {
-    try {
-      return await importFunction();
-    } catch (error) {
-      window.location.reload();
-      return {
-        default: () => <div className="min-h-screen bg-[#0f172a]"></div>,
-      };
-    }
-  });
+import { safeLazy } from "@/lib/safeLazy";
 
 const Oferta = safeLazy(() => import("@/pages/Oferta"));
 const OFirmie = safeLazy(() => import("@/pages/OFirmie"));

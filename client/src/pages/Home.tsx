@@ -25,10 +25,12 @@ import {
   PageKey,
 } from "@/config/slugs";
 
+import { safeLazy } from "@/lib/safeLazy";
+
 // --- OPTYMALIZACJA BUNDLE: Leniwe ładowanie komponentów poniżej zgięcia ekranu ---
-const GallerySlider = React.lazy(() => import("@/components/GallerySlider"));
-const ContactForm = React.lazy(() => import("@/components/ContactForm"));
-const PriceCalculator = React.lazy(
+const GallerySlider = safeLazy(() => import("@/components/GallerySlider"));
+const ContactForm = safeLazy(() => import("@/components/ContactForm"));
+const PriceCalculator = safeLazy(
   () => import("@/components/PriceCalculator"),
 );
 
