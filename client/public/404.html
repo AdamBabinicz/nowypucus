@@ -7,7 +7,42 @@
   <title>404 — Nie znaleziono strony | SUPER PUCUŚ</title>
   <meta name="description" content="Szukana strona nie istnieje lub została przeniesiona. Wróć na stronę główną SUPER PUCUŚ." />
   <link rel="icon" type="image/webp" href="/images/sp-32.webp" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (theme === "dark" || (!theme && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --code: #0284c7;
+      --heading: #0f172a;
+      --text: #475569;
+      --sec-bg: #e2e8f0;
+      --sec-hover: #cbd5e1;
+      --sec-text: #0f172a;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --code: #38bdf8;
+      --heading: #ffffff;
+      --text: #cbd5e1;
+      --sec-bg: #334155;
+      --sec-hover: #475569;
+      --sec-text: #f8fafc;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
@@ -16,28 +51,28 @@
       justify-content: center;
       padding: 24px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background: var(--bg);
+      color: var(--text);
     }
     .card {
       max-width: 520px;
       width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 36px 28px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow);
     }
     .code {
       font-size: 64px;
       font-weight: 800;
       line-height: 1;
-      color: #38bdf8;
+      color: var(--code);
       margin-bottom: 12px;
     }
-    h1 { font-size: 24px; margin-bottom: 12px; color: #ffffff; }
-    p { font-size: 16px; line-height: 1.6; color: #cbd5e1; margin-bottom: 24px; }
+    h1 { font-size: 24px; margin-bottom: 12px; color: var(--heading); }
+    p { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 24px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     a.btn {
       display: inline-block;
@@ -49,20 +84,40 @@
     }
     a.primary { background: #0284c7; color: #ffffff; }
     a.primary:hover { background: #0369a1; }
-    a.secondary { background: #334155; color: #f8fafc; }
-    a.secondary:hover { background: #475569; }
+    a.secondary { background: var(--sec-bg); color: var(--sec-text); }
+    a.secondary:hover { background: var(--sec-hover); }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="code">404</div>
-    <h1>Nie znaleziono strony</h1>
-    <p>Adres, który wpisałeś, nie istnieje lub został przeniesiony. Przejdź na stronę główną lub sprawdź naszą ofertę prania dywanów i tapicerki.</p>
+    <h1 id="err-title">Nie znaleziono strony</h1>
+    <p id="err-desc">Adres, który wpisałeś, nie istnieje lub został przeniesiony. Przejdź na stronę główną lub sprawdź naszą ofertę prania dywanów i tapicerki.</p>
     <div class="actions">
-      <a class="btn primary" href="/">Strona główna</a>
-      <a class="btn secondary" href="/oferta">Oferta</a>
-      <a class="btn secondary" href="/kontakt">Kontakt</a>
+      <a id="link-home" class="btn primary" href="/">Strona główna</a>
+      <a id="link-offer" class="btn secondary" href="/oferta">Oferta</a>
+      <a id="link-contact" class="btn secondary" href="/kontakt">Kontakt</a>
     </div>
   </main>
+  <script>
+    (function () {
+      var p = window.location.pathname || "/";
+      if (p === "/en" || p.indexOf("/en/") === 0) {
+        document.documentElement.lang = "en";
+        document.title = "404 — Page Not Found | SUPER PUCUŚ";
+        document.getElementById("err-title").textContent = "Page not found";
+        document.getElementById("err-desc").textContent = "The page you are looking for does not exist or has been moved. Return to the homepage or view our carpet and upholstery cleaning services.";
+        var home = document.getElementById("link-home");
+        home.href = "/en";
+        home.textContent = "Home";
+        var offer = document.getElementById("link-offer");
+        offer.href = "/en/services";
+        offer.textContent = "Services";
+        var contact = document.getElementById("link-contact");
+        contact.href = "/en/contact";
+        contact.textContent = "Contact";
+      }
+    })();
+  </script>
 </body>
 </html>
