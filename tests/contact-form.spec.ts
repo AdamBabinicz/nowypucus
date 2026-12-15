@@ -28,6 +28,12 @@ test.describe("Formularz kontaktowy (walidacja + mock Formspree)", () => {
     );
 
     await page.goto("/kontakt", { waitUntil: "load" });
+    await page.waitForFunction(() => {
+      const form = document.querySelector("form");
+      return Boolean(
+        form && Object.keys(form).some((k) => k.startsWith("__reactProps$")),
+      );
+    });
 
     const submitBtn = page.locator('form button[type="submit"]').first();
     await expect(submitBtn).toBeVisible();
