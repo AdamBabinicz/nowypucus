@@ -3,6 +3,8 @@ name: Auto Publish Realizacje
 on:
   push:
     branches: ["incoming"]
+    paths:
+      - "incoming/meta.json"
 
 permissions:
   contents: write
