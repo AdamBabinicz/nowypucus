@@ -1,0 +1,43 @@
+{
+  "repository": "AdamBabinicz/nowypucus",
+  "targetBranch": "main",
+  "incomingBranch": "incoming",
+  "incomingDir": "incoming",
+  "maxPairsPerCategory": 4,
+  "uploadMaxDimensionPx": 1600,
+  "uploadJpegQuality": 0.88,
+  "aiConfidenceThreshold": 0.65,
+  "minSharpnessVariance": 10.0,
+  "outputWidths": { "full": 1200, "card": 500, "thumb": 340 },
+  "avifQuality": 65,
+  "categories": [
+    {
+      "key": "dywany", "pageKey": "hash_carpets",
+      "titleKey": "realizacjePage.carpetTitle", "descriptionKey": "realizacjePage.carpetDesc",
+      "labelKey": "uploadPage.categories.dywany",
+      "beforeAltKey": "realizacjePage.alt.otherCarpetBefore", "afterAltKey": "realizacjePage.alt.otherCarpetAfter",
+      "aiSupported": true
+    },
+    {
+      "key": "wykladzina", "pageKey": "hash_flooring",
+      "titleKey": "realizacjePage.floorTitle", "descriptionKey": "realizacjePage.floorDesc",
+      "labelKey": "uploadPage.categories.wykladzina",
+      "beforeAltKey": "realizacjePage.alt.floorBefore", "afterAltKey": "realizacjePage.alt.floorAfter",
+      "aiSupported": false
+    },
+    {
+      "key": "meble", "pageKey": "hash_upholstery",
+      "titleKey": "realizacjePage.furnitureTitle", "descriptionKey": "realizacjePage.furnitureDesc",
+      "labelKey": "uploadPage.categories.meble",
+      "beforeAltKey": "realizacjePage.alt.furnitureBefore", "afterAltKey": "realizacjePage.alt.furnitureAfter",
+      "aiSupported": true
+    },
+    {
+      "key": "kostka", "pageKey": "hash_pavers_tiles",
+      "titleKey": "realizacjePage.paverTitle", "descriptionKey": "realizacjePage.paverDesc",
+      "labelKey": "uploadPage.categories.kostka",
+      "beforeAltKey": "realizacjePage.alt.paverBefore", "afterAltKey": "realizacjePage.alt.paverAfter",
+      "aiSupported": true
+    }
+  ]
+}

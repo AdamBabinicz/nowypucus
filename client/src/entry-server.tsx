@@ -22,6 +22,7 @@ import Sprzet from "@/pages/Sprzet";
 import Contact from "@/pages/Contact";
 import Regulamin from "@/pages/Regulamin";
 import PolitykaPrywatnosci from "@/pages/PolitykaPrywatnosci";
+import Wrzutka from "@/pages/Wrzutka";
 
 const PAGES: Record<string, React.ComponentType> = {
   home: Home,
@@ -32,6 +33,7 @@ const PAGES: Record<string, React.ComponentType> = {
   contact: Contact,
   terms: Regulamin,
   privacy: PolitykaPrywatnosci,
+  upload: Wrzutka,
 };
 
 export function renderRoute(

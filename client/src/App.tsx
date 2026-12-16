@@ -22,6 +22,7 @@ const Regulamin = safeLazy(() => import("@/pages/Regulamin"));
 const PolitykaPrywatnosci = safeLazy(
   () => import("@/pages/PolitykaPrywatnosci"),
 );
+const Wrzutka = safeLazy(() => import("@/pages/Wrzutka"));
 
 import {
   PAGE_KEYS,
@@ -275,6 +276,7 @@ function AppRouter() {
               path={getLocalizedPath(PAGE_KEYS.PRIVACY, lang)}
               component={PolitykaPrywatnosci}
             />
+            <Route path={getLocalizedPath(PAGE_KEYS.UPLOAD, lang)} component={Wrzutka} />
             {lang !== defaultLang && (
               <Route path={`/${lang}/:rest*`} component={NotFound} />
             )}

@@ -15,7 +15,9 @@
     "termsTitle": "Regulamin Świadczenia Usług - SUPER PUCUŚ",
     "termsDescription": "Zapoznaj się z regulaminem świadczenia usług firmy SUPER PUCUŚ - pranie dywanów, tapicerki meblowej i mycie kostki brukowej.",
     "privacyTitle": "Polityka Prywatności - SUPER PUCUŚ",
-    "privacyDescription": "Zapoznaj się z polityką prywatności firmy SUPER PUCUŚ dotyczącą ochrony danych osobowych i plików cookies na naszej stronie."
+    "privacyDescription": "Zapoznaj się z polityką prywatności firmy SUPER PUCUŚ dotyczącą ochrony danych osobowych i plików cookies na naszej stronie.",
+    "uploadTitle": "Dodaj realizację | SUPER PUCUŚ",
+    "uploadDescription": "Panel dodawania zdjęć realizacji przed i po dla serwisu SUPER PUCUŚ."
   },
   "nav": {
     "home": "Start",
@@ -1053,11 +1055,51 @@
     "polityka-prywatnosci": "Polityka Prywatności",
     "privacy-policy": "Privacy Policy",
     "home": "Strona Główna",
-    "start": "Początek"
+    "start": "Początek",
+    "wrzutka": "Dodaj realizację"
   },
   "not_found": {
     "meta_title": "Strona nie znaleziona | SUPER PUCUŚ",
     "title": "404 Strona nie znaleziona",
     "description": "Przepraszamy, ale strona o podanym adresie nie istnieje lub została przeniesiona."
+  },
+  "uploadPage": {
+    "title": "Dodaj realizację Przed / Po",
+    "subtitle": "Prześlij parę zdjęć z komputera lub telefonu — automat przytnie je do 4:3, zakryje dane RODO i opublikuje w galerii.",
+    "tokenLabel": "Token GitHub (zapisywany lokalnie tylko w tej przeglądarce)",
+    "tokenPlaceholder": "github_pat_...",
+    "clearToken": "Wyczyść token",
+    "beforeLabel": "1. Zdjęcie PRZED",
+    "afterLabel": "2. Zdjęcie PO",
+    "beforeAlt": "Podgląd zdjęcia przed czyszczeniem",
+    "afterAlt": "Podgląd zdjęcia po czyszczeniu",
+    "dropHint": "Kliknij lub upuść zdjęcie tutaj",
+    "previewHint": "Podgląd pokazuje finalny kadr 4:3, jaki zobaczą klienci na desktopie i telefonie.",
+    "categoryLabel": "Kategoria usługi",
+    "categories": {
+      "auto": "Auto (AI: dywany / meble / kostka)",
+      "dywany": "Pranie dywanów",
+      "wykladzina": "Pranie wykładzin",
+      "meble": "Pranie mebli i tapicerki",
+      "kostka": "Mycie kostki brukowej i płytek"
+    },
+    "altPlLabel": "Opcjonalny opis PL (alt)",
+    "altPlPlaceholder": "np. Narożnik welurowy Radom",
+    "altEnLabel": "Opcjonalny opis EN (alt)",
+    "altEnPlaceholder": "np. Velvet corner sofa Radom",
+    "submit": "Wyślij na stronę",
+    "submitting": "Wysyłanie...",
+    "status": {
+      "ready": "Gotowy do wysyłki.",
+      "missingFields": "Podaj token GitHub oraz wybierz oba zdjęcia (Przed i Po).",
+      "invalidFile": "Wybrany plik nie jest obsługiwanym obrazem.",
+      "tokenCleared": "Token usunięty z pamięci przeglądarki.",
+      "creatingBranch": "Tworzę gałąź roboczą...",
+      "uploadingBefore": "Kompresuję i wysyłam zdjęcie PRZED...",
+      "uploadingAfter": "Kompresuję i wysyłam zdjęcie PO...",
+      "triggering": "Uruchamiam automat AI i publikację...",
+      "done": "Wysłano! Za ~90 s realizacja pojawi się na stronie.",
+      "errorPrefix": "Błąd: "
+    }
   }
 }

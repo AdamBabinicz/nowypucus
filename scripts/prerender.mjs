@@ -83,6 +83,7 @@ const ROUTES = [
     getTitle: (tr) => `${tr.privacy.pageTitle} | SUPER PUCUŚ`,
     getDescription: (tr) => tr.privacy.metaDescription,
   },
+  { key: "upload", pl: "/wrzutka", en: "/en/upload", noindex: true, getTitle: (tr) => tr.meta.uploadTitle, getDescription: (tr) => tr.meta.uploadDescription },
 ];
 
 const SOCIAL_LINKS = [
@@ -343,6 +344,7 @@ function renderRouteHtml(baseHtml, routeEntry, lang, renderRoute) {
 
   const schemas = buildSchemas(routeEntry, lang);
   const headInjections = [
+  ...(routeEntry.noindex ? ['<meta name="robots" content="noindex, nofollow" data-rh="true" />'] : []),
     `<link rel="alternate" hreflang="pl" href="${escapeHtml(plUrl)}" data-rh="true" />`,
     `<link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" data-rh="true" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(plUrl)}" data-rh="true" />`,

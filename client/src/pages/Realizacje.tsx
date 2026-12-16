@@ -12,6 +12,7 @@ import { HEADER_OFFSET } from "@/App";
 import ContentContainer from "@/components/ContentContainer";
 import GallerySlider from "@/components/GallerySlider";
 import rawRealizacje from "@/data/realizacje.json";
+import pipeline from "@shared/portfolio-pipeline.json";
 import {
   getLocalizedSlug,
   getLocalizedPath,
@@ -54,33 +55,12 @@ const Realizacje = () => {
     });
     const cats = rawRealizacje.categories as Record<string, Array<{ before: JImg; after: JImg }>>;
     const mapCat = (k: string): Image[] => (cats[k] ?? []).flatMap((x) => [toImg(x.before, "before"), toImg(x.after, "after")]);
-    const dywanyImages = mapCat("dywany"), wykladzinyImages = mapCat("wykladzina"), mebleImages = mapCat("meble"), kostkaPlytkiImages = mapCat("kostka");
-    return [
-      {
-        id: PAGE_KEYS.HASH_CARPETS,
-        titleKey: "realizacjePage.carpetTitle",
-        descriptionKey: "realizacjePage.carpetDesc",
-        images: dywanyImages,
-      },
-      {
-        id: PAGE_KEYS.HASH_FLOORING,
-        titleKey: "realizacjePage.floorTitle",
-        descriptionKey: "realizacjePage.floorDesc",
-        images: wykladzinyImages,
-      },
-      {
-        id: PAGE_KEYS.HASH_UPHOLSTERY,
-        titleKey: "realizacjePage.furnitureTitle",
-        descriptionKey: "realizacjePage.furnitureDesc",
-        images: mebleImages,
-      },
-      {
-        id: PAGE_KEYS.HASH_PAVERS_TILES,
-        titleKey: "realizacjePage.paverTitle",
-        descriptionKey: "realizacjePage.paverDesc",
-        images: kostkaPlytkiImages,
-      },
-    ];
+    return pipeline.categories.map((cat) => ({
+      id: cat.pageKey as PageKey,
+      titleKey: cat.titleKey,
+      descriptionKey: cat.descriptionKey,
+      images: mapCat(cat.key),
+    }));
   }, [t, currentLang]);
 
   const [activeSectionId, setActiveSectionId] = useState<PageKey>(() => sectionsData[0].id);

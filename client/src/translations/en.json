@@ -15,7 +15,9 @@
     "termsTitle": "Terms of Service - SUPER PUCUŚ",
     "termsDescription": "Read the terms of service for SUPER PUCUŚ - carpet and upholstery cleaning, and paving stone washing.",
     "privacyTitle": "Privacy Policy - SUPER PUCUŚ",
-    "privacyDescription": "Read the privacy policy of SUPER PUCUŚ regarding personal data protection and cookies on our website."
+    "privacyDescription": "Read the privacy policy of SUPER PUCUŚ regarding personal data protection and cookies on our website.",
+    "uploadTitle": "Add Portfolio | SUPER PUCUŚ",
+    "uploadDescription": "Before-and-after portfolio upload panel for SUPER PUCUŚ."
   },
   "nav": {
     "home": "Home",
@@ -747,11 +749,51 @@
     "terms-of-service": "Terms of Service",
     "polityka-prywatnosci": "Privacy",
     "privacy-policy": "Privacy Policy",
-    "home": "Home"
+    "home": "Home",
+    "upload": "Add Portfolio"
   },
   "not_found": {
     "meta_title": "Page Not Found | SUPER PUCUŚ",
     "title": "404 Page Not Found",
     "description": "Sorry, the page you are looking for does not exist or has been moved."
+  },
+  "uploadPage": {
+    "title": "Add Before / After Portfolio",
+    "subtitle": "Upload a photo pair from desktop or mobile — the pipeline crops to 4:3, blurs privacy details, and publishes to the gallery.",
+    "tokenLabel": "GitHub Token (stored locally in this browser only)",
+    "tokenPlaceholder": "github_pat_...",
+    "clearToken": "Clear token",
+    "beforeLabel": "1. BEFORE photo",
+    "afterLabel": "2. AFTER photo",
+    "beforeAlt": "Before cleaning photo preview",
+    "afterAlt": "After cleaning photo preview",
+    "dropHint": "Click or drop an image here",
+    "previewHint": "Preview shows the final 4:3 crop displayed on both desktop and mobile.",
+    "categoryLabel": "Service category",
+    "categories": {
+      "auto": "Auto (AI: carpets / furniture / pavers)",
+      "dywany": "Carpet cleaning",
+      "wykladzina": "Flooring cleaning",
+      "meble": "Furniture & upholstery",
+      "kostka": "Paver & tile washing"
+    },
+    "altPlLabel": "Optional PL description (alt)",
+    "altPlPlaceholder": "e.g. Narożnik welurowy Radom",
+    "altEnLabel": "Optional EN description (alt)",
+    "altEnPlaceholder": "e.g. Velvet corner sofa Radom",
+    "submit": "Publish to website",
+    "submitting": "Uploading...",
+    "status": {
+      "ready": "Ready to upload.",
+      "missingFields": "Enter your GitHub token and select both Before and After photos.",
+      "invalidFile": "Selected file is not a supported image.",
+      "tokenCleared": "Token removed from browser storage.",
+      "creatingBranch": "Creating staging branch...",
+      "uploadingBefore": "Resizing and uploading BEFORE photo...",
+      "uploadingAfter": "Resizing and uploading AFTER photo...",
+      "triggering": "Triggering AI pipeline and publishing...",
+      "done": "Uploaded! The portfolio item will appear live in ~90 s.",
+      "errorPrefix": "Error: "
+    }
   }
 }
