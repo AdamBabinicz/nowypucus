@@ -42,7 +42,7 @@ AddDefaultCharset utf-8
     </FilesMatch>
 
     # Niehashowane skrypty akcji i mostka agenta
-    <FilesMatch "^(site-actions|bridge-actions|pricing-core)\.js$">
+    <FilesMatch "^(site-actions|bridge-actions|pricing-core|sw)\.js$">
         Header set Cache-Control "no-cache, must-revalidate"
         Header set Access-Control-Allow-Origin "*"
         Header set Access-Control-Allow-Methods "GET, OPTIONS"
@@ -59,6 +59,10 @@ AddDefaultCharset utf-8
 
     <Files "sandbox-worker.js">
         Header set Content-Security-Policy "sandbox allow-scripts; default-src 'none'"
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
+
+    <Files "site.webmanifest">
         Header set Cache-Control "no-cache, must-revalidate"
     </Files>
 
@@ -98,6 +102,7 @@ RewriteRule ^ - [R=404,L]
 
 # 8. Dodatkowe typy plików
 AddType application/json .json
+AddType application/manifest+json .webmanifest
 AddType text/plain .hocon
 AddType text/plain .txt
 AddType application/javascript .js

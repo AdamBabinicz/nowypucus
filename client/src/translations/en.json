@@ -793,7 +793,12 @@
       "uploadingAfter": "Resizing and uploading AFTER photo...",
       "triggering": "Triggering AI pipeline and publishing...",
       "done": "Uploaded! The portfolio item will appear live in ~90 s.",
-      "errorPrefix": "Error: "
-    }
+      "errorPrefix": "Error: ",
+      "sharedLoaded": "Loaded shared photos. Check order and publish.",
+      "pastedBefore": "Pasted BEFORE photo from clipboard.",
+      "pastedAfter": "Pasted AFTER photo from clipboard."
+    },
+    "swapPhotos": "Swap Before ↔ After",
+    "multiDropHint": "Tip: drop 2 photos at once from Pictures or paste (Ctrl+V)."
   }
 }
