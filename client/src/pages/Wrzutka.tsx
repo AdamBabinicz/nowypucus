@@ -21,16 +21,11 @@ const SHARE_STORE = "files";
 const textToBase64 = (text: string): string => {
   const bytes = new TextEncoder().encode(text);
   let bin = "";
-  for (let i = 0; i < bytes.length; i += 1)
-    bin += String.fromCharCode(bytes[i]);
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
   return btoa(bin);
 };
 
-async function fileToBase64(
-  file: File,
-  maxDim: number,
-  quality: number,
-): Promise<string> {
+async function fileToBase64(file: File, maxDim: number, quality: number): Promise<string> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
@@ -49,22 +44,43 @@ async function ghRequest<T>(
   init: RequestInit = {},
   ignore = false,
 ): Promise<T | null> {
-  const res = await fetch(
-    `https://api.github.com/repos/${pipeline.repository}/${path}`,
-    {
-      ...init,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        ...(init.headers || {}),
-      },
+  const res = await fetch(`https://api.github.com/repos/${pipeline.repository}/${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      ...(init.headers || {}),
     },
-  );
+  });
   if (!res.ok) {
     if (ignore) return null;
     throw new Error(await res.text());
   }
   return res.status === 204 ? null : ((await res.json()) as T);
+}
+
+async function waitForPublish(sha: string): Promise<"ok" | "rejected" | "timeout"> {
+  const url = `https://api.github.com/repos/${pipeline.repository}/actions/runs?head_sha=${sha}&per_page=5`;
+  for (let i = 0; i < 36; i += 1) {
+    await new Promise((r) => setTimeout(r, 4000));
+    try {
+      const res = await fetch(url, {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) continue;
+      const data = (await res.json()) as {
+        workflow_runs?: Array<{ status?: string; conclusion?: string | null }>;
+      };
+      const run = data.workflow_runs?.[0];
+      if (run?.status === "completed") {
+        return run.conclusion === "success" ? "ok" : "rejected";
+      }
+    } catch {
+      // ignore transient poll errors
+    }
+  }
+  return "timeout";
 }
 
 function popSharedFiles(): Promise<File[]> {
@@ -85,9 +101,7 @@ function popSharedFiles(): Promise<File[]> {
         const getReq = store.get("latest");
         getReq.onsuccess = () => {
           const raw = Array.isArray(getReq.result) ? getReq.result : [];
-          const files = raw.filter(
-            (item): item is File => item instanceof File,
-          );
+          const files = raw.filter((item): item is File => item instanceof File);
           if (files.length > 0) store.delete("latest");
           tx.oncomplete = () => {
             db.close();
@@ -115,14 +129,7 @@ interface PhotoSlotProps {
   onSelect: (files: FileList | null) => void;
 }
 
-const PhotoSlot = ({
-  id,
-  label,
-  dropHint,
-  previewUrl,
-  previewAlt,
-  onSelect,
-}: PhotoSlotProps) => {
+const PhotoSlot = ({ id, label, dropHint, previewUrl, previewAlt, onSelect }: PhotoSlotProps) => {
   const [dragging, setDragging] = useState(false);
   const borderCls = dragging
     ? "border-primary bg-primary/10"
@@ -156,11 +163,7 @@ const PhotoSlot = ({
           }}
         />
         {previewUrl ? (
-          <img
-            src={previewUrl}
-            alt={previewAlt}
-            className="w-full aspect-[4/3] object-cover rounded-md"
-          />
+          <img src={previewUrl} alt={previewAlt} className="w-full aspect-[4/3] object-cover rounded-md" />
         ) : (
           <div className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-2 text-center text-muted-foreground px-2">
             <FiUploadCloud className="w-8 h-8" aria-hidden="true" />
@@ -188,10 +191,7 @@ const Wrzutka = () => {
   const [altPl, setAltPl] = useState("");
   const [altEn, setAltEn] = useState("");
   const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState<{
-    kind: "idle" | "ok" | "err";
-    msg: string;
-  }>({
+  const [status, setStatus] = useState<{ kind: "idle" | "ok" | "err"; msg: string }>({
     kind: "idle",
     msg: "",
   });
@@ -259,24 +259,21 @@ const Wrzutka = () => {
     return () => URL.revokeObjectURL(u);
   }, [afterFile]);
 
-  const pickFiles =
-    (setter: (f: File | null) => void) => (list: FileList | null) => {
-      if (!list || list.length === 0) return;
-      const imgs = Array.from(list).filter(
-        (f) => !f.type || f.type.startsWith("image/"),
-      );
-      if (imgs.length === 0) {
-        setStatus({ kind: "err", msg: t("uploadPage.status.invalidFile") });
-        return;
-      }
-      if (imgs.length >= 2) {
-        setBeforeFile(imgs[0]);
-        setAfterFile(imgs[1]);
-      } else {
-        setter(imgs[0]);
-      }
-      setStatus({ kind: "idle", msg: "" });
-    };
+  const pickFiles = (setter: (f: File | null) => void) => (list: FileList | null) => {
+    if (!list || list.length === 0) return;
+    const imgs = Array.from(list).filter((f) => !f.type || f.type.startsWith("image/"));
+    if (imgs.length === 0) {
+      setStatus({ kind: "err", msg: t("uploadPage.status.invalidFile") });
+      return;
+    }
+    if (imgs.length >= 2) {
+      setBeforeFile(imgs[0]);
+      setAfterFile(imgs[1]);
+    } else {
+      setter(imgs[0]);
+    }
+    setStatus({ kind: "idle", msg: "" });
+  };
 
   const swapPhotos = () => {
     setBeforeFile(afterFile);
@@ -298,15 +295,11 @@ const Wrzutka = () => {
     }
     localStorage.setItem(TOKEN_STORAGE_KEY, tok);
     setBusy(true);
-    const put = (filePath: string, content: string, message: string) =>
-      ghRequest(`contents/${filePath}`, tok, {
+    const put = <T = unknown,>(filePath: string, content: string, message: string) =>
+      ghRequest<T>(`contents/${filePath}`, tok, {
         method: "PUT",
         headers: JSON_HEADERS,
-        body: JSON.stringify({
-          message,
-          content,
-          branch: pipeline.incomingBranch,
-        }),
+        body: JSON.stringify({ message, content, branch: pipeline.incomingBranch }),
       });
     try {
       setStatus({ kind: "idle", msg: t("uploadPage.status.creatingBranch") });
@@ -315,19 +308,17 @@ const Wrzutka = () => {
         tok,
       );
       if (!ref) throw new Error("Missing target branch ref");
-      await ghRequest(
-        `git/refs/heads/${pipeline.incomingBranch}`,
+      const existing = await ghRequest<Array<{ ref: string }>>(
+        `git/matching-refs/heads/${pipeline.incomingBranch}`,
         tok,
-        { method: "DELETE" },
-        true,
       );
+      if (existing?.some((r) => r.ref === `refs/heads/${pipeline.incomingBranch}`)) {
+        await ghRequest(`git/refs/heads/${pipeline.incomingBranch}`, tok, { method: "DELETE" }, true);
+      }
       await ghRequest(`git/refs`, tok, {
         method: "POST",
         headers: JSON_HEADERS,
-        body: JSON.stringify({
-          ref: `refs/heads/${pipeline.incomingBranch}`,
-          sha: ref.object.sha,
-        }),
+        body: JSON.stringify({ ref: `refs/heads/${pipeline.incomingBranch}`, sha: ref.object.sha }),
       });
       const maxDim = pipeline.uploadMaxDimensionPx;
       const q = pipeline.uploadJpegQuality;
@@ -347,22 +338,28 @@ const Wrzutka = () => {
       if (altPl.trim()) meta.altPl = altPl.trim();
       if (altEn.trim()) meta.altEn = altEn.trim();
       setStatus({ kind: "idle", msg: t("uploadPage.status.triggering") });
-      await put(
+      const metaRes = await put<{ commit?: { sha?: string } }>(
         `${pipeline.incomingDir}/meta.json`,
         textToBase64(JSON.stringify(meta)),
         "upload meta",
       );
+      const sha = metaRes?.commit?.sha;
+      const outcome = sha ? await waitForPublish(sha) : "timeout";
+      if (outcome === "rejected") {
+        setStatus({ kind: "err", msg: t("uploadPage.status.rejected") });
+        return;
+      }
       setBeforeFile(null);
       setAfterFile(null);
       setAltPl("");
       setAltEn("");
-      setStatus({ kind: "ok", msg: t("uploadPage.status.done") });
+      setStatus({
+        kind: "ok",
+        msg: outcome === "ok" ? t("uploadPage.status.done") : t("uploadPage.status.donePending"),
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      setStatus({
-        kind: "err",
-        msg: `${t("uploadPage.status.errorPrefix")}${msg}`,
-      });
+      setStatus({ kind: "err", msg: `${t("uploadPage.status.errorPrefix")}${msg}` });
     } finally {
       setBusy(false);
     }
@@ -385,9 +382,7 @@ const Wrzutka = () => {
             {t("uploadPage.title")}
           </h1>
           <div className="w-20 h-1 bg-primary mx-auto mb-6" />
-          <p className="text-lg max-w-2xl mx-auto text-foreground">
-            {t("uploadPage.subtitle")}
-          </p>
+          <p className="text-lg max-w-2xl mx-auto text-foreground">{t("uploadPage.subtitle")}</p>
         </ContentContainer>
       </section>
       <section className="py-12 md:py-16 bg-muted/50 dark:bg-slate-900">
@@ -397,10 +392,7 @@ const Wrzutka = () => {
             className="max-w-2xl mx-auto bg-card text-card-foreground border border-border rounded-xl shadow-lg p-6 space-y-6"
           >
             <div className="space-y-2">
-              <label
-                htmlFor="gh-token"
-                className="block text-sm font-medium text-foreground"
-              >
+              <label htmlFor="gh-token" className="block text-sm font-medium text-foreground">
                 {t("uploadPage.tokenLabel")}
               </label>
               <div className="flex gap-2">
@@ -420,9 +412,7 @@ const Wrzutka = () => {
                     className="px-3 py-2.5 rounded-lg border border-border bg-muted text-foreground hover:bg-muted/80 flex items-center gap-1.5 text-sm"
                   >
                     <FiTrash2 className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">
-                      {t("uploadPage.clearToken")}
-                    </span>
+                    <span className="hidden sm:inline">{t("uploadPage.clearToken")}</span>
                   </button>
                 )}
               </div>
@@ -461,10 +451,7 @@ const Wrzutka = () => {
               </button>
             </div>
             <div className="space-y-2">
-              <label
-                htmlFor="cat"
-                className="block text-sm font-medium text-foreground"
-              >
+              <label htmlFor="cat" className="block text-sm font-medium text-foreground">
                 {t("uploadPage.categoryLabel")}
               </label>
               <select
@@ -483,10 +470,7 @@ const Wrzutka = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label
-                  htmlFor="alt-pl"
-                  className="block text-sm font-medium text-foreground"
-                >
+                <label htmlFor="alt-pl" className="block text-sm font-medium text-foreground">
                   {t("uploadPage.altPlLabel")}
                 </label>
                 <input
@@ -498,10 +482,7 @@ const Wrzutka = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <label
-                  htmlFor="alt-en"
-                  className="block text-sm font-medium text-foreground"
-                >
+                <label htmlFor="alt-en" className="block text-sm font-medium text-foreground">
                   {t("uploadPage.altEnLabel")}
                 </label>
                 <input
@@ -530,18 +511,8 @@ const Wrzutka = () => {
                     : "text-muted-foreground bg-muted/50 border-border"
               }`}
             >
-              {status.kind === "ok" && (
-                <FiCheckCircle
-                  className="w-4 h-4 shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-              {status.kind === "err" && (
-                <FiAlertCircle
-                  className="w-4 h-4 shrink-0"
-                  aria-hidden="true"
-                />
-              )}
+              {status.kind === "ok" && <FiCheckCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
+              {status.kind === "err" && <FiAlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
               <span>{status.msg || t("uploadPage.status.ready")}</span>
             </div>
           </form>

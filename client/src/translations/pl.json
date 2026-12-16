@@ -1097,12 +1097,14 @@
       "creatingBranch": "Tworzę gałąź roboczą...",
       "uploadingBefore": "Kompresuję i wysyłam zdjęcie PRZED...",
       "uploadingAfter": "Kompresuję i wysyłam zdjęcie PO...",
-      "triggering": "Uruchamiam automat AI i publikację...",
-      "done": "Wysłano! Za ~90 s realizacja pojawi się na stronie.",
+      "triggering": "Weryfikuję zdjęcia przez AI i publikuję (~60 s)...",
+      "done": "Gotowe! Zdjęcia przeszły kontrolę AI i są już na stronie.",
       "errorPrefix": "Błąd: ",
       "sharedLoaded": "Wczytano zdjęcia. Sprawdź kolejność i wyślij.",
       "pastedBefore": "Wklejono zdjęcie PRZED ze schowka.",
-      "pastedAfter": "Wklejono zdjęcie PO ze schowka."
+      "pastedAfter": "Wklejono zdjęcie PO ze schowka.",
+      "rejected": "Zdjęcia odrzucone przez filtr AI (nieprawidłowy temat, rozmazanie, selfie lub duplikat). Wybierz inne zdjęcia.",
+      "donePending": "Wysłano do kolejki — sprawdź galerię za ok. 1-2 min."
     },
     "swapPhotos": "Zamień Przed ↔ Po",
     "multiDropHint": "Upuść 2 zdjęcia naraz z folderu Obrazy lub wklej (Ctrl+V)."

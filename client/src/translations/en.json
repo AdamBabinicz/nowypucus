@@ -791,12 +791,14 @@
       "creatingBranch": "Creating staging branch...",
       "uploadingBefore": "Resizing and uploading BEFORE photo...",
       "uploadingAfter": "Resizing and uploading AFTER photo...",
-      "triggering": "Triggering AI pipeline and publishing...",
-      "done": "Uploaded! The portfolio item will appear live in ~90 s.",
+      "triggering": "Verifying photos with AI and publishing (~60 s)...",
+      "done": "Done! Photos passed AI verification and are live on the website.",
       "errorPrefix": "Error: ",
       "sharedLoaded": "Loaded shared photos. Check order and publish.",
       "pastedBefore": "Pasted BEFORE photo from clipboard.",
-      "pastedAfter": "Pasted AFTER photo from clipboard."
+      "pastedAfter": "Pasted AFTER photo from clipboard.",
+      "rejected": "Photos rejected by AI verification (wrong subject, blur, selfie, or duplicate). Pick other photos.",
+      "donePending": "Queued for processing — check the gallery in 1-2 min."
     },
     "swapPhotos": "Swap Before ↔ After",
     "multiDropHint": "Tip: drop 2 photos at once from Pictures or paste (Ctrl+V)."
