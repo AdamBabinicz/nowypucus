@@ -11,3 +11,7 @@ test-results
 _archiwum_obrazow
 !client/public/*.txt
 !client/public/**/*.txt
+
+!scripts/ml/requirements.txt
+__pycache__/
+*.pyc

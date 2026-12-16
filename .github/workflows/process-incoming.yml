@@ -1,0 +1,75 @@
+name: Auto Publish Realizacje
+
+on:
+  push:
+    branches: ["incoming"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: chk
+        run: |
+          git fetch origin "${{ github.sha }}"
+          git checkout "${{ github.sha }}" -- incoming
+          if [ ! -f incoming/meta.json ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          compgen -G "incoming/before.*" >/dev/null
+          compgen -G "incoming/after.*" >/dev/null
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - if: steps.chk.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/ml/requirements.txt
+      - if: steps.chk.outputs.ready == 'true'
+        run: |
+          pip install -r scripts/ml/requirements.txt
+          python scripts/ml/process_incoming.py incoming
+          git reset HEAD -- incoming && rm -rf incoming
+      - if: steps.chk.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - if: steps.chk.outputs.ready == 'true'
+        run: npm ci && npm run check && npm run build && npm run audit
+      - if: steps.chk.outputs.ready == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A client/public/images client/src/data/realizacje.json
+          git commit -m "chore(realizacje): auto-publish [skip ci]"
+          git push origin main
+          git push origin --delete incoming || true
+      - if: steps.chk.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          local-dir: ./dist/public/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .php82
+            .php82/**
+            **/.php82
+            **/.php82/**
+            .ftpquota
+            cgi-bin/**
+            .well-known/acme-challenge/**

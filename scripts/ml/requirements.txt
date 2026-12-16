@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+onnxruntime>=1.19
+opencv-python-headless>=4.10
+pillow>=11.0
+pillow-avif-plugin>=1.4

@@ -1,0 +1,171 @@
+{
+  "maxPairsPerCategory": 4,
+  "categories": {
+    "dywany": [
+      {
+        "pairId": "d-48-102",
+        "before": {
+          "id": "d1",
+          "src": "/images/dywany/48-g500.avif",
+          "srcSet": "/images/dywany/48-g340.avif 340w, /images/dywany/48-g500.avif 500w",
+          "fullSrc": "/images/dywany/48.avif",
+          "altKey": "realizacjePage.alt.carpetBefore"
+        },
+        "after": {
+          "id": "d2",
+          "src": "/images/dywany/102-g480.avif",
+          "srcSet": "/images/dywany/102-g340.avif 340w, /images/dywany/102-g480.avif 480w",
+          "fullSrc": "/images/dywany/102.avif",
+          "altKey": "realizacjePage.alt.carpetAfter"
+        }
+      },
+      {
+        "pairId": "d-72-73",
+        "before": {
+          "id": "d3",
+          "src": "/images/dywany/72.avif",
+          "altKey": "realizacjePage.alt.otherCarpetBefore"
+        },
+        "after": {
+          "id": "d4",
+          "src": "/images/dywany/73.avif",
+          "altKey": "realizacjePage.alt.otherCarpetAfter"
+        }
+      },
+      {
+        "pairId": "d-108-109",
+        "before": {
+          "id": "d5",
+          "src": "/images/dywany/108.avif",
+          "altKey": "realizacjePage.alt.otherCarpetBefore"
+        },
+        "after": {
+          "id": "d6",
+          "src": "/images/dywany/109.avif",
+          "altKey": "realizacjePage.alt.otherCarpetAfter"
+        }
+      },
+      {
+        "pairId": "d-110-111",
+        "before": {
+          "id": "d7",
+          "src": "/images/dywany/110.avif",
+          "altKey": "realizacjePage.alt.otherCarpetBefore"
+        },
+        "after": {
+          "id": "d8",
+          "src": "/images/dywany/111.avif",
+          "altKey": "realizacjePage.alt.otherCarpetAfter"
+        }
+      }
+    ],
+    "wykladzina": [
+      {
+        "pairId": "w-1-2",
+        "before": {
+          "id": "w1",
+          "src": "/images/wykladzina/1-g500.avif",
+          "srcSet": "/images/wykladzina/1-g340.avif 340w, /images/wykladzina/1-g500.avif 500w",
+          "fullSrc": "/images/wykladzina/1.avif",
+          "altKey": "realizacjePage.alt.floorBefore"
+        },
+        "after": {
+          "id": "w2",
+          "src": "/images/wykladzina/2-g500.avif",
+          "srcSet": "/images/wykladzina/2-g340.avif 340w, /images/wykladzina/2-g500.avif 500w",
+          "fullSrc": "/images/wykladzina/2.avif",
+          "altKey": "realizacjePage.alt.floorAfter"
+        }
+      },
+      {
+        "pairId": "w-3-4",
+        "before": {
+          "id": "w3",
+          "src": "/images/wykladzina/3-g500.avif",
+          "srcSet": "/images/wykladzina/3-g340.avif 340w, /images/wykladzina/3-g500.avif 500w",
+          "fullSrc": "/images/wykladzina/3.avif",
+          "altKey": "realizacjePage.alt.floorBefore"
+        },
+        "after": {
+          "id": "w4",
+          "src": "/images/wykladzina/4-g500.avif",
+          "srcSet": "/images/wykladzina/4-g340.avif 340w, /images/wykladzina/4-g500.avif 500w",
+          "fullSrc": "/images/wykladzina/4.avif",
+          "altKey": "realizacjePage.alt.floorAfter"
+        }
+      }
+    ],
+    "meble": [
+      {
+        "pairId": "m-43-44",
+        "before": {
+          "id": "m1",
+          "src": "/images/meble/43-g500.avif",
+          "srcSet": "/images/meble/43-g340.avif 340w, /images/meble/43-g500.avif 500w",
+          "fullSrc": "/images/meble/43.avif",
+          "altKey": "realizacjePage.alt.furnitureBefore"
+        },
+        "after": {
+          "id": "m2",
+          "src": "/images/meble/44-g500.avif",
+          "srcSet": "/images/meble/44-g340.avif 340w, /images/meble/44-g500.avif 500w",
+          "fullSrc": "/images/meble/44.avif",
+          "altKey": "realizacjePage.alt.furnitureAfter"
+        }
+      },
+      {
+        "pairId": "m-65-66",
+        "before": {
+          "id": "m3",
+          "src": "/images/meble/65-g500.avif",
+          "srcSet": "/images/meble/65-g340.avif 340w, /images/meble/65-g500.avif 500w",
+          "fullSrc": "/images/meble/65.avif",
+          "altKey": "realizacjePage.alt.furnitureBefore"
+        },
+        "after": {
+          "id": "m4",
+          "src": "/images/meble/66-g500.avif",
+          "srcSet": "/images/meble/66-g340.avif 340w, /images/meble/66-g500.avif 500w",
+          "fullSrc": "/images/meble/66.avif",
+          "altKey": "realizacjePage.alt.furnitureAfter"
+        }
+      }
+    ],
+    "kostka": [
+      {
+        "pairId": "k-9-8",
+        "before": {
+          "id": "kp1",
+          "src": "/images/kostka/9-g500.avif",
+          "srcSet": "/images/kostka/9-g340.avif 340w, /images/kostka/9-g500.avif 500w",
+          "fullSrc": "/images/kostka/9.avif",
+          "altKey": "realizacjePage.alt.paverBefore"
+        },
+        "after": {
+          "id": "kp2",
+          "src": "/images/kostka/8-g500.avif",
+          "srcSet": "/images/kostka/8-g340.avif 340w, /images/kostka/8-g500.avif 500w",
+          "fullSrc": "/images/kostka/8.avif",
+          "altKey": "realizacjePage.alt.paverAfter"
+        }
+      },
+      {
+        "pairId": "k-20-21",
+        "before": {
+          "id": "kp3",
+          "src": "/images/kostka/20-g500.avif",
+          "srcSet": "/images/kostka/20-g340.avif 340w, /images/kostka/20-g500.avif 500w",
+          "fullSrc": "/images/kostka/20.avif",
+          "altKey": "realizacjePage.alt.paverBefore"
+        },
+        "after": {
+          "id": "kp4",
+          "src": "/images/kostka/21-g500.avif",
+          "srcSet": "/images/kostka/21-g340.avif 340w, /images/kostka/21-g500.avif 500w",
+          "fullSrc": "/images/kostka/21.avif",
+          "altKey": "realizacjePage.alt.paverAfter"
+        }
+      }
+    ]
+  }
+}
