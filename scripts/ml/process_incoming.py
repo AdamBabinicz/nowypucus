@@ -10,6 +10,9 @@ CATS = {c["key"]: c for c in CFG["categories"]}
 OUT_W, AVIF_Q = CFG["outputWidths"], int(CFG.get("avifQuality", 65))
 INC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / CFG.get("incomingDir", "incoming")
 M, S = np.array([0.485, 0.456, 0.406], np.float32), np.array([0.229, 0.224, 0.225], np.float32)
+SCR_IDS = [487, 620, 664, 681, 782, 851, 916]
+FOOD_IDS = [i for i in range(924, 970) if i != 958]
+
 def find_img(stem):
     for p in sorted(INC.glob(f"{stem}.*")):
         if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".avif"}: return p
@@ -21,6 +24,17 @@ def cls_probs(im, ses):
     l, t = (r.width - 224) // 2, (r.height - 224) // 2
     x = ((np.asarray(r.crop((l, t, l + 224, t + 224)), np.float32) / np.float32(255) - M) / S).transpose(2, 0, 1)[None]
     z = ses.run(None, {"input": x})[0][0]; p = np.exp(z - z.max()); return p / p.sum()
+
+def check_ood(im, ses, side):
+    op = cls_probs(im, ses); top = int(op.argmax())
+    anim_sum, food_sum, scr_sum = float(op[:398].sum()), float(op[FOOD_IDS].sum()), float(op[SCR_IDS].sum())
+    if anim_sum >= float(CFG.get("oodAnimalSumMax", 0.65)) or (top < 398 and float(op[top]) >= float(CFG.get("oodAnimalTopMax", 0.40))):
+        raise SystemExit(f"Odrzucono {side}: wykryto zwierze (sum={anim_sum:.1%}, top={op[top]:.1%})")
+    if food_sum >= float(CFG.get("oodFoodSumMax", 0.60)):
+        raise SystemExit(f"Odrzucono {side}: wykryto zywnosc/napoj ({food_sum:.1%})")
+    if scr_sum >= float(CFG.get("oodScreenSumMax", 0.45)):
+        raise SystemExit(f"Odrzucono {side}: wykryto ekran/zrzut ({scr_sum:.1%})")
+
 def blur_box(b, x1, y1, x2, y2):
     h, w = b.shape[:2]; pw, ph = int((x2-x1)*0.12), int((y2-y1)*0.12)
     x1, y1, x2, y2 = max(0, x1-pw), max(0, y1-ph), min(w, x2+pw), min(h, y2+ph)
@@ -31,7 +45,13 @@ def blur_box(b, x1, y1, x2, y2):
 def blur_faces(b):
     h, w = b.shape[:2]; s = min(1.0, 960 / max(h, w)); rw, rh = int(w * s), int(h * s)
     _, fs = cv2.FaceDetectorYN.create(str(MDL / "face_detection_yunet_2023mar.onnx"), "", (rw, rh), 0.6).detect(cv2.resize(b, (rw, rh)))
-    return 0 if fs is None else sum(blur_box(b, int(x/s), int(y/s), int((x+bw)/s), int((y+bh)/s)) for x, y, bw, bh in fs[:, :4])
+    if fs is None: return 0
+    max_face = float(CFG.get("maxSelfieFaceArea", 0.12))
+    for _, _, bw, bh in fs[:, :4]:
+        area = float((bw * bh) / (rw * rh))
+        if area >= max_face: raise SystemExit(f"Odrzucono zdjecie: wykryto portret/selfie ({area:.1%})")
+    return sum(blur_box(b, int(x/s), int(y/s), int((x+bw)/s), int((y+bh)/s)) for x, y, bw, bh in fs[:, :4])
+
 def blur_plates(b, ses):
     h, w = b.shape[:2]; s = min(640 / w, 640 / h); nw, nh = round(w * s), round(h * s)
     dx, dy = (640 - nw) // 2, (640 - nh) // 2; pad = np.full((640, 640, 3), 114, np.uint8)
@@ -45,6 +65,7 @@ def blur_plates(b, ses):
         x1, y1, bw, bh = bx[i]
         n += blur_box(b, int((x1-dx)/s), int((y1-dy)/s), int((x1+bw-dx)/s), int((y1+bh-dy)/s))
     return n
+
 def save_var(im, d, st):
     tw = min(int(OUT_W["full"]), im.width, im.height * 4 // 3); tw -= tw % 4
     r = ImageOps.fit(im, (tw, tw * 3 // 4), Image.Resampling.LANCZOS)
@@ -57,11 +78,18 @@ def purge_auto(pair):
     for k in ("before", "after"):
         for u in re.findall(r"/images/[a-z0-9/_-]+/auto-[a-z0-9_-]+\.avif", json.dumps(pair.get(k, {}))):
             (ROOT / "client/public" / u.lstrip("/")).unlink(missing_ok=True)
+
 mp = INC / "meta.json"
 meta = json.loads(mp.read_text("utf-8")) if mp.exists() else {}
 cat = str(meta.get("category", "auto")).lower().strip()
 ims = [ImageOps.exif_transpose(Image.open(find_img(s))).convert("RGB") for s in ("before", "after")]
+g0, g1 = [np.asarray(i.resize((64, 64)).convert("L"), np.float32) for i in ims]
+if float(np.mean(np.abs(g0 - g1))) < 1.5:
+    raise SystemExit("Odrzucono: zdjecia PRZED i PO sa identyczne")
 P = ["CPUExecutionProvider"]
+ood_ses = ort.InferenceSession(str(MDL / "ood_mobilenet_v3_small.onnx"), providers=P)
+for side, im in zip(("before", "after"), ims):
+    check_ood(im, ood_ses, side)
 if cat == "auto":
     lbl = json.loads((MDL / "labels_effnet.json").read_text("utf-8"))
     cs = ort.InferenceSession(str(MDL / "service_effnet.onnx"), providers=P)
@@ -80,6 +108,7 @@ for side, im in zip(("before", "after"), ims):
     if sh < min_sh: raise SystemExit(f"Rozmazane {side}: {sh:.1f}")
     print(side, f"sh={sh:.0f}", "f=", blur_faces(bgr), "p=", blur_plates(bgr, ps))
     save_var(Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)), out, f"auto-{ts}-{side}")
+
 def mk(side, ak):
     st, cw, tw = f"auto-{ts}-{side}", int(OUT_W["card"]), int(OUT_W["thumb"])
     d = {"id": f"auto-{ts}-{side[0]}", "src": f"/images/{cat}/{st}-g{cw}.avif",
@@ -88,6 +117,7 @@ def mk(side, ak):
     if meta.get("altPl"): d["altPl"] = f"{meta['altPl']} ({'przed' if side == 'before' else 'po'})"
     if meta.get("altEn"): d["altEn"] = f"{meta['altEn']} ({side})"
     return d
+
 jp = ROOT / "client/src/data/realizacje.json"
 data = json.loads(jp.read_text("utf-8"))
 lim = int(CFG.get("maxPairsPerCategory", data.get("maxPairsPerCategory", 4)))
