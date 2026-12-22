@@ -19,18 +19,14 @@ test.describe("Bezpieczeństwo: nagłówki HTTP i CSP", () => {
     expect(h["x-frame-options"]).toBe("SAMEORIGIN");
     expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
     expect(h["permissions-policy"]).toContain("camera=()");
-    expect(
-      h["content-security-policy"] || h["content-security-policy-report-only"],
-      "Brak nagłówka CSP lub CSP-Report-Only na /",
-    ).toBeTruthy();
+    expect(h["content-security-policy"]).toContain("default-src 'self'");
+    expect(h["content-security-policy-report-only"]).toBeUndefined();
 
     const notFound = await request.get("/404-nie-istnieje-test");
     expect(notFound.status()).toBe(404);
     expect(notFound.headers()["permissions-policy"]).toContain("camera=()");
-    expect(
-      notFound.headers()["content-security-policy"] ||
-        notFound.headers()["content-security-policy-report-only"],
-    ).toBeTruthy();
+    expect(notFound.headers()["content-security-policy"]).toContain("default-src 'self'");
+    expect(notFound.headers()["content-security-policy-report-only"]).toBeUndefined();
 
     const bridge = await request.get("/bridge/action-bridge.html");
     expect(bridge.status()).toBe(200);
