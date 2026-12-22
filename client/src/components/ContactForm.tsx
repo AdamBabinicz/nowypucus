@@ -44,6 +44,7 @@ const ContactForm = () => {
     terms: z.boolean().refine((value) => value === true, {
       message: t("validation.termsRequired", "You must accept the terms"),
     }),
+    _gotcha: z.string().optional(),
   });
 
   type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -64,6 +65,7 @@ const ContactForm = () => {
       service: "",
       message: "",
       terms: false,
+      _gotcha: "",
     },
   });
 
@@ -75,7 +77,7 @@ const ContactForm = () => {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(data._gotcha ? data : { ...data, _gotcha: undefined }),
       });
 
       if (response.ok) {
@@ -117,6 +119,17 @@ const ContactForm = () => {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Honeypot antyspamowy Formspree (_gotcha) */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website-hp">Leave this field empty</label>
+        <input
+          type="text"
+          id="website-hp"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("_gotcha")}
+        />
+      </div>
       <div>
         <label
           htmlFor="name"
