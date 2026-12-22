@@ -33,11 +33,16 @@ test.describe("Bezpieczeństwo: nagłówki HTTP i CSP", () => {
     expect(bridge.headers()["x-frame-options"]).toBeUndefined();
     expect(bridge.headers()["content-security-policy"]).toBe("frame-ancestors *");
 
+    const runtimeIndex = await request.get("/runtime/index.js");
+    expect(runtimeIndex.status()).toBe(200);
+    expect(runtimeIndex.headers()["cache-control"]).toContain("no-cache");
+
     const worker = await request.get("/runtime/sandbox-worker.js");
     expect(worker.status()).toBe(200);
     expect(worker.headers()["content-security-policy"]).toBe(
       "sandbox allow-scripts; default-src 'none'",
     );
+    expect(worker.headers()["cache-control"]).toContain("no-cache");
   });
 
   test("Zero naruszeń CSP po interakcji (analityka) i w Doradcy AI", async ({

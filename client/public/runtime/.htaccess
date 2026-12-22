@@ -1,0 +1,6 @@
+# Niehashowane moduly runtime/*.js i *.mjs - brak rocznego immutable cache
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|mjs)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
