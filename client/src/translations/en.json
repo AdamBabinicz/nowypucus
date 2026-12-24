@@ -760,8 +760,10 @@
   "uploadPage": {
     "title": "Add Before / After Portfolio",
     "subtitle": "Upload a photo pair from desktop or mobile — the pipeline crops to 4:3, blurs privacy details, and publishes to the gallery.",
-    "tokenLabel": "GitHub Token (stored locally in this browser only)",
+    "tokenLabel": "GitHub Token",
     "tokenPlaceholder": "github_pat_...",
+    "rememberToken": "Remember token in this browser (unchecked: until tab is closed)",
+    "tokenScopeHint": "Use a fine-grained token scoped solely to this repository (Contents: Read and write).",
     "clearToken": "Clear token",
     "beforeLabel": "1. BEFORE photo",
     "afterLabel": "2. AFTER photo",

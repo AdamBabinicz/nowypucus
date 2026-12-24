@@ -293,6 +293,7 @@ const Wrzutka = () => {
   const pathEn = `${CATALOG.baseUrl}${getLocalizedPath(PAGE_KEYS.UPLOAD, "en")}`;
 
   const [token, setToken] = useState("");
+  const [rememberToken, setRememberToken] = useState(false);
   const [beforeFile, setBeforeFile] = useState<File | null>(null);
   const [afterFile, setAfterFile] = useState<File | null>(null);
   const [beforeUrl, setBeforeUrl] = useState<string | null>(null);
@@ -311,7 +312,17 @@ const Wrzutka = () => {
   });
 
   useEffect(() => {
-    setToken(localStorage.getItem(TOKEN_STORAGE_KEY) || "");
+    const savedLocal = localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (savedLocal) {
+      setToken(savedLocal);
+      setRememberToken(true);
+      return;
+    }
+    const savedSession = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    if (savedSession) {
+      setToken(savedSession);
+      setRememberToken(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -454,6 +465,7 @@ const Wrzutka = () => {
 
   const clearToken = () => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
     setToken("");
     setStatus({ kind: "idle", msg: t("uploadPage.status.tokenCleared") });
   };
@@ -465,7 +477,13 @@ const Wrzutka = () => {
       setStatus({ kind: "err", msg: t("uploadPage.status.missingFields") });
       return;
     }
-    localStorage.setItem(TOKEN_STORAGE_KEY, tok);
+    if (rememberToken) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, tok);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    } else {
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, tok);
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
     setBusy(true);
     const put = <T = unknown,>(filePath: string, content: string, message: string) =>
       ghRequest<T>(`contents/${filePath}`, tok, {
@@ -571,6 +589,7 @@ const Wrzutka = () => {
                 <input
                   id="gh-token"
                   type="password"
+                  autoComplete="off"
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder={t("uploadPage.tokenPlaceholder")}
@@ -588,6 +607,20 @@ const Wrzutka = () => {
                   </button>
                 )}
               </div>
+              <label
+                htmlFor="gh-remember"
+                className="inline-flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none"
+              >
+                <input
+                  id="gh-remember"
+                  type="checkbox"
+                  checked={rememberToken}
+                  onChange={(e) => setRememberToken(e.target.checked)}
+                  className="rounded border-border text-primary focus-visible:ring-2 focus-visible:ring-primary"
+                />
+                <span>{t("uploadPage.rememberToken")}</span>
+              </label>
+              <p className="text-xs text-muted-foreground">{t("uploadPage.tokenScopeHint")}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <PhotoSlot

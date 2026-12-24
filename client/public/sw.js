@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     try {
       const fd = await e.request.formData();
-      const fl = fd.getAll("photos").filter((f) => f instanceof File && f.size);
+      const fl = fd.getAll("photos").filter((f) => f instanceof Blob && f.size);
       if (fl.length) await saveShared(fl);
     } catch {}
     return Response.redirect(`${p}?shared=1`, 303);

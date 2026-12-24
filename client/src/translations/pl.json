@@ -1066,8 +1066,10 @@
   "uploadPage": {
     "title": "Dodaj realizację Przed / Po",
     "subtitle": "Prześlij parę zdjęć z komputera lub telefonu — automat przytnie je do 4:3, zakryje dane RODO i opublikuje w galerii.",
-    "tokenLabel": "Token GitHub (zapisywany lokalnie tylko w tej przeglądarce)",
+    "tokenLabel": "Token GitHub",
     "tokenPlaceholder": "github_pat_...",
+    "rememberToken": "Zapamiętaj token w tej przeglądarce (bez zaznaczenia: tylko do zamknięcia karty)",
+    "tokenScopeHint": "Używaj tokenu fine-grained ograniczonego wyłącznie do tego repozytorium (uprawnienie Contents: Read and write).",
     "clearToken": "Wyczyść token",
     "beforeLabel": "1. Zdjęcie PRZED",
     "afterLabel": "2. Zdjęcie PO",
