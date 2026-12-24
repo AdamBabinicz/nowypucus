@@ -180,11 +180,7 @@ export default defineConfig(({ isSsrBuild }) => ({
               if (normalizedId.includes("framer-motion")) return "motion";
               if (normalizedId.includes("@radix-ui")) return "radix";
               if (normalizedId.includes("react-icons")) return "icons";
-              if (
-                normalizedId.includes("recharts") ||
-                normalizedId.includes("/d3-")
-              )
-                return "charts";
+
               if (normalizedId.includes("@tanstack")) return "query";
             },
           },
