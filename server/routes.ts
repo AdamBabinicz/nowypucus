@@ -1,46 +1,35 @@
 import express, { type Express, type Request, type Response } from "express";
+import fs from "fs";
+import path from "path";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Manifest wykrywalności dla autonomicznych agentów AI (specyfikacja ARD)
-  const aiCatalogData = {
-    $schema: "https://agent-readiness.org/schema/v1/ai-catalog.json",
-    version: "1.0.0",
-    name: "SUPER PUCUŚ - Pranie dywanów, tapicerki meblowej, mycie kostki brukowej Radom",
-    description:
-      "Profesjonalne pranie dywanów, wykładzin, tapicerki meblowej oraz czyszczenie ciśnieniowe kostki brukowej i posadzek w Radomiu i okolicach.",
-    url: "https://pranie-dywanow.j.pl",
-    provider: {
-      name: "SUPER PUCUŚ",
-      url: "https://pranie-dywanow.j.pl",
-      telephone: "+48531890827",
-    },
-    capabilities: [
-      {
-        name: "Pranie dywanów i wykładzin",
-        description:
-          "Głębokie czyszczenie i pranie ekstrakcyjne dywanów oraz wykładzin dla domu i biura.",
-        url: "https://pranie-dywanow.j.pl/oferta",
-      },
-      {
-        name: "Pranie tapicerki meblowej",
-        description:
-          "Czyszczenie kanap, narożników, foteli, krzeseł i materacy.",
-        url: "https://pranie-dywanow.j.pl/oferta",
-      },
-      {
-        name: "Mycie kostki brukowej i posadzek",
-        description:
-          "Czyszczenie ciśnieniowe podjazdów, tarasów, kostki brukowej oraz posadzek.",
-        url: "https://pranie-dywanow.j.pl/oferta",
-      },
-    ],
+  // Jedno źródło prawdy: ten sam plik co w client/public i dist/public
+  const resolveAiCatalogPath = (): string | null => {
+    const candidates = [
+      path.resolve(import.meta.dirname, "public", "ai-catalog.json"),
+      path.resolve(import.meta.dirname, "..", "client", "public", "ai-catalog.json"),
+      path.resolve(process.cwd(), "dist", "public", "ai-catalog.json"),
+      path.resolve(process.cwd(), "client", "public", "ai-catalog.json"),
+    ];
+    return candidates.find((p) => fs.existsSync(p)) ?? null;
   };
 
   const handleAiCatalog = (_req: Request, res: Response) => {
-    res.setHeader("Content-Type", "application/json; charset=utf-8");
-    return res.status(200).json(aiCatalogData);
+    const filePath = resolveAiCatalogPath();
+    if (!filePath) {
+      return res.status(404).json({ error: "ai-catalog.json not found" });
+    }
+    try {
+      const content = fs.readFileSync(filePath, "utf8");
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      return res.status(200).send(content);
+    } catch (error) {
+      console.error("Error reading ai-catalog.json:", error);
+      return res.status(500).json({ error: "Failed to read ai-catalog.json" });
+    }
   };
 
   // Endpointy dla botów i crawlerów AI
