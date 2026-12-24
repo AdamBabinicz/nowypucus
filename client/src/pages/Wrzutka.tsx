@@ -25,17 +25,97 @@ const textToBase64 = (text: string): string => {
   return btoa(bin);
 };
 
+const IMAGE_EXT_RE = /\.(jpe?g|png|webp|avif|gif|bmp|heic|heif)$/i;
+
+function isImageFile(file: File): boolean {
+  if (file.type && file.type.startsWith("image/")) return true;
+  if (!file.type || file.type === "application/octet-stream") {
+    return IMAGE_EXT_RE.test(file.name) || file.size > 0;
+  }
+  return IMAGE_EXT_RE.test(file.name);
+}
+
+function extractImageFiles(
+  list: FileList | null | undefined,
+  items?: DataTransferItemList | null,
+): File[] {
+  const collected: File[] = [];
+  if (list && list.length > 0) {
+    for (const f of Array.from(list)) collected.push(f);
+  }
+  if (collected.length === 0 && items && items.length > 0) {
+    for (const item of Array.from(items)) {
+      if (item.kind === "file") {
+        const f = item.getAsFile();
+        if (f) collected.push(f);
+      }
+    }
+  }
+  return collected.filter(isImageFile);
+}
+
+function readAsDataUrl(file: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") resolve(reader.result);
+      else reject(new Error("FileReader returned non-string result"));
+    };
+    reader.onerror = () => reject(reader.error || new Error("FileReader failed"));
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadImageFromUrl(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Image decode failed"));
+    img.src = url;
+  });
+}
+
 async function fileToBase64(file: File, maxDim: number, quality: number): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas 2D unavailable");
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return canvas.toDataURL("image/jpeg", quality).split(",")[1];
+
+  let srcW = 0;
+  let srcH = 0;
+  let draw: (w: number, h: number) => void;
+  let cleanup = () => {};
+
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      srcW = bitmap.width;
+      srcH = bitmap.height;
+      draw = (w, h) => ctx.drawImage(bitmap, 0, 0, w, h);
+      cleanup = () => bitmap.close();
+    } catch {
+      const dataUrl = await readAsDataUrl(file);
+      const img = await loadImageFromUrl(dataUrl);
+      srcW = img.naturalWidth || img.width;
+      srcH = img.naturalHeight || img.height;
+      draw = (w, h) => ctx.drawImage(img, 0, 0, w, h);
+    }
+  } else {
+    const dataUrl = await readAsDataUrl(file);
+    const img = await loadImageFromUrl(dataUrl);
+    srcW = img.naturalWidth || img.width;
+    srcH = img.naturalHeight || img.height;
+    draw = (w, h) => ctx.drawImage(img, 0, 0, w, h);
+  }
+
+  try {
+    const scale = Math.min(1, maxDim / Math.max(1, srcW, srcH));
+    canvas.width = Math.max(1, Math.round(srcW * scale));
+    canvas.height = Math.max(1, Math.round(srcH * scale));
+    draw(canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", quality).split(",")[1];
+  } finally {
+    cleanup();
+  }
 }
 
 async function ghRequest<T>(
@@ -101,7 +181,14 @@ function popSharedFiles(): Promise<File[]> {
         const getReq = store.get("latest");
         getReq.onsuccess = () => {
           const raw = Array.isArray(getReq.result) ? getReq.result : [];
-          const files = raw.filter((item): item is File => item instanceof File);
+          const files: File[] = [];
+          raw.forEach((item, idx) => {
+            if (item instanceof File) {
+              files.push(item);
+            } else if (item instanceof Blob && item.size > 0) {
+              files.push(new File([item], `shared-${idx + 1}.jpg`, { type: item.type || "image/jpeg" }));
+            }
+          });
           if (files.length > 0) store.delete("latest");
           tx.oncomplete = () => {
             db.close();
@@ -124,12 +211,25 @@ interface PhotoSlotProps {
   id: string;
   label: string;
   dropHint: string;
+  fileName: string | null;
   previewUrl: string | null;
+  previewFailed: boolean;
   previewAlt: string;
-  onSelect: (files: FileList | null) => void;
+  onPreviewError: () => void;
+  onSelect: (files: FileList | null, items?: DataTransferItemList | null) => void;
 }
 
-const PhotoSlot = ({ id, label, dropHint, previewUrl, previewAlt, onSelect }: PhotoSlotProps) => {
+const PhotoSlot = ({
+  id,
+  label,
+  dropHint,
+  fileName,
+  previewUrl,
+  previewFailed,
+  previewAlt,
+  onPreviewError,
+  onSelect,
+}: PhotoSlotProps) => {
   const [dragging, setDragging] = useState(false);
   const borderCls = dragging
     ? "border-primary bg-primary/10"
@@ -147,27 +247,37 @@ const PhotoSlot = ({ id, label, dropHint, previewUrl, previewAlt, onSelect }: Ph
         onDrop={(e) => {
           e.preventDefault();
           setDragging(false);
-          onSelect(e.dataTransfer.files);
+          onSelect(e.dataTransfer.files, e.dataTransfer.items);
         }}
         className={`block border-2 border-dashed rounded-lg p-2 cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary ${borderCls}`}
       >
         <input
           id={id}
           type="file"
-          accept="image/*"
+          accept="image/*,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif"
           multiple
           className="sr-only"
           onChange={(e) => {
-            onSelect(e.target.files);
-            e.target.value = "";
+            const input = e.currentTarget;
+            onSelect(input.files, null);
+            window.setTimeout(() => {
+              input.value = "";
+            }, 0);
           }}
         />
-        {previewUrl ? (
-          <img src={previewUrl} alt={previewAlt} className="w-full aspect-[4/3] object-cover rounded-md" />
+        {previewUrl && !previewFailed ? (
+          <img
+            src={previewUrl}
+            alt={previewAlt}
+            onError={onPreviewError}
+            className="w-full aspect-[4/3] object-cover rounded-md"
+          />
         ) : (
           <div className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-2 text-center text-muted-foreground px-2">
             <FiUploadCloud className="w-8 h-8" aria-hidden="true" />
-            <span className="text-xs sm:text-sm">{dropHint}</span>
+            <span className="text-xs sm:text-sm break-all">
+              {fileName || dropHint}
+            </span>
           </div>
         )}
       </label>
@@ -187,6 +297,10 @@ const Wrzutka = () => {
   const [afterFile, setAfterFile] = useState<File | null>(null);
   const [beforeUrl, setBeforeUrl] = useState<string | null>(null);
   const [afterUrl, setAfterUrl] = useState<string | null>(null);
+  const [beforeUsedDataUrl, setBeforeUsedDataUrl] = useState(false);
+  const [afterUsedDataUrl, setAfterUsedDataUrl] = useState(false);
+  const [beforePreviewFailed, setBeforePreviewFailed] = useState(false);
+  const [afterPreviewFailed, setAfterPreviewFailed] = useState(false);
   const [category, setCategory] = useState("auto");
   const [altPl, setAltPl] = useState("");
   const [altEn, setAltEn] = useState("");
@@ -218,8 +332,9 @@ const Wrzutka = () => {
 
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
-      const files = Array.from(e.clipboardData?.files || []).filter((f) =>
-        f.type.startsWith("image/"),
+      const files = extractImageFiles(
+        e.clipboardData?.files ?? null,
+        e.clipboardData?.items ?? null,
       );
       if (files.length === 0) return;
       e.preventDefault();
@@ -240,40 +355,97 @@ const Wrzutka = () => {
   }, [beforeFile, t]);
 
   useEffect(() => {
+    setBeforeUsedDataUrl(false);
+    setBeforePreviewFailed(false);
     if (!beforeFile) {
       setBeforeUrl(null);
       return;
     }
-    const u = URL.createObjectURL(beforeFile);
-    setBeforeUrl(u);
-    return () => URL.revokeObjectURL(u);
+    try {
+      const u = URL.createObjectURL(beforeFile);
+      setBeforeUrl(u);
+      return () => URL.revokeObjectURL(u);
+    } catch {
+      let alive = true;
+      setBeforeUsedDataUrl(true);
+      readAsDataUrl(beforeFile)
+        .then((d) => {
+          if (alive) setBeforeUrl(d);
+        })
+        .catch(() => {
+          if (alive) setBeforePreviewFailed(true);
+        });
+      return () => {
+        alive = false;
+      };
+    }
   }, [beforeFile]);
 
   useEffect(() => {
+    setAfterUsedDataUrl(false);
+    setAfterPreviewFailed(false);
     if (!afterFile) {
       setAfterUrl(null);
       return;
     }
-    const u = URL.createObjectURL(afterFile);
-    setAfterUrl(u);
-    return () => URL.revokeObjectURL(u);
+    try {
+      const u = URL.createObjectURL(afterFile);
+      setAfterUrl(u);
+      return () => URL.revokeObjectURL(u);
+    } catch {
+      let alive = true;
+      setAfterUsedDataUrl(true);
+      readAsDataUrl(afterFile)
+        .then((d) => {
+          if (alive) setAfterUrl(d);
+        })
+        .catch(() => {
+          if (alive) setAfterPreviewFailed(true);
+        });
+      return () => {
+        alive = false;
+      };
+    }
   }, [afterFile]);
 
-  const pickFiles = (setter: (f: File | null) => void) => (list: FileList | null) => {
-    if (!list || list.length === 0) return;
-    const imgs = Array.from(list).filter((f) => !f.type || f.type.startsWith("image/"));
-    if (imgs.length === 0) {
+  const handlePreviewError = (side: "before" | "after") => {
+    const file = side === "before" ? beforeFile : afterFile;
+    const usedDataUrl = side === "before" ? beforeUsedDataUrl : afterUsedDataUrl;
+    const setUrl = side === "before" ? setBeforeUrl : setAfterUrl;
+    const setUsed = side === "before" ? setBeforeUsedDataUrl : setAfterUsedDataUrl;
+    const setFailed = side === "before" ? setBeforePreviewFailed : setAfterPreviewFailed;
+    if (!file || usedDataUrl) {
+      setFailed(true);
       setStatus({ kind: "err", msg: t("uploadPage.status.invalidFile") });
       return;
     }
-    if (imgs.length >= 2) {
-      setBeforeFile(imgs[0]);
-      setAfterFile(imgs[1]);
-    } else {
-      setter(imgs[0]);
-    }
-    setStatus({ kind: "idle", msg: "" });
+    setUsed(true);
+    readAsDataUrl(file)
+      .then((d) => setUrl(d))
+      .catch(() => {
+        setFailed(true);
+        setStatus({ kind: "err", msg: t("uploadPage.status.invalidFile") });
+      });
   };
+
+  const pickFiles =
+    (setter: (f: File | null) => void) =>
+    (list: FileList | null, items?: DataTransferItemList | null) => {
+      const imgs = extractImageFiles(list, items);
+      if (imgs.length === 0) {
+        if ((list && list.length > 0) || (items && items.length > 0)) {
+          setStatus({ kind: "err", msg: t("uploadPage.status.invalidFile") });
+        }
+        return;
+      }
+      if (imgs.length >= 2) {
+        setBeforeFile(imgs[0]);
+        setAfterFile(imgs[1]);
+      } else {
+        setter(imgs[0]);
+      }
+      setStatus({ kind: "idle", msg: "" });
+    };
 
   const swapPhotos = () => {
     setBeforeFile(afterFile);
@@ -422,16 +594,22 @@ const Wrzutka = () => {
                 id="f-before"
                 label={t("uploadPage.beforeLabel")}
                 dropHint={t("uploadPage.dropHint")}
+                fileName={beforeFile?.name ?? null}
                 previewUrl={beforeUrl}
+                previewFailed={beforePreviewFailed}
                 previewAlt={t("uploadPage.beforeAlt")}
+                onPreviewError={() => handlePreviewError("before")}
                 onSelect={pickFiles(setBeforeFile)}
               />
               <PhotoSlot
                 id="f-after"
                 label={t("uploadPage.afterLabel")}
                 dropHint={t("uploadPage.dropHint")}
+                fileName={afterFile?.name ?? null}
                 previewUrl={afterUrl}
+                previewFailed={afterPreviewFailed}
                 previewAlt={t("uploadPage.afterAlt")}
+                onPreviewError={() => handlePreviewError("after")}
                 onSelect={pickFiles(setAfterFile)}
               />
             </div>
