@@ -2,7 +2,6 @@ import express, { type Express, type Request, type Response } from "express";
 import fs from "fs";
 import path from "path";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Manifest wykrywalności dla autonomicznych agentów AI (specyfikacja ARD)
