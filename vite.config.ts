@@ -65,6 +65,7 @@ function previewPrerenderMiddleware(): Plugin {
         "/kontakt",
         "/regulamin",
         "/polityka-prywatnosci",
+        "/wrzutka",
         "/en",
         "/en/services",
         "/en/about-us",
@@ -73,6 +74,7 @@ function previewPrerenderMiddleware(): Plugin {
         "/en/contact",
         "/en/terms-of-service",
         "/en/privacy-policy",
+        "/en/upload",
       ]);
 
       server.middlewares.use((req, res, next) => {

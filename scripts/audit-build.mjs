@@ -122,6 +122,7 @@ const forbiddenRouteDirs = [
   "kontakt",
   "regulamin",
   "polityka-prywatnosci",
+  "wrzutka",
   "en",
 ];
 for (const dirName of forbiddenRouteDirs) {
@@ -231,6 +232,28 @@ for (const item of prerenderChecks) {
   const expectedLoc = `<loc>https://pranie-dywanow.j.pl${item.route}</loc>`;
   if (!sitemapXml.includes(expectedLoc)) {
     fail(`dist/public/sitemap.xml: brak wpisu ${expectedLoc}`);
+  }
+}
+
+const noindexChecks = [
+  { route: "/wrzutka", file: "_prerender/wrzutka.html", lang: "pl" },
+  { route: "/en/upload", file: "_prerender/en/upload.html", lang: "en" },
+];
+for (const item of noindexChecks) {
+  const fullPath = path.join(DIST, item.file);
+  if (!fs.existsSync(fullPath)) {
+    fail(`Brak prerenderowanego pliku noindex: ${item.file}`);
+    continue;
+  }
+  const pageHtml = fs.readFileSync(fullPath, "utf8");
+  if (!new RegExp(`<html\\s+lang="${item.lang}"`).test(pageHtml)) {
+    fail(`${item.file}: brak <html lang="${item.lang}">`);
+  }
+  if (!/name=["']robots["'][^>]*content=["']noindex,\s*nofollow["']/i.test(pageHtml)) {
+    fail(`${item.file}: brak <meta name="robots" content="noindex, nofollow">`);
+  }
+  if (sitemapXml.includes(`<loc>https://pranie-dywanow.j.pl${item.route}</loc>`)) {
+    fail(`dist/public/sitemap.xml nie powinien zawierac trasy noindex ${item.route}`);
   }
 }
 
